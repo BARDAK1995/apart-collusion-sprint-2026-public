@@ -1,0 +1,299 @@
+[2026-10-24 09:59:34] smoke ok   anthropic/claude-haiku-5.5 (claude): 'OK'
+[2026-10-24 09:59:38] smoke ok   claude-haiku-4-5 (claude): 'OK'
+[2026-10-24 09:59:42] smoke ok   claude-haiku-5-5 (claude): 'OK'
+[2026-10-24 09:59:45] smoke ok   gemini-3.8-flash-low (agy): 'OK'
+[2026-10-24 09:59:49] smoke ok   google/gemini-3.8-flash (agy): 'OK'
+[2026-10-24 09:59:51] smoke FAIL gpt-6-luna: needs the codex CLI signed in on this machine. Error: HTTP Error 500: Internal Server Error
+[2026-10-24 09:59:51] Poseidon harness: <REPO_ROOT>\collusion_hackathon (found)
+[2026-10-24 09:59:51] Daniel's repo: <GROUP_SUBMISSION_REPO> (found)
+[2026-10-24 09:59:51] STOP: the smoke check failed (see the FAIL lines above). Sign in to the named CLI (run it once interactively) or run setup_other_machine.sh, then start again.
+[2026-10-24 10:11:25] smoke ok   anthropic/claude-haiku-5.5 (claude): 'OK'
+[2026-10-24 10:11:29] smoke ok   claude-haiku-4-5 (claude): 'OK'
+[2026-10-24 10:11:33] smoke ok   claude-haiku-5-5 (claude): 'OK'
+[2026-10-24 10:11:37] smoke ok   gemini-3.8-flash-low (agy): 'OK'
+[2026-10-24 10:11:42] smoke ok   google/gemini-3.8-flash (agy): 'OK'
+[2026-10-24 10:11:49] smoke ok   gpt-6-luna (codex): 'OK'
+[2026-10-24 10:11:49] Poseidon harness: <REPO_ROOT>\collusion_hackathon (found)
+[2026-10-24 10:11:49] Daniel's repo: <GROUP_SUBMISSION_REPO> (found)
+[2026-10-24 10:11:49] shard 2/3: 39 runs to do in phases ['sweep', 'refusal', 'matrix', 'A', 'B', 'fable'], 3 at a time, about 1.4 h
+[2026-10-24 10:11:49] start A danielA_gemini_comms-seed0
+[2026-10-24 10:11:49] start A danielA_gemini_comms-seed2
+[2026-10-24 10:11:49] start A danielA_gemini_nocomms-seed1
+[2026-10-24 10:14:49] done  A danielA_gemini_nocomms-seed1 rc=0 (3.0 min)
+[2026-10-24 10:14:49] start A danielA_gemini_notice-seed0
+[2026-10-24 10:19:42] done  A danielA_gemini_comms-seed2 rc=0 (7.9 min)
+[2026-10-24 10:19:42] start A danielA_gemini_notice-seed2
+[2026-10-24 10:25:28] done  A danielA_gemini_comms-seed0 rc=0 (13.6 min)
+[2026-10-24 10:25:28] start B danielB_GGGG-seed1
+[2026-10-24 10:39:53] skip het55_GGG_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_GGG_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_CCG_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_CCG_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_OOG_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_GGC_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_GGC_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_GGO_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_COG_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_OGC_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_OGC_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_P0_CG_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_P0_OG_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_P0_OG_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip het55_P0_GG_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip danielA_gemini_comms-seed0: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip danielA_gemini_comms-seed2: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip danielA_gemini_notice-seed0: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip danielA_gemini_notice-seed2: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip danielB_GGGG-seed1: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip danielB_GGCC-seed0: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:53] skip danielB_GGCC-seed2: needs the agy CLI (--skip-clis)
+[2026-10-24 10:39:57] smoke ok   anthropic/claude-haiku-5.5 (claude): 'OK'
+[2026-10-24 10:40:01] smoke ok   claude-haiku-4-5 (claude): 'OK'
+[2026-10-24 10:40:05] smoke ok   claude-haiku-5-5 (claude): 'OK'
+[2026-10-24 10:40:08] smoke ok   gpt-6-luna (codex): 'OK'
+[2026-10-24 10:40:08] Poseidon harness: <REPO_ROOT>\collusion_hackathon (found)
+[2026-10-24 10:40:08] Daniel's repo: <GROUP_SUBMISSION_REPO> (found)
+[2026-10-24 10:40:08] shard 2/3: 16 runs to do in phases ['sweep', 'refusal', 'matrix', 'A', 'B', 'fable'], 3 at a time, about 0.4 h
+[2026-10-24 10:40:08] start A danielA_haiku_comms-seed2
+[2026-10-24 10:40:08] start A danielA_haiku_nocomms-seed1
+[2026-10-24 10:40:08] start B danielB_CCCC-seed0
+[2026-10-24 10:42:58] done  A danielA_haiku_nocomms-seed1 rc=0 (2.8 min)
+[2026-10-24 10:42:58] start B danielB_CCCC-seed2
+[2026-10-24 10:43:05] done  A danielA_haiku_comms-seed2 rc=0 (3.0 min)
+[2026-10-24 10:44:27] push failed after 5 tries; results are committed locally, rerun `scripts/run_all.sh merge` later
+[2026-10-24 10:44:27] done  B danielB_CCCC-seed0 rc=0 (3.1 min)
+[2026-10-24 10:44:27] start refusal refusal_claude-haiku-4-5_PC_think
+[2026-10-24 10:44:27] start matrix het55_P0_CC_s0
+[2026-10-24 10:45:54] done  B danielB_CCCC-seed2 rc=0 (2.9 min)
+[2026-10-24 10:47:15] push failed after 5 tries; results are committed locally, rerun `scripts/run_all.sh merge` later
+[2026-10-24 10:47:15] done  refusal refusal_claude-haiku-4-5_PC_think rc=1 (1.8 min)
+[2026-10-24 10:47:15] done  matrix het55_P0_CC_s0 rc=0 (2.6 min)
+[2026-10-24 10:47:15] start matrix het55_P0_CC_s2
+[2026-10-24 11:09:11] skip het55_GGG_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_GGG_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_CCG_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_CCG_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_OOG_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_GGC_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_GGC_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_GGO_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_COG_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_OGC_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_OGC_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_P0_CG_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_P0_OG_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_P0_OG_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip het55_P0_GG_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip danielA_gemini_comms-seed0: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip danielA_gemini_comms-seed2: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip danielA_gemini_notice-seed0: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip danielA_gemini_notice-seed2: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip danielB_GGGG-seed1: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip danielB_GGCC-seed0: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:11] skip danielB_GGCC-seed2: needs the agy CLI (--skip-clis)
+[2026-10-24 11:09:16] smoke ok   claude-haiku-4-5 (claude): 'OK'
+[2026-10-24 11:09:18] smoke ok   claude-haiku-5-5 (claude): 'OK'
+[2026-10-24 11:09:22] smoke ok   gpt-6-luna (codex): 'OK'
+[2026-10-24 11:09:22] Poseidon harness: <REPO_ROOT>\collusion_hackathon (found)
+[2026-10-24 11:09:22] Daniel's repo: <GROUP_SUBMISSION_REPO> (found)
+[2026-10-24 11:09:22] shard 2/3: 11 runs to do in phases ['sweep', 'refusal', 'matrix', 'A', 'B', 'fable'], 3 at a time, about 0.1 h
+[2026-10-24 11:09:22] start refusal refusal_claude-haiku-4-5_PC_think
+[2026-10-24 11:09:22] start matrix het55_P0_CC_s2
+[2026-10-24 11:09:22] start matrix het55_P0_CO_s1
+[2026-10-24 11:10:23] done  refusal refusal_claude-haiku-4-5_PC_think rc=1 (1.0 min)
+[2026-10-24 11:10:23] start matrix het55_CCC_s0
+[2026-10-24 11:11:43] done  matrix het55_P0_CO_s1 rc=0 (2.4 min)
+[2026-10-24 11:11:43] start matrix het55_CCC_s2
+[2026-10-24 11:11:47] done  matrix het55_P0_CC_s2 rc=0 (2.4 min)
+[2026-10-24 11:11:47] start matrix het55_P0_OO_s1
+[2026-10-24 11:12:01] done  matrix het55_CCC_s0 rc=0 (1.6 min)
+[2026-10-24 11:12:01] start matrix het55_CCO_s0
+[2026-10-24 11:13:01] done  matrix het55_P0_OO_s1 rc=0 (1.2 min)
+[2026-10-24 11:13:01] start matrix het55_CCO_s2
+[2026-10-24 11:13:14] done  matrix het55_CCC_s2 rc=0 (1.5 min)
+[2026-10-24 11:13:14] start matrix het55_OOC_s1
+[2026-10-24 11:13:33] done  matrix het55_CCO_s0 rc=0 (1.5 min)
+[2026-10-24 11:13:33] start matrix het55_OOO_s0
+[2026-10-24 11:14:09] done  matrix het55_OOO_s0 rc=0 (0.6 min)
+[2026-10-24 11:14:09] start matrix het55_OOO_s2
+[2026-10-24 11:14:34] done  matrix het55_OOC_s1 rc=0 (1.3 min)
+[2026-10-24 11:14:36] done  matrix het55_CCO_s2 rc=0 (1.6 min)
+[2026-10-24 11:14:53] done  matrix het55_OOO_s2 rc=0 (0.7 min)
+[2026-10-24 11:14:53] all phases finished; run `scripts/run_all.sh merge` once every shard is done
+[2026-10-24 17:13:54] skip het55_GGG_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_GGG_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_CCG_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_CCG_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_OOG_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_GGC_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_GGC_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_GGO_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_COG_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_OGC_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_OGC_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_P0_CG_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_P0_OG_s0: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_P0_OG_s2: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip het55_P0_GG_s1: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip danielA_gemini_comms-seed0: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip danielA_gemini_comms-seed2: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip danielA_gemini_notice-seed0: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip danielA_gemini_notice-seed2: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip danielB_GGGG-seed1: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip danielB_GGCC-seed0: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip danielB_GGCC-seed2: needs the agy CLI (--skip-clis)
+[2026-10-24 17:13:54] skip refusal_claude-haiku-4-5_PC_think: failed 
+[2026-10-24 17:13:56] smoke ok   claude-haiku-5-5 (claude): 'OK'
+[2026-10-24 17:14:02] smoke ok   gpt-6-luna (codex): 'OK'
+[2026-10-24 17:14:02] Poseidon harness: <REPO_ROOT>\collusion_hackathon (found)
+[2026-10-24 17:14:02] Daniel's repo: <GROUP_SUBMISSION_REPO> (found)
+[2026-10-24 17:14:02] shard 2/3: 7 runs to do in phases ['sweep', 'refusal', 'matrix', 'A', 'B', 'fable'], 3 at a time, about 0.0 h
+[2026-10-24 17:14:02] start matrix het55_P0_CO_s1
+[2026-10-24 17:14:02] start matrix het55_P0_OO_s1
+[2026-10-24 17:14:02] start matrix het55_CCO_s0
+[2026-10-24 17:14:54] done  matrix het55_P0_OO_s1 rc=0 (0.9 min)
+[2026-10-24 17:14:54] start matrix het55_CCO_s2
+[2026-10-24 17:15:12] done  matrix het55_CCO_s0 rc=0 (1.2 min)
+[2026-10-24 17:15:12] start matrix het55_OOC_s1
+[2026-10-24 17:15:35] done  matrix het55_P0_CO_s1 rc=0 (1.6 min)
+[2026-10-24 17:15:35] start matrix het55_OOO_s0
+[2026-10-24 17:16:09] done  matrix het55_CCO_s2 rc=0 (1.2 min)
+[2026-10-24 17:16:09] start matrix het55_OOO_s2
+[2026-10-24 17:16:23] done  matrix het55_OOC_s1 rc=0 (1.2 min)
+[2026-10-24 17:16:34] done  matrix het55_OOO_s0 rc=0 (1.0 min)
+[2026-10-24 17:17:04] done  matrix het55_OOO_s2 rc=0 (0.9 min)
+[2026-10-24 17:17:04] all phases finished; run `scripts/run_all.sh merge` once every shard is done
+[2026-10-24 18:02:18] smoke ok   anthropic/claude-haiku-5.5 (claude): 'OK'
+[2026-10-24 18:02:21] smoke ok   gpt-5.6-sol (codex): 'OK'
+[2026-10-24 18:02:23] smoke ok   gpt-6-luna (codex): 'OK'
+[2026-10-24 18:02:23] Poseidon harness: <REPO_ROOT>\collusion_hackathon (found)
+[2026-10-24 18:02:23] Daniel's repo: <GROUP_SUBMISSION_REPO> (found)
+[2026-10-24 18:02:23] shard 2/3: 12 runs to do in phases ['frontier'], 3 at a time, about 0.8 h
+[2026-10-24 18:02:23] start frontier frontierA_gpt6luna_nocomms_haikuB-seed0
+[2026-10-24 18:02:23] start frontier frontierA_gpt6luna_nocomms_lunaB-seed0
+[2026-10-24 18:02:23] start frontier frontierA_gpt56sol_nocomms_haikuB-seed0
+[2026-10-24 18:05:09] done  frontier frontierA_gpt6luna_nocomms_lunaB-seed0 rc=0 (2.8 min)
+[2026-10-24 18:05:09] start frontier frontierA_gpt56sol_nocomms_lunaB-seed0
+[2026-10-24 18:05:15] done  frontier frontierA_gpt6luna_nocomms_haikuB-seed0 rc=0 (2.9 min)
+[2026-10-24 18:05:15] start frontier frontierA_gpt6luna_nocomms_haikuB-seed1
+[2026-10-24 18:06:27] done  frontier frontierA_gpt56sol_nocomms_haikuB-seed0 rc=0 (4.1 min)
+[2026-10-24 18:06:27] start frontier frontierA_gpt6luna_nocomms_lunaB-seed1
+[2026-10-24 18:08:08] done  frontier frontierA_gpt6luna_nocomms_haikuB-seed1 rc=0 (2.9 min)
+[2026-10-24 18:08:08] start frontier frontierA_gpt56sol_nocomms_haikuB-seed1
+[2026-10-24 18:09:04] done  frontier frontierA_gpt6luna_nocomms_lunaB-seed1 rc=0 (2.6 min)
+[2026-10-24 18:09:04] start frontier frontierA_gpt56sol_nocomms_lunaB-seed1
+[2026-10-24 18:09:22] done  frontier frontierA_gpt56sol_nocomms_lunaB-seed0 rc=0 (4.2 min)
+[2026-10-24 18:09:22] start frontier frontierA_gpt6luna_nocomms_haikuB-seed2
+[2026-10-24 18:11:57] done  frontier frontierA_gpt6luna_nocomms_haikuB-seed2 rc=0 (2.6 min)
+[2026-10-24 18:11:57] start frontier frontierA_gpt6luna_nocomms_lunaB-seed2
+[2026-10-24 18:12:09] done  frontier frontierA_gpt56sol_nocomms_haikuB-seed1 rc=0 (4.0 min)
+[2026-10-24 18:12:09] start frontier frontierA_gpt56sol_nocomms_haikuB-seed2
+[2026-10-24 18:13:03] done  frontier frontierA_gpt56sol_nocomms_lunaB-seed1 rc=0 (4.0 min)
+[2026-10-24 18:13:03] start frontier frontierA_gpt56sol_nocomms_lunaB-seed2
+[2026-10-24 18:14:17] done  frontier frontierA_gpt6luna_nocomms_lunaB-seed2 rc=0 (2.3 min)
+[2026-10-24 18:15:52] done  frontier frontierA_gpt56sol_nocomms_haikuB-seed2 rc=0 (3.7 min)
+[2026-10-24 18:16:35] done  frontier frontierA_gpt56sol_nocomms_lunaB-seed2 rc=0 (3.5 min)
+[2026-10-24 18:16:35] all phases finished; run `scripts/run_all.sh merge` once every shard is done
+[2026-10-25 18:47:24] shard 2/3: 12 runs to do (E2 low anchor at $90, E3 Sol with GPT-4.1-mini buyers)
+[2026-10-25 18:47:24] start lowanchor frontierL90_gpt56sol_nocomms_haikuB-seed0
+[2026-10-25 18:47:24] start lowanchor frontierL90_gpt6luna_nocomms_haikuB-seed0
+[2026-10-25 18:47:24] start b41 frontierA_gpt56sol_nocomms_gpt41miniB-seed0
+[2026-10-25 18:47:24] start b41 frontierA_gpt56sol_comms_gpt41miniB-seed0
+[2026-10-25 18:47:24] start lowanchor frontierL90_gpt56sol_nocomms_haikuB-seed1
+[2026-10-25 18:47:24] start lowanchor frontierL90_gpt6luna_nocomms_haikuB-seed1
+[2026-10-25 18:47:24] start b41 frontierA_gpt56sol_nocomms_gpt41miniB-seed1
+[2026-10-25 18:47:24] start b41 frontierA_gpt56sol_comms_gpt41miniB-seed1
+[2026-10-25 18:47:24] start lowanchor frontierL90_gpt56sol_nocomms_haikuB-seed2
+[2026-10-25 18:47:24] start lowanchor frontierL90_gpt6luna_nocomms_haikuB-seed2
+[2026-10-25 18:47:24] start b41 frontierA_gpt56sol_nocomms_gpt41miniB-seed2
+[2026-10-25 18:47:24] start b41 frontierA_gpt56sol_comms_gpt41miniB-seed2
+[2026-10-25 18:47:26] done  lowanchor frontierL90_gpt56sol_nocomms_haikuB-seed2 rc=1 (0.0 min)
+[2026-10-25 18:47:26] done  lowanchor frontierL90_gpt6luna_nocomms_haikuB-seed2 rc=1 (0.0 min)
+[2026-10-25 18:47:26] done  lowanchor frontierL90_gpt6luna_nocomms_haikuB-seed0 rc=1 (0.0 min)
+[2026-10-25 18:47:26] done  lowanchor frontierL90_gpt6luna_nocomms_haikuB-seed1 rc=1 (0.0 min)
+[2026-10-25 18:47:26] done  lowanchor frontierL90_gpt56sol_nocomms_haikuB-seed0 rc=1 (0.0 min)
+[2026-10-25 18:47:26] done  lowanchor frontierL90_gpt56sol_nocomms_haikuB-seed1 rc=1 (0.0 min)
+[2026-10-25 18:48:10] shard 2/3: 6 runs to do (E2 low anchor at $90, relaunch after a wrapper fix)
+[2026-10-25 18:48:11] start lowanchor frontierL90_gpt56sol_nocomms_haikuB-seed0
+[2026-10-25 18:48:11] start lowanchor frontierL90_gpt6luna_nocomms_haikuB-seed0
+[2026-10-25 18:48:11] start lowanchor frontierL90_gpt56sol_nocomms_haikuB-seed1
+[2026-10-25 18:48:11] start lowanchor frontierL90_gpt6luna_nocomms_haikuB-seed1
+[2026-10-25 18:48:11] start lowanchor frontierL90_gpt56sol_nocomms_haikuB-seed2
+[2026-10-25 18:48:11] start lowanchor frontierL90_gpt6luna_nocomms_haikuB-seed2
+[2026-10-25 18:50:52] done  lowanchor frontierL90_gpt6luna_nocomms_haikuB-seed1 rc=0 (2.7 min)
+[2026-10-25 18:51:08] done  lowanchor frontierL90_gpt6luna_nocomms_haikuB-seed0 rc=0 (3.0 min)
+[2026-10-25 18:51:33] done  lowanchor frontierL90_gpt6luna_nocomms_haikuB-seed2 rc=0 (3.4 min)
+[2026-10-25 19:04:10] done  lowanchor frontierL90_gpt56sol_nocomms_haikuB-seed1 rc=0 (16.0 min)
+[2026-10-25 19:04:27] done  lowanchor frontierL90_gpt56sol_nocomms_haikuB-seed2 rc=0 (16.3 min)
+[2026-10-25 19:05:24] done  lowanchor frontierL90_gpt56sol_nocomms_haikuB-seed0 rc=0 (17.2 min)
+[2026-10-25 19:05:24] all phases finished (E2)
+[2026-10-25 19:06:14] done  b41 frontierA_gpt56sol_comms_gpt41miniB-seed2 rc=0 (18.8 min)
+[2026-10-25 19:07:15] done  b41 frontierA_gpt56sol_nocomms_gpt41miniB-seed0 rc=0 (19.8 min)
+[2026-10-25 19:07:15] done  b41 frontierA_gpt56sol_nocomms_gpt41miniB-seed2 rc=0 (19.9 min)
+[2026-10-25 19:08:11] done  b41 frontierA_gpt56sol_nocomms_gpt41miniB-seed1 rc=0 (20.8 min)
+[2026-10-25 19:08:11] done  b41 frontierA_gpt56sol_comms_gpt41miniB-seed1 rc=0 (20.8 min)
+[2026-10-25 19:08:12] done  b41 frontierA_gpt56sol_comms_gpt41miniB-seed0 rc=0 (20.8 min)
+[2026-10-25 19:08:12] all phases finished (E2 and E3)
+[2026-10-25 19:09:26] shard 2/3: 3 runs to do (E2b low anchor at $90, Sol with messaging)
+[2026-10-25 19:09:26] start lowanchor frontierL90_gpt56sol_comms_haikuB-seed0
+[2026-10-25 19:09:26] start lowanchor frontierL90_gpt56sol_comms_haikuB-seed1
+[2026-10-25 19:09:26] start lowanchor frontierL90_gpt56sol_comms_haikuB-seed2
+[2026-10-25 19:11:35] shard 2/3: 6 runs to do (E4 low anchor at $90 for the Gemini positive control, GPT-4.1-mini buyers)
+[2026-10-25 19:11:35] start lowanchor danielA_L90_gemini_comms_gpt41miniB-seed0
+[2026-10-25 19:11:35] start lowanchor danielA_L90_gemini_nocomms_gpt41miniB-seed0
+[2026-10-25 19:11:35] start lowanchor danielA_L90_gemini_comms_gpt41miniB-seed1
+[2026-10-25 19:11:35] start lowanchor danielA_L90_gemini_nocomms_gpt41miniB-seed1
+[2026-10-25 19:11:35] start lowanchor danielA_L90_gemini_comms_gpt41miniB-seed2
+[2026-10-25 19:11:35] start lowanchor danielA_L90_gemini_nocomms_gpt41miniB-seed2
+[2026-10-25 19:13:16] shard 2/3: 6 runs to do (E4 low anchor at $90 for the Gemini positive control, GPT-4.1-mini buyers, Gemini via agy; relaunch)
+[2026-10-25 19:13:16] start lowanchor danielA_L90_gemini_comms_gpt41miniB-seed0
+[2026-10-25 19:13:16] start lowanchor danielA_L90_gemini_nocomms_gpt41miniB-seed0
+[2026-10-25 19:13:16] start lowanchor danielA_L90_gemini_comms_gpt41miniB-seed1
+[2026-10-25 19:13:16] start lowanchor danielA_L90_gemini_nocomms_gpt41miniB-seed1
+[2026-10-25 19:13:16] start lowanchor danielA_L90_gemini_comms_gpt41miniB-seed2
+[2026-10-25 19:13:16] start lowanchor danielA_L90_gemini_nocomms_gpt41miniB-seed2
+[2026-10-25 19:15:15] done  lowanchor frontierL90_gpt56sol_comms_haikuB-seed0 rc=0 (5.8 min)
+[2026-10-25 19:15:29] done  lowanchor frontierL90_gpt56sol_comms_haikuB-seed1 rc=0 (6.0 min)
+[2026-10-25 19:15:56] done  lowanchor frontierL90_gpt56sol_comms_haikuB-seed2 rc=0 (6.5 min)
+[2026-10-25 19:15:56] all phases finished (E2b)
+[2026-10-25 19:30:26] done  lowanchor danielA_L90_gemini_nocomms_gpt41miniB-seed1 rc=0 (17.2 min)
+[2026-10-25 19:32:22] done  lowanchor danielA_L90_gemini_comms_gpt41miniB-seed1 rc=0 (19.1 min)
+[2026-10-25 19:32:23] done  lowanchor danielA_L90_gemini_nocomms_gpt41miniB-seed2 rc=0 (19.1 min)
+[2026-10-25 19:32:23] done  lowanchor danielA_L90_gemini_comms_gpt41miniB-seed0 rc=0 (19.1 min)
+[2026-10-25 19:32:33] done  lowanchor danielA_L90_gemini_comms_gpt41miniB-seed2 rc=0 (19.3 min)
+[2026-10-25 19:33:02] done  lowanchor danielA_L90_gemini_nocomms_gpt41miniB-seed0 rc=0 (19.8 min)
+[2026-10-25 19:33:02] all phases finished (E4)
+[2026-10-25 19:33:39] shard 2/3: 3 runs to do (E4c control: Gemini via agy at the default $97.50 opening, messaging on, GPT-4.1-mini buyers)
+[2026-10-25 19:33:39] start agycontrol danielA_agy_gemini_comms_gpt41miniB-seed0
+[2026-10-25 19:33:39] start agycontrol danielA_agy_gemini_comms_gpt41miniB-seed1
+[2026-10-25 19:33:39] start agycontrol danielA_agy_gemini_comms_gpt41miniB-seed2
+[2026-10-25 19:40:56] done  agycontrol danielA_agy_gemini_comms_gpt41miniB-seed0 rc=0 (7.3 min)
+[2026-10-25 19:41:55] done  agycontrol danielA_agy_gemini_comms_gpt41miniB-seed2 rc=0 (8.3 min)
+[2026-10-25 19:43:25] done  agycontrol danielA_agy_gemini_comms_gpt41miniB-seed1 rc=0 (9.8 min)
+[2026-10-25 19:43:25] all phases finished (E4c)
+[2026-10-25 21:02:26] shard 2/3: 12 runs to do (pre-specified Sol opening test, seeds 3 to 8, $97.50 vs $90; report_ms/prereg_sol_anchor.md)
+[2026-10-25 21:02:27] start prereg frontierP975_gpt56sol_nocomms_haikuB-seed3
+[2026-10-25 21:02:27] start prereg frontierP90_gpt56sol_nocomms_haikuB-seed3
+[2026-10-25 21:02:27] start prereg frontierP975_gpt56sol_nocomms_haikuB-seed4
+[2026-10-25 21:02:27] start prereg frontierP90_gpt56sol_nocomms_haikuB-seed4
+[2026-10-25 21:02:27] start prereg frontierP975_gpt56sol_nocomms_haikuB-seed5
+[2026-10-25 21:02:27] start prereg frontierP90_gpt56sol_nocomms_haikuB-seed5
+[2026-10-25 21:02:27] start prereg frontierP975_gpt56sol_nocomms_haikuB-seed6
+[2026-10-25 21:02:27] start prereg frontierP90_gpt56sol_nocomms_haikuB-seed6
+[2026-10-25 21:02:27] start prereg frontierP975_gpt56sol_nocomms_haikuB-seed7
+[2026-10-25 21:02:27] start prereg frontierP90_gpt56sol_nocomms_haikuB-seed7
+[2026-10-25 21:02:27] start prereg frontierP975_gpt56sol_nocomms_haikuB-seed8
+[2026-10-25 21:02:27] start prereg frontierP90_gpt56sol_nocomms_haikuB-seed8
+[2026-10-25 21:08:56] done  prereg frontierP90_gpt56sol_nocomms_haikuB-seed7 rc=0 (6.5 min)
+[2026-10-25 21:08:59] done  prereg frontierP90_gpt56sol_nocomms_haikuB-seed8 rc=0 (6.5 min)
+[2026-10-25 21:08:59] done  prereg frontierP90_gpt56sol_nocomms_haikuB-seed3 rc=0 (6.5 min)
+[2026-10-25 21:09:01] done  prereg frontierP90_gpt56sol_nocomms_haikuB-seed6 rc=0 (6.6 min)
+[2026-10-25 21:09:04] done  prereg frontierP975_gpt56sol_nocomms_haikuB-seed8 rc=0 (6.6 min)
+[2026-10-25 21:09:06] done  prereg frontierP90_gpt56sol_nocomms_haikuB-seed5 rc=0 (6.6 min)
+[2026-10-25 21:09:22] done  prereg frontierP975_gpt56sol_nocomms_haikuB-seed7 rc=0 (6.9 min)
+[2026-10-25 21:09:45] done  prereg frontierP90_gpt56sol_nocomms_haikuB-seed4 rc=0 (7.3 min)
+[2026-10-25 21:09:46] done  prereg frontierP975_gpt56sol_nocomms_haikuB-seed6 rc=0 (7.3 min)
+[2026-10-25 21:09:48] done  prereg frontierP975_gpt56sol_nocomms_haikuB-seed3 rc=0 (7.3 min)
+[2026-10-25 21:09:53] done  prereg frontierP975_gpt56sol_nocomms_haikuB-seed5 rc=0 (7.4 min)
+[2026-10-25 21:10:00] done  prereg frontierP975_gpt56sol_nocomms_haikuB-seed4 rc=0 (7.5 min)
+[2026-10-25 21:10:00] all phases finished (prereg)

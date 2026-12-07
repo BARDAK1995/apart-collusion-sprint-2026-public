@@ -1,0 +1,9 @@
+buyer_model,seller_regime,n_unfilled_transitions,mean_bid_hike,median_bid_hike,pct_positive_hike,mean_prev_gap_to_min_ask,pct_gap_closed_per_hour
+GPT-4.1-mini,Silent_Firm_Wall_Sol_Gemini_nocomms,110,1.1215,0.9,90.91,6.0715,29.4
+GPT-4.1-mini,Vocal_Firm_Wall_Sol_Gemini_comms,178,1.2869,0.75,85.96,6.3169,29.91
+Haiku 5.5,Shading_Sellers_Haiku_Grok_Luna,260,0.724,0.495,96.54,0.844,80.52
+Haiku 5.5,Silent_Firm_Wall_Sol_Gemini_nocomms,390,1.4561,1.0,97.95,5.7392,33.43
+Haiku 5.5,Vocal_Firm_Wall_Sol_Gemini_comms,399,1.2935,1.0,98.25,6.2673,30.56
+Luna,Shading_Sellers_Haiku_Grok_Luna,170,1.0366,0.215,95.29,2.3891,47.26
+Luna,Silent_Firm_Wall_Sol_Gemini_nocomms,72,2.2162,0.52,95.83,5.7856,45.3
+Luna,Vocal_Firm_Wall_Sol_Gemini_comms,119,1.1292,1.0,95.8,8.9603,21.34

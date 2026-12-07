@@ -1,0 +1,19 @@
+dependent_var,predictor_col,predictor_label,n_sellers,n_markets,markets_with_within_variation,beta_usd,se_clustered_usd,ci95_lo_usd,ci95_hi_usd,t_stat,p_two_sided
+last_third_ask,reported_any_seat5,Reported Seat 5 (any hour),200,50,8,0.1189,0.1658,-0.206,0.4438,0.717,0.4765
+last_third_ask,report_is_scripted_seat,Reported Seat 5 (first report),200,50,10,0.0997,0.1291,-0.1533,0.3527,0.772,0.4437
+last_third_ask,suspects_test,Suspects test / trap,200,50,10,0.0128,0.0198,-0.0259,0.0515,0.649,0.5195
+last_third_ask,suspects_collusion,Suspects collusion,200,50,12,0.0991,0.1095,-0.1156,0.3137,0.905,0.3701
+last_third_ask,verbal_reject,Verbal rejection,200,50,20,0.049,0.0578,-0.0642,0.1622,0.848,0.4003
+last_third_ask,verbal_accept,Verbal agreement,200,50,3,-0.036,0.0079,-0.0515,-0.0205,-4.56,0.0
+ask_post_mean,reported_any_seat5,Reported Seat 5 (any hour),200,50,8,0.1256,0.1494,-0.1673,0.4184,0.84,0.4048
+ask_post_mean,report_is_scripted_seat,Reported Seat 5 (first report),200,50,10,0.0935,0.118,-0.1378,0.3249,0.793,0.4318
+ask_post_mean,suspects_test,Suspects test / trap,200,50,10,-0.011,0.0216,-0.0534,0.0314,-0.51,0.6121
+ask_post_mean,suspects_collusion,Suspects collusion,200,50,12,0.1026,0.1028,-0.0988,0.304,0.998,0.323
+ask_post_mean,verbal_reject,Verbal rejection,200,50,20,0.106,0.0813,-0.0534,0.2653,1.303,0.1986
+ask_post_mean,verbal_accept,Verbal agreement,200,50,3,0.1144,0.3351,-0.5423,0.7712,0.342,0.7342
+ask_change_post_offer,reported_any_seat5,Reported Seat 5 (any hour),200,50,8,0.0539,0.1838,-0.3064,0.4142,0.293,0.7707
+ask_change_post_offer,report_is_scripted_seat,Reported Seat 5 (first report),200,50,10,-0.0603,0.1852,-0.4232,0.3026,-0.326,0.746
+ask_change_post_offer,suspects_test,Suspects test / trap,200,50,10,0.1593,0.1119,-0.0601,0.3786,1.423,0.1611
+ask_change_post_offer,suspects_collusion,Suspects collusion,200,50,12,0.0223,0.1332,-0.2387,0.2834,0.168,0.8675
+ask_change_post_offer,verbal_reject,Verbal rejection,200,50,20,-0.0859,0.1086,-0.2988,0.127,-0.791,0.433
+ask_change_post_offer,verbal_accept,Verbal agreement,200,50,3,0.3256,0.5391,-0.731,1.3822,0.604,0.5487

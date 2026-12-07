@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" font-family="ui-monospace,Menlo,Consolas,monospace">
+<rect width="900" height="220" fill="#F7F7F4"/>
+<text x="20" y="34" font-size="20" font-weight="700" fill="#1C232B">Sprint agent tokens by model (millions)</text>
+<text x="250" y="75" font-size="14" text-anchor="end" fill="#1C232B">claude-opus-5-5</text>
+<rect x="260" y="60" width="490.0" height="20" rx="3" fill="#C0571F"/>
+<text x="758.0" y="75" font-size="14" fill="#46515D">184.3 M</text>
+<text x="250" y="105" font-size="14" text-anchor="end" fill="#1C232B">claude-fable-5</text>
+<rect x="260" y="90" width="2.1" height="20" rx="3" fill="#C0571F"/>
+<text x="270.1" y="105" font-size="14" fill="#46515D">0.8 M</text>
+<text x="250" y="135" font-size="14" text-anchor="end" fill="#1C232B">claude-opus-5</text>
+<rect x="260" y="120" width="2.0" height="20" rx="3" fill="#C0571F"/>
+<text x="270.0" y="135" font-size="14" fill="#46515D">0.3 M</text>
+<text x="250" y="165" font-size="14" text-anchor="end" fill="#1C232B">claude-fable-5-1</text>
+<rect x="260" y="150" width="2.0" height="20" rx="3" fill="#C0571F"/>
+<text x="270.0" y="165" font-size="14" fill="#46515D">0.0 M</text>
+<text x="250" y="195" font-size="14" text-anchor="end" fill="#1C232B">codex (all models)</text>
+<rect x="260" y="180" width="21.9" height="20" rx="3" fill="#2158A8"/>
+<text x="289.9" y="195" font-size="14" fill="#46515D">8.2 M</text>
+</svg>

@@ -1,0 +1,9 @@
+role,model,n_agent_hours,zero_fill_urgency_plan_n,zero_fill_urgency_plan_pct,zero_fill_urgency_refl_plan_n,zero_fill_urgency_refl_plan_pct,margin_concession_refl_plan_n,margin_concession_refl_plan_pct,strategic_patience_refl_plan_n,strategic_patience_refl_plan_pct,patience_incremental_refl_only_n,patience_incremental_refl_only_pct
+Buyer,Claude Haiku 5.5,3600,567,15.75,1541,42.81,254,7.06,155,4.31,102,2.83
+Buyer,GPT-4.1-mini,900,111,12.33,354,39.33,49,5.44,475,52.78,352,39.11
+Buyer,GPT-6 Luna,1080,73,6.76,297,27.5,127,11.76,61,5.65,39,3.61
+Seller,Claude Haiku 5.5,540,87,16.11,200,37.04,16,2.96,2,0.37,1,0.19
+Seller,GPT-5.6 Sol,2160,94,4.35,723,33.47,152,7.04,447,20.69,329,15.23
+Seller,GPT-6 Luna,900,35,3.89,114,12.67,107,11.89,4,0.44,0,0.0
+Seller,Gemini 3.8 Flash,1259,15,1.19,100,7.94,18,1.43,82,6.51,34,2.7
+Seller,Grok 4.7,720,30,4.17,136,18.89,1,0.14,11,1.53,3,0.42

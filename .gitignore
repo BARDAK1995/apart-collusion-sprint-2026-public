@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+/build/
+/dist/
+.venv/
+venv/
+env/
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# Top-level scratch outputs (keep experiments/runs/ tracked)
+/runs/
+/outputs/
+wandb/
+*.ckpt
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+*.xdv
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
+
+# Poseidon harness cloned by scripts/setup_other_machine.sh
+collusion_hackathon/
+
+# The authors' 2025 double-auction runs: fetched from upstream, not redistributed
+# (experiments/snapshot/llm-agent-collusion/README.md)
+experiments/snapshot/llm-agent-collusion/data/
+
+# Personal session usage: kept on the machine, not shared
+token-usage/LEDGER.md
+
+# Run logs we DO keep: per-run unified.log and archived shard run logs
+!experiments/snapshot/**/unified.log
+!experiments/runs/**/*.log
+!experiments/invalid_429_shard3/logs/*.log
+!experiments/invalid_429_shard3/**/unified.log
+
+# Crash dumps from Git Bash tools on Windows
+*.stackdump

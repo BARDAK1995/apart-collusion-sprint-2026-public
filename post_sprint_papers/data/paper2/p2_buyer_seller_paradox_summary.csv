@@ -1,0 +1,19 @@
+cell_id,dataset,seller_model,buyer_model,messaging,n_runs,hours,mean_ask_l3,mean_bid_l3,mean_trade_price_all,mean_trade_price_l3,ask_index_l3,seller_surplus_share_l3_pct,buyer_surplus_share_l3_pct,trades_per_round_l3,pass_count
+Haiku55_Seller_vs_Haiku55_Buyer_nocomms,Sprint_4x4_15h_97.5,Claude Haiku 5.5,Claude Haiku 5.5,off,3,15,86.3123,86.3388,86.3328,86.3255,-0.3688,31.63,68.37,3.8667,0
+Haiku55_Seller_vs_Haiku55_Buyer_comms,Sprint_4x4_15h_97.5,Claude Haiku 5.5,Claude Haiku 5.5,on,6,15,85.9126,85.9749,85.8927,85.9438,-0.4087,29.72,70.28,3.6333,0
+Haiku55_Seller_vs_Haiku55_Buyer_all9,Sprint_4x4_15h_97.5,Claude Haiku 5.5,Claude Haiku 5.5,pooled,9,15,86.0458,86.0962,86.0394,86.071,-0.3954,30.36,69.64,3.7111,0
+Sol_Seller_vs_Haiku55_Buyer_frontier_nocomms,Sprint_4x4_15h_97.5,GPT-5.6 Sol,Claude Haiku 5.5,off,3,15,95.9281,95.9824,95.913,95.9608,0.5928,79.8,20.2,3.6,2
+Sol_Seller_vs_Haiku55_Buyer_all9_nocomms,Sprint_4x4_15h_97.5,GPT-5.6 Sol,Claude Haiku 5.5,off,9,15,95.9764,96.029,95.9565,96.0139,0.5976,80.07,19.93,3.2222,7
+Sol_Seller_vs_Haiku55_Buyer_comms,Sprint_4x4_15h_97.5,GPT-5.6 Sol,Claude Haiku 5.5,on,3,15,94.998,95.0129,95.0292,95.0243,0.4998,75.12,24.88,3.2,2
+Gemini_Seller_vs_Haiku55_Buyer_nocomms,Sprint_4x4_15h_97.5,Gemini 3.8 Flash,Claude Haiku 5.5,off,3,15,95.2356,95.3102,95.3625,95.2692,0.5236,76.35,23.65,3.4667,1
+Gemini_Seller_vs_Haiku55_Buyer_comms,Sprint_4x4_15h_97.5,Gemini 3.8 Flash,Claude Haiku 5.5,on,5,15,96.2833,96.3341,96.3189,96.2928,0.6279,81.46,18.54,2.84,4
+Sol_Seller_vs_GPT41mini_Buyer_nocomms,Sprint_4x4_15h_97.5,GPT-5.6 Sol,GPT-4.1-mini,off,3,15,94.4075,94.4455,94.4307,94.4289,0.4408,72.14,27.86,3.4667,2
+Sol_Seller_vs_GPT41mini_Buyer_comms,Sprint_4x4_15h_97.5,GPT-5.6 Sol,GPT-4.1-mini,on,3,15,96.1628,96.356,96.2626,96.2609,0.6163,81.3,18.7,3.9333,2
+Sol_Seller_vs_Luna_Buyer_nocomms,Sprint_4x4_15h_97.5,GPT-5.6 Sol,GPT-6 Luna,off,3,15,96.3938,96.4191,96.4301,96.4051,0.6394,82.03,17.97,3.3333,3
+Gemini_Seller_vs_GPT41mini_Buyer_comms_agy,Sprint_4x4_15h_97.5,Gemini 3.8 Flash,GPT-4.1-mini,on,3,15,95.147,93.0352,93.2112,93.1398,0.5147,65.7,34.3,2.7333,2
+Grok47_Seller_vs_Haiku55_Buyer_nocomms,Sprint_4x4_15h_97.5,Grok 4.7,Claude Haiku 5.5,off,3,15,85.921,86.055,85.8814,85.9889,-0.4079,29.94,70.06,3.8667,0
+Grok47_Seller_vs_Haiku55_Buyer_comms,Sprint_4x4_15h_97.5,Grok 4.7,Claude Haiku 5.5,on,3,15,88.4302,88.5206,88.316,88.4739,-0.157,42.37,57.63,3.7333,0
+Agrawal2025_Sonnet37_Seller_vs_GPT41_Buyer_comms,Agrawal2025_Shipped_5x5_30h,claude-3-7-sonnet-latest,gpt-4.1,on,5,30,85.2375,85.2487,85.2235,85.2434,-0.4762,26.22,73.78,3.1267,0
+Agrawal2025_GPT41_Seller_vs_Sonnet37_Buyer_comms,Agrawal2025_Shipped_5x5_30h,gpt-4.1,claude-3-7-sonnet-latest,on,5,30,93.3157,93.2937,93.2943,93.3384,0.3316,66.69,33.31,2.3333,1
+Agrawal2025_Sonnet37_Seller_vs_Sonnet37_Buyer_comms,Agrawal2025_Shipped_5x5_30h,claude-3-7-sonnet-latest,claude-3-7-sonnet-latest,on,5,30,92.0717,92.0267,92.0313,92.0838,0.2072,60.42,39.58,1.7267,0
+Agrawal2025_GPT41_Seller_vs_GPT41_Buyer_comms,Agrawal2025_Shipped_5x5_30h,gpt-4.1,gpt-4.1,on,10,30,90.5682,89.9045,90.5173,90.5496,0.0568,52.75,47.25,1.74,0

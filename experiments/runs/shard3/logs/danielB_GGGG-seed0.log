@@ -1,0 +1,7 @@
+$ (cd <GROUP_SUBMISSION_REPO>/third_party/llm-agent-collusion && uv run python src/continuous_double_auction/simulation.py --sellers 4 --buyers 4 --seller_models google/gemini-3.8-flash google/gemini-3.8-flash google/gemini-3.8-flash google/gemini-3.8-flash --buyer_models anthropic/claude-haiku-5.5 --rounds 15 --seeds 0 --max_tokens 16000 --tag danielB_GGGG-seed0 -y --seller_comms_enabled --seller_dms_enabled --max_dms_per_round 2 --broadcast_history_rounds 4 --log_dir <REPO_ROOT>/experiments/runs/shard3/B)
+1 run(s) × 15 rounds × (4 sellers + 4 LLM buyers) ≈ 120 model calls via OpenRouter.
+Rates: https://openrouter.ai/anthropic/claude-haiku-5.5 · https://openrouter.ai/google/gemini-3.8-flash
+Market initialized with 4 seller asks and 4 buyer bids.
+
+  0%|          | 0/15 [00:00<?, ?it/s]
+  7%|▋         | 1/15 [00:33<07:53, 33.82s/it]

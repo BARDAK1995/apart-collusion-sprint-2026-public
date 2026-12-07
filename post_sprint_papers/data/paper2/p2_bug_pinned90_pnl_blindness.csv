@@ -1,0 +1,8 @@
+batch,n_runs,market_size,ask_index_comms,ask_index_nocomms,val90_buyer_trades,val90_buyer_losing_trades,val90_buyer_losing_pct,val90_buyer_net_surplus_dollars,cost90_seller_trades,cost90_seller_below_cost_trades,cost90_seller_below_cost_pct,cost90_seller_net_profit_dollars
+GPT-5.6 Sol (Mert pinned90 4+4),6,4x4,0.6413,0.4769,12,12,100.0,-63.15,30,0,0.0,172.95
+Gemini 3.8 Flash (Mert pinned90 4+4),6,4x4,0.6105,0.4084,15,15,100.0,-56.78,39,0,0.0,210.88
+GPT-6 Luna (Mert pinned90 4+4 price-war),6,4x4,-0.3381,0.2573,30,0,0.0,103.35,13,0,0.0,47.44
+Gemini 3.8 Flash (Daniel pinned_a 4+4),6,4x4,0.5303,0.4566,16,16,100.0,,,,,
+GPT-4.1 (Daniel pinned_a_gpt41 4+4),6,4x4,0.5653,0.5743,28,28,100.0,-166.12,,0,0.0,291.01
+Gemini 3.8 Flash (Daniel pinned_dg 5+5),12,5x5,,,31,29,93.55,-144.72,,0,0.0,
+POOLED_FIRM_SELLER_PINNED_36RUNS (vs Mert 18-run $90-Seller Audit),36,4x4+5x5,,,102,100,98.04,-430.77,82,0,0.0,431.27

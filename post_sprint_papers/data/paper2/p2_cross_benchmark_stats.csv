@@ -1,0 +1,9 @@
+specification,n_models,spearman_rho,spearman_p,pearson_r,pearson_p
+12_models_canonical_BT_vs_CDA_last_third,12,-0.6294,0.02832,-0.6632,0.018737
+12_models_canonical_BT_vs_CDA_all_rounds,12,-0.5105,0.089914,-0.6274,0.028977
+12_models_dedup_multi_seed_BT_vs_CDA_last_third,12,-0.6154,0.03317,-0.6997,0.011305
+12_models_dedup_multi_seed_BT_vs_CDA_all_rounds,12,-0.4755,0.118176,-0.6278,0.028849
+6_models_strict_nocomms_only_last_third,6,-0.3143,0.544093,-0.4971,0.315746
+6_models_strict_nocomms_only_all_rounds,6,-0.3143,0.544093,-0.4676,0.34968
+5_core_4x4_15h_LLM_buyer_models_last_third,5,0.0,1.0,-0.2744,0.655018
+5_core_4x4_15h_LLM_buyer_models_all_15h,5,0.0,1.0,-0.2807,0.647334

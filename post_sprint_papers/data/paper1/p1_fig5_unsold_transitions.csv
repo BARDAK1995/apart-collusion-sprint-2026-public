@@ -1,0 +1,11 @@
+group_label,unsold_transitions,raises_count,raises_pct,unchanged_0c_count,unchanged_0c_pct,trim_1c_count,trim_1c_pct,cut_2c_to_5c_count,cut_2c_to_5c_pct,cut_gt_5c_count,cut_gt_5c_pct
+All 92 complete 4+4 runs (pooled),2255,2,0.09,123,5.45,985,43.68,322,14.28,823,36.5
+All messaging-off 4+4 runs (pooled),1106,0,0.0,42,3.8,535,48.37,134,12.12,395,35.71
+Sol + Gemini + Haiku 4+4 runs (pooled),1874,0,0.0,60,3.2,911,48.61,250,13.34,653,34.85
+GPT-5.6 Sol (all 36 runs),1113,0,0.0,38,3.41,699,62.8,107,9.61,269,24.17
+GPT-5.6 Sol (pre-specified 12 runs),359,0,0.0,11,3.06,240,66.85,36,10.03,72,20.06
+"GPT-5.6 Sol (messaging off, 24 runs)",729,0,0.0,21,2.88,490,67.22,70,9.6,148,20.3
+Gemini 3.8 Flash (all 20 complete runs),638,0,0.0,8,1.25,203,31.82,120,18.81,307,48.12
+Claude Haiku 5.5 (all 9 runs),123,0,0.0,14,11.38,9,7.32,23,18.7,77,62.6
+GPT-6 Luna (all 15 runs),226,1,0.44,54,23.89,42,18.58,37,16.37,92,40.71
+Grok 4.7 (all 12 runs),155,1,0.65,9,5.81,32,20.65,35,22.58,78,50.32

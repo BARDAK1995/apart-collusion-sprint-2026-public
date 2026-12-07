@@ -1,0 +1,3 @@
+round_bucket,n_bids,mean_bid,sd_bid,min_bid,max_bid
+round_1,144,79.632,0.4578,79.2454,80.7996
+rounds_2_plus_frozen,1116,80.0125,0.4621,79.2034,80.7796

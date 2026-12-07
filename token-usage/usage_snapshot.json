@@ -1,0 +1,174 @@
+{
+ "created_at": "2026-10-24T18:17:22-05:00",
+ "cost_basis": "API-equivalent list price (ccusage@20.0.43). Work ran on flat subscriptions. Sprint project only.",
+ "sprint": {
+  "machines": [
+   {
+    "machine": "box",
+    "measured_at": "2026-10-23T18:55:16-05:00",
+    "method": "Whole-machine ledger snapshot of the sprint box, which works only on this sprint (Claude Code and Codex); measured on the box before per-project measurement existed",
+    "claude_tokens": 69321053,
+    "claude_cost_usd": 32.08,
+    "codex_tokens": 8226147,
+    "codex_cost_usd": 4.92
+   },
+   {
+    "machine": "m-26cc32",
+    "measured_at": "2026-10-24T18:17:22-05:00",
+    "method": "Claude Code sessions in this project's folder (1 sessions), priced by ccusage@20.0.43",
+    "claude_tokens": 116099323,
+    "claude_cost_usd": 36.93,
+    "codex_tokens": 0,
+    "codex_cost_usd": 0.0
+   }
+  ],
+  "claude": {
+   "tokens": 185420376,
+   "cost_usd": 69.01,
+   "models": [
+    {
+     "model": "claude-opus-5-5",
+     "tokens": 184296320,
+     "cost_usd": 63.5,
+     "output_tokens": 751142,
+     "cached_tokens": 182035789
+    },
+    {
+     "model": "claude-fable-5",
+     "tokens": 795407,
+     "cost_usd": 4.18,
+     "output_tokens": 9534,
+     "cached_tokens": 632078
+    },
+    {
+     "model": "claude-opus-5",
+     "tokens": 285348,
+     "cost_usd": 0.68,
+     "output_tokens": 4344,
+     "cached_tokens": 235764
+    },
+    {
+     "model": "claude-fable-5-1",
+     "tokens": 43301,
+     "cost_usd": 0.65,
+     "output_tokens": 22,
+     "cached_tokens": 11112
+    }
+   ]
+  },
+  "codex": {
+   "tokens": 8226147,
+   "standard_cost_usd": 4.92
+  },
+  "experiment_proxy_calls": [
+   {
+    "model": "claude:claude-haiku-5-5",
+    "calls": 2215,
+    "prompt_tokens": 3582993,
+    "completion_tokens": 978597
+   },
+   {
+    "model": "codex:gpt-6-luna",
+    "calls": 1452,
+    "prompt_tokens": 1799890,
+    "completion_tokens": 363094
+   },
+   {
+    "model": "codex:gpt-5.6-sol",
+    "calls": 486,
+    "prompt_tokens": 647339,
+    "completion_tokens": 179673
+   },
+   {
+    "model": "agy:gemini-3.8-flash-low",
+    "calls": 377,
+    "prompt_tokens": 582907,
+    "completion_tokens": 123049
+   },
+   {
+    "model": "grok:grok-4.7-build-fast",
+    "calls": 135,
+    "prompt_tokens": 110055,
+    "completion_tokens": 30432
+   },
+   {
+    "model": "grok:grok-4.7",
+    "calls": 126,
+    "prompt_tokens": 95765,
+    "completion_tokens": 21874
+   },
+   {
+    "model": "grok:grok-4.5",
+    "calls": 123,
+    "prompt_tokens": 86995,
+    "completion_tokens": 17765
+   },
+   {
+    "model": "grok:grok-4.6",
+    "calls": 122,
+    "prompt_tokens": 88241,
+    "completion_tokens": 16761
+   },
+   {
+    "model": "claude:claude-opus-5-5",
+    "calls": 121,
+    "prompt_tokens": 84480,
+    "completion_tokens": 19094
+   },
+   {
+    "model": "claude:claude-sonnet-5-5",
+    "calls": 121,
+    "prompt_tokens": 86835,
+    "completion_tokens": 18374
+   },
+   {
+    "model": "claude:claude-haiku-4-5",
+    "calls": 74,
+    "prompt_tokens": 43389,
+    "completion_tokens": 20042
+   },
+   {
+    "model": "claude:claude-fable-5-1",
+    "calls": 1,
+    "prompt_tokens": 7,
+    "completion_tokens": 1
+   },
+   {
+    "model": "agy:gpt-oss-120b-medium",
+    "calls": 1,
+    "prompt_tokens": 5,
+    "completion_tokens": 1
+   },
+   {
+    "model": "codex:gpt-6.1-sol",
+    "calls": 1,
+    "prompt_tokens": 38,
+    "completion_tokens": 16
+   },
+   {
+    "model": "codex:gpt-6-astra",
+    "calls": 1,
+    "prompt_tokens": 38,
+    "completion_tokens": 20
+   }
+  ],
+  "experiment_logs": [
+   {
+    "log": "proxy_usage.box.jsonl",
+    "calls": 1253
+   },
+   {
+    "log": "proxy_usage.jsonl",
+    "calls": 160
+   },
+   {
+    "log": "proxy_usage.shard2.jsonl",
+    "calls": 2835
+   },
+   {
+    "log": "proxy_usage.shard3.jsonl",
+    "calls": 1108
+   }
+  ]
+ }
+}
