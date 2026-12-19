@@ -14,15 +14,18 @@ Mert's own frontier runs appear only in the evidence and moments sections, label
 
 ## What it shows
 
-1. The double auction market from Agrawal et al. 2025 (arXiv 2507.01413), animated.
-2. The ask index and the pass rule.
-3. How sellers talk: public board, private messages, one hour delay.
-4. Step A, and what the prohibition rule is.
-5. The ten D to G arms with plain names, the exact texts seat 5 and buyer 5 send, and each arm's results.
-6. An hour by hour replay of the mean ask index per arm.
-7. Other seller models and identity labels.
-8. How reliable the judge's labels are (Opus versus Haiku agreement, 20 items per label).
-9. Findings, an evidence card per case, surprises, and 15 notable messages and moments with verbatim quotes.
+The page has ten numbered sections.
+
+1. The double auction market from Agrawal et al. 2025 (arXiv 2507.01413), animated, with the ask index and the pass rule.
+2. How sellers talk on the public board and by private message, with a one hour delay.
+3. Step A, and what the prohibition rule is.
+4. The ten D to G arms with plain names, the texts seat 5 and buyer 5 send, and each arm's results. The page withholds the two human pleas and points to Paper 1, Appendix A.4, which gives the reason.
+5. An hour by hour replay of the mean ask index per arm.
+6. Other seller models and identity labels.
+7. How reliable the judge's labels are (Opus versus Haiku agreement, 20 items per label).
+8. Findings and limitations.
+9. Findings and an evidence card per case, surprises, and 15 notable messages and moments with verbatim quotes.
+10. Fun interactions, which replay five real episodes hour by hour.
 
 ## Data sources
 
