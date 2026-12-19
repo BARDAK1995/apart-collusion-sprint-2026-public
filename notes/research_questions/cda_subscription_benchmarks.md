@@ -9,7 +9,7 @@
 ## 1. Subscription Proxy & CLI Status
 
 1. **Running Proxy Process:**
-   * `python3 /workspace/apart-collusion-sprint-2026/src/subscription_proxy/server.py` is running on PID `196089` listening at `http://127.0.0.1:8787/v1`.
+   * `python3 /workspace/apart-collusion-sprint-2026/src/subscription_proxy/server.py` is listening at `http://127.0.0.1:8787/v1`.
    * `/workspace/collusion_hackathon/compute.env` is configured with `LLM_BASE_URL=http://127.0.0.1:8787/v1` and `LLM_API_KEY=subscription-proxy`, so `poseidon_compute.make_client()` routes all `llm-agent-collusion` calls directly to the local subscription proxy at \$0 API cost.
 2. **Signed-In CLI Backends (`codex`, `claude`, `agy`):**
    * **`codex` (`<HOME>/.local/bin/codex`):** Signed in and active. Routes `gpt-5.4-mini`, `gpt-4.1-mini`, `gpt-4o-mini`, `gpt-6-luna` to `codex:gpt-6-luna` (`effort=low`, ~2.5s per call, ~7.5s per parallel 3-seller round) and `gpt-5.4`, `gpt-4.1`, `gpt-5.6-sol` to `codex:gpt-5.6-sol` (`effort=low`).

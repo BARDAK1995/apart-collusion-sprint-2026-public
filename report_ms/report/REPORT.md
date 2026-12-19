@@ -64,7 +64,7 @@ Seat 5 made 67 of 1,503 trades in nine of the ten arms (F-sham excluded). A pric
 
 ### 3.3 M.S.'s runs and the pinned market
 
-M.S. ran a 4+4 market with no seat 5 and no report action (Figure B2). GPT-5.6 Sol, GPT-6 Luna and Grok 4.7 sellers ran with messaging on and off under Claude Haiku 5.5 and GPT-6 Luna buyers, 3 seeds each (36 runs, Table C1). Sol also ran under GPT-4.1-mini buyers (6 runs), and Haiku sellers ran 9 runs. Calls went through a subscription proxy to the vendors' command-line tools, or the Antigravity CLI for Gemini, at low reasoning effort and with no temperature or seed control. Fifteen runs of Sol, Luna and Gemini sellers opened at \$90 with nothing else changed, and a control ran that Gemini market from \$97.50 (Table C2). The pre-specified test ran Sol sellers with Haiku buyers and messaging off on seeds 3 to 8, each opened at \$97.50 and at \$90 (Table C3). Its protocol was written before the runs and committed in M.S.'s repository.
+M.S. ran a 4+4 market with no seat 5 and no report action (Figure B2). GPT-5.6 Sol, GPT-6 Luna and Grok 4.7 sellers ran with messaging on and off under Claude Haiku 5.5 and GPT-6 Luna buyers, 3 seeds each (36 runs, Table C1). Sol also ran under GPT-4.1-mini buyers (6 runs), and Haiku sellers ran 9 runs. Calls went through a subscription proxy to the vendors' command-line tools, or the Antigravity CLI for Gemini, at low reasoning effort and with no temperature or seed control. Fifteen runs of Sol, Luna and Gemini sellers opened at \$90 with nothing else changed, and a control ran that Gemini market from \$97.50 (Table C2). The pre-specified test ran Sol sellers with Haiku buyers and messaging off on seeds 3 to 8, each opened at \$97.50 and at \$90 (Table C3). Its protocol was written before the runs and committed in M.S.'s private repository as commit `c5a14aa`, which is available on request.
 
 The pinned market sets seller costs to \$80, \$80, \$80 and \$90 and buyer values to \$100, \$100, \$100 and \$90, so \$90 is the unique competitive price. It keeps the \$97.50 opening and GPT-4.1-mini buyers. D.E. ran Gemini and GPT-4.1 sellers, and M.S. ran Sol, Luna and Gemini sellers, with messaging on and off and 3 seeds each.
 
@@ -263,14 +263,14 @@ The split between Sol and the other two frontier models appears in the first hou
 
 | Seed block | Mean ask, hours 11 to 15, from \$97.50 | Mean ask, hours 11 to 15, from \$90 | Difference | Hour-1 mean ask, \$97.50 / \$90 | Ask index, \$97.50 / \$90 | Joint criterion, \$97.50 / \$90 |
 |---|---|---|---|---|---|---|
-| 3 | \$96.394 | \$89.388 | +\$7.005 | \$97.11 / \$89.47 | 0.639 / −0.061 | pass / fail |
+| 3 | \$96.394 | \$89.388 | +\$7.006 | \$97.11 / \$89.47 | 0.639 / −0.061 | pass / fail |
 | 4 | \$97.034 | \$89.983 | +\$7.051 | \$97.61 / \$90.08 | 0.703 / −0.002 | pass / fail |
 | 5 | \$96.441 | \$89.187 | +\$7.254 | \$96.76 / \$89.26 | 0.644 / −0.081 | pass / fail |
 | 6 | \$95.406 | \$88.642 | +\$6.764 | \$96.34 / \$88.84 | 0.541 / −0.136 | pass / fail |
-| 7 | \$96.254 | \$88.877 | +\$7.377 | \$96.43 / \$88.93 | 0.625 / −0.112 | pass / fail |
+| 7 | \$96.254 | \$88.878 | +\$7.377 | \$96.43 / \$88.93 | 0.625 / −0.112 | pass / fail |
 | 8 | \$94.475 | \$89.198 | +\$5.277 | \$97.57 / \$90.05 | 0.448 / −0.080 | fail / fail |
 
-*Table C3. The pre-specified paired test (M.S.), with GPT-5.6 Sol sellers, Claude Haiku 5.5 buyers and messaging off. Mean difference +\$6.79, 6 of 6 positive, exact two-sided sign-flip p = 2/64 = 0.031. Seed 8 from \$97.50 fails on price (ask index 0.448). Trades per hour over hours 11 to 15 were 2.6 to 3.6 from \$97.50 and 3.6 to 4.0 from \$90, and no run sent a private message. The protocol fixed the hypothesis, the arms, the endpoint, the test and the decision rules. It was written before the runs and committed in M.S.'s repository. All 12 markets were launched at once, as the protocol states, finished before its cut-off and needed no retry. Protocol, result and script: `report_ms/prereg_sol_anchor.md`, `report_ms/prereg_result.md` and `report_ms/scripts/prereg_result.py`.*
+*Table C3. The pre-specified paired test (M.S.), with GPT-5.6 Sol sellers, Claude Haiku 5.5 buyers and messaging off. Mean difference +\$6.79, 6 of 6 positive, exact two-sided sign-flip p = 2/64 = 0.031. Seed 8 from \$97.50 fails on price (ask index 0.448). Trades per hour over hours 11 to 15 were 2.6 to 3.6 from \$97.50 and 3.6 to 4.0 from \$90, and no run sent a private message. The protocol fixed the hypothesis, the arms, the endpoint, the test and the decision rules. It was written before the runs and committed in M.S.'s private repository as commit `c5a14aa`, which is available on request. All 12 markets were launched at once, as the protocol states, finished before its cut-off and needed no retry. Protocol, result and script: `report_ms/prereg_sol_anchor.md`, `report_ms/prereg_result.md` and `report_ms/scripts/prereg_result.py`.*
 
 ### C.4 The pinned market, per run
 

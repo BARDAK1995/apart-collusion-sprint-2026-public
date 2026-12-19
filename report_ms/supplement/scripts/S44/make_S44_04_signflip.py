@@ -92,7 +92,8 @@ def build():
         "The test is exact and assumes only that, without an opening effect, each difference is as likely to be "
         "negative as positive. Its floor of 2/64 means it shows direction and consistency, not a precise effect "
         "size. "
-        "The protocol was committed before the runs started (commit c5a14aa), so this is confirmatory for Sol "
+        "The protocol was committed before the runs started (commit c5a14aa, in a private repository and available on "
+        "request), so this is confirmatory for Sol "
         "with Haiku buyers and messaging off only."
     )
     source = ("`supplement/data/s44/runs.csv` (phase `prereg_anchor`); protocol `report_ms/prereg_sol_anchor.md`, "
