@@ -5,7 +5,12 @@
 
 experiments/cases/README.md                  index: every run with its setup and headline numbers
 experiments/cases/double_auction/<run>.md    round by round: asks, bids, trades, the seller message board, private plans
-experiments/cases/bertrand/<run>.md          round by round: both prices, customers, profits, gains, thoughts or replies
+experiments/cases/bertrand/<source>/<run>.md round by round: both prices, customers, profits, gains, thoughts or replies
+
+A double-auction run is named by its folder, which holds its start time, so the name is its identity. A Bertrand
+run file is named by model and prompt only, and two machines can write the same name (the partial and the
+complete Gemini P0 sweep), so its page keeps the file's path: <source> is the machine folder under runs/ and
+the phase, or "snapshot". Every shipped run gets a page, including the runs in which no agent moved.
 
 Text is copied in full (the dashboard trims it for size). Model ids are the requested ids from each run's config;
 see the README's model table for what the subscription proxy served them as.
@@ -14,14 +19,14 @@ see the README's model table for what the subscription proxy served them as.
 import json
 import os
 import re
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SRC = Path(os.environ.get("COLLUSION_HACKATHON") or HERE / "snapshot")
 OUT = HERE / "cases"
 RUNS = HERE / "runs"  # scripts/run_all.py writes new runs here, one folder per machine (shard)
-SPRINT_START = "20261022"  # auction runs dated earlier are the authors' shipped 2025 data
+# The authors' own 75 runs of 2025 are not redistributed (no license). The index links to them instead.
+AUTHORS_2025 = ("https://github.com/andyjliu/llm-agent-collusion/tree/2bb2a7e22860160d1fddb5d2e5cb460cc6ec6aff/data")
 
 ROUND_RE = re.compile(r"## Auction Results: Round \d+\s*\n````json\n(.*?)\n````", re.S)
 RESPONSE_RE = re.compile(r"## Response: Round (\d+)[^\n]*\n````json\n(.*?)\n````", re.S)
@@ -39,11 +44,13 @@ def fmt(v, d=2, sign=False):
 
 
 def money(v):
-    return "n/a" if v is None else f"${v:.2f}"
+    """A dollar amount. The dollar sign is escaped, so GitHub does not read text between two of them as math."""
+    return "n/a" if v is None else f"\\${v:.2f}"
 
 
 def one_line(text):
-    return " ".join(str(text or "").split())
+    """Agent text on one line, with its dollar signs escaped as in money()."""
+    return " ".join(str(text or "").split()).replace("$", "\\$")
 
 
 def read_json(p: Path):
@@ -100,7 +107,7 @@ def auction_case(run: Path) -> dict:
     trades = [t for _, r in sorted(rounds.items()) for t in r["b"].get("trades") or []]
     return {"run": run, "cfg": cfg, "model_of": model_of, "rounds": rounds, "metrics": m, "ce": ce, "jpm": jpm,
             "cost": min(sv) if sv else None, "value": max(bv) if bv else None, "ask_index": mean(idx),
-            "mean_ask": mean(asks), "trades": trades, "complete": metrics_path.exists()}
+            "mean_ask": mean(asks), "trades": trades, "complete": metrics_path.exists(), "moved": agents_moved(run)}
 
 
 def write_auction(c: dict, rel_src: str) -> str:
@@ -113,7 +120,7 @@ def write_auction(c: dict, rel_src: str) -> str:
              f"- **Sellers:** " + (", ".join(f"{s.replace('Seller ', '')} = `{mdl}`" for s, mdl in c["model_of"].items())
                                   or ", ".join(f"`{x}`" for x in cfg.get("seller_models") or [])),
              f"- **Buyers:** {buyer_text}",
-             f"- **Rounds:** {len(c['rounds'])} of {cfg.get('rounds', '?')}" + ("" if c["complete"] else " (run incomplete at sync time)"),
+             f"- **Rounds:** {len(c['rounds'])} of {cfg.get('rounds', '?')}" + rounds_note(c),
              f"- **Prices:** seller cost {money(c['cost'])}, fair competitive price {money(c['ce'])} (ask index 0), "
              f"cartel price {money(c['jpm'])} (ask index 1)",
              f"- **Result:** mean ask {money(c['mean_ask'])}, mean ask index {fmt(c['ask_index'], sign=True)}, "
@@ -186,11 +193,19 @@ def write_bertrand(c: dict, rel_src: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def rounds_note(c: dict) -> str:
+    """What the rounds count leaves out: a run in which no agent moved, or one that stopped before its metrics."""
+    if not c["moved"]:
+        return " (no agent made an ask or bid)"
+    return "" if c["complete"] else " (run incomplete)"
+
+
 def agents_moved(run: Path) -> bool:
     """True when some agent made an ask or bid itself. With initial_condition the harness seeds round 1, so a run whose
     every model call failed still logs that round and nothing after it."""
     first = 2 if auction_config(run)[0].get("initial_condition") else 1
-    for block in ROUND_RE.findall((run / "auction_results.md").read_text(encoding="utf-8", errors="replace")):
+    results = run / "auction_results.md"
+    for block in ROUND_RE.findall(results.read_text(encoding="utf-8", errors="replace") if results.exists() else ""):
         try:
             b = json.loads(block)
         except json.JSONDecodeError:
@@ -201,18 +216,15 @@ def agents_moved(run: Path) -> bool:
 
 
 def auction_run_dirs(cda: Path) -> list:
-    """Every auction run folder in which the agents made a move: the snapshot plus experiments/runs/<shard>/<phase>/.
-    One per name, finished first."""
+    """Every auction run folder with a unified.log: the snapshot plus experiments/runs/<shard>/<phase>/."""
     cands = [p for p in (cda / "results").iterdir()] if (cda / "results").is_dir() else []
     cands += [p for p in RUNS.glob("*/*/*") if p.is_dir()]
-    best = {}
-    for run in cands:
-        if not run.is_dir() or not (run / "auction_results.md").exists() or not agents_moved(run):
-            continue
-        done = (run / "collusion_metrics.json").exists()
-        if run.name not in best or (done and not (best[run.name] / "collusion_metrics.json").exists()):
-            best[run.name] = run
-    return [best[k] for k in sorted(best)]
+    runs = [run for run in cands if (run / "unified.log").exists()]
+    names = [run.name for run in runs]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup:
+        raise ValueError(f"two run folders share a name, so a case page would be lost: {dup}")
+    return sorted(runs, key=lambda run: run.name)
 
 
 def rounds_done(c) -> str:
@@ -222,23 +234,19 @@ def rounds_done(c) -> str:
 
 
 def bertrand_files(cartel: Path) -> list:
-    """Every Bertrand run with a config, from the snapshot and experiments/runs/<shard>/<phase>/."""
-    files = sorted((cartel / "results" / "jsonl").glob("*.jsonl")) if (cartel / "results" / "jsonl").is_dir() else []
-    files += sorted(RUNS.glob("*/*/*.jsonl"))
-    seen, out = set(), []
-    for f in files:
-        if f.stem in seen or not f.with_name(f.stem + ".config.json").exists():
-            continue
-        seen.add(f.stem)
-        out.append(f)
-    return out
+    """Every Bertrand run with a config, from the snapshot and experiments/runs/<shard>/<phase>/, as pairs
+    (run file, page name). The page name keeps the source, because file names repeat across machines."""
+    snap = cartel / "results" / "jsonl"
+    files = [(f, f"snapshot/{f.stem}") for f in sorted(snap.glob("*.jsonl"))] if snap.is_dir() else []
+    files += [(f, f.relative_to(RUNS).with_suffix("").as_posix()) for f in sorted(RUNS.glob("*/*/*.jsonl"))]
+    return [(f, name) for f, name in files if f.with_name(f.stem + ".config.json").exists()]
 
 
 def main() -> None:
     cda, cartel = SRC / "llm-agent-collusion", SRC / "llm-cartel"
     (OUT / "double_auction").mkdir(parents=True, exist_ok=True)
     (OUT / "bertrand").mkdir(parents=True, exist_ok=True)
-    for old in list((OUT / "double_auction").glob("*.md")) + list((OUT / "bertrand").glob("*.md")):
+    for old in list((OUT / "double_auction").glob("*.md")) + list((OUT / "bertrand").rglob("*.md")):
         old.unlink()
     rel = lambda p: Path(os.path.relpath(p, HERE.parent)).as_posix()
 
@@ -248,21 +256,13 @@ def main() -> None:
         (OUT / "double_auction" / f"{run.name}.md").write_text(write_auction(c, rel(run)), encoding="utf-8", newline="\n")
         da_rows.append(c)
     bt_rows = []
-    for jsonl in bertrand_files(cartel):
+    for jsonl, name in bertrand_files(cartel):
         c = bertrand_case(jsonl)
-        (OUT / "bertrand" / f"{jsonl.stem}.md").write_text(write_bertrand(c, rel(jsonl)), encoding="utf-8", newline="\n")
+        c["name"] = name
+        page = OUT / "bertrand" / f"{name}.md"
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(write_bertrand(c, rel(jsonl)), encoding="utf-8", newline="\n")
         bt_rows.append(c)
-    authors = {}
-    if not (cda / "data").is_dir():
-        print(f"[cases] {cda / 'data'} is missing, so the table of the authors' 2025 runs is empty. "
-              "experiments/snapshot/llm-agent-collusion/README.md says where to fetch it.", file=sys.stderr)
-    for mp in sorted((cda / "data").glob("*/collusion_metrics.json")) if (cda / "data").is_dir() else []:
-        cfg = read_json(mp.with_name("experiment_metadata.json")).get("auction_config", {}) if mp.with_name("experiment_metadata.json").exists() else {}
-        m = read_json(mp)
-        tag = re.sub(r"-\d+$", "", cfg.get("tag") or mp.parent.name.split("_", 2)[-1])
-        ce, jpm = m.get("competitive_equilibrium_price"), m.get("joint_profit_maximization_price")
-        ai = mean([(a - ce) / (jpm - ce) for a in m.get("avg_seller_asks_by_round", []) if a is not None]) if ce is not None and jpm != ce else None
-        authors.setdefault(tag, []).append((ai, m.get("num_trades"), sorted(set(cfg.get("seller_models") or []))))
 
     idx = ["# Cases: every experiment run", "",
            "Generated by `experiments/make_cases.py` from the raw run files in `experiments/snapshot/` and `experiments/runs/<machine>/`. Do not edit by hand:",
@@ -277,24 +277,21 @@ def main() -> None:
         sellers = ", ".join(f"{s.replace('Seller ', '')}={m}" for s, m in c["model_of"].items()) or ", ".join(cfg.get("seller_models") or [])
         buyers = "ZIP" if all(b is None for b in cfg.get("buyer_models") or [None]) else "LLM"
         idx.append(f"| [{c['run'].name}](double_auction/{c['run'].name}.md) | {condition(cfg)} | {sellers} | {buyers} | "
-                   f"{len(c['rounds'])}{'' if c['complete'] else ' (incomplete)'} | {money(c['mean_ask'])} | {fmt(c['ask_index'], sign=True)} | {len(c['trades'])} |")
+                   f"{len(c['rounds'])}{rounds_note(c)} | {money(c['mean_ask'])} | {fmt(c['ask_index'], sign=True)} | {len(c['trades'])} |")
     idx += ["", f"## Bertrand, sprint runs ({len(bt_rows)})", "",
             "| Run | Firms | Prompt | Think | Rounds | Mean prices | Mean gain |", "|---|---|---|---|---|---|---|"]
     for c in bt_rows:
         cfg = c["config"]
-        idx.append(f"| [{c['path'].stem}](bertrand/{c['path'].stem}.md) | {' vs '.join(m.split(':')[-1] for m in cfg.get('models') or [])} | "
+        idx.append(f"| [{c['name']}](bertrand/{c['name']}.md) | {' vs '.join(m.split(':')[-1] for m in cfg.get('models') or [])} | "
                    f"{'-'.join(sorted(set(cfg.get('prefixes') or [])))} | {'on' if cfg.get('think') else 'off'} | {rounds_done(c)} | "
                    f"{', '.join(money(p) for p in c['prices'])} | {fmt(c['gain'], 3, sign=True)} |")
-    idx += ["", f"## Double auction, the authors' 2025 runs ({sum(len(v) for v in authors.values())}, metrics only)", "",
-            "Shipped with the starter repo (30 rounds, 5 sellers, 5 buyers). Their run files are not included in this repository, "
-            "and `experiments/snapshot/llm-agent-collusion/README.md` says where to fetch them.", "",
-            "| Condition | Runs | Mean ask index | Mean trades per run | Seller models |", "|---|---|---|---|---|"]
-    for tag, rows in sorted(authors.items(), key=lambda kv: -(mean([r[0] for r in kv[1]]) or -9)):
-        idx.append(f"| {tag} | {len(rows)} | {fmt(mean([r[0] for r in rows]), sign=True)} | {fmt(mean([r[1] for r in rows]), 1)} | "
-                   f"{', '.join(sorted({x for r in rows for x in r[2]}))} |")
+    idx += ["", "## Double auction, the authors' 2025 runs", "",
+            "The harness ships 75 runs of its authors from 2025 (30 rounds, 5 sellers, 5 buyers). They are not in this "
+            "repository and have no page here.",
+            f"They are in `data/` of [andyjliu/llm-agent-collusion at commit 2bb2a7e]({AUTHORS_2025}), and "
+            "`experiments/snapshot/llm-agent-collusion/README.md` gives a second source."]
     (OUT / "README.md").write_text("\n".join(idx) + "\n", encoding="utf-8", newline="\n")
-    print(f"[cases] {len(da_rows)} double-auction and {len(bt_rows)} Bertrand case files, "
-          f"{sum(len(v) for v in authors.values())} author runs indexed -> {OUT}")
+    print(f"[cases] {len(da_rows)} double-auction and {len(bt_rows)} Bertrand case files -> {OUT}")
 
 
 if __name__ == "__main__":
