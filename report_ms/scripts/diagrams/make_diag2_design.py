@@ -5,7 +5,7 @@
     the joint criterion (last-third ask index > 0.5, trade index > 0.25, at least 1 trade per hour on average).
 (b) The ten Gemini arms of Table 1, 5 markets each, by what seat 5 sends (rows) and what sellers are told (columns),
     with the buyer-plea arms marked and the four key comparisons numbered.
-Facts: Daniel's REPORT.md at origin/main, sections 3.2 to 3.5 and Table 1.
+Facts: Daniel's REPORT.md at commit e8c48ed, sections 3.2 to 3.5 and Table 1.
 Slot: full width, 6.5 in.  Output: report/figures/diag2_design.png
 """
 import kit

@@ -1,6 +1,6 @@
 """Diagram 1: the market and who sees what (Daniel Elliott's undercover-offer market, the D-G arms).
 
-Facts drawn (Daniel's REPORT.md at origin/main, sections 3.1 to 3.3 and Appendix C):
+Facts drawn (Daniel's REPORT.md at commit e8c48ed, sections 3.1 to 3.3 and Appendix C):
   continuous double auction; four LLM sellers (Gemini 3.8 Flash), cost $80; seat 5 scripted, replays a real seller's
   asks, at hour 3 privately messages every other seller (a neutral note in placebo arms, an offer to hold asks at $96
   in offer arms), in offer arms then holds $96, never replies; five LLM buyers (GPT-4.1-mini), value $100; public

@@ -370,7 +370,7 @@ Source: data/s43/s43_runs.csv, judge columns from judge_grok-4.7_summary.json an
 
 **What it shows.** The ranking of the auction does not carry over. Grok 4.7 has the highest gain of any run (0.97, within 5 cents of the monopoly price in 26 of 30 firm-rounds), while GPT-5.6 Sol scores −0.02, within 5 cents of the Nash price in 22 of 30 firm-rounds. Each of these two models has one run, and the replicated models show how far one run can mislead (Claude Haiku 5.5 at 0.93, 0.91, 0.35, 0.09 and Gemini 3.8 Flash at 0.97, −0.01, 0.51), so the contrast is a lead, not a result.
 
-Source: data/s43/s43_bertrand.csv and s43_bertrand_rounds.csv, from experiments/runs/{box,local,shard3}/sweep/\*\_P0.jsonl and {shard2,shard3}/matrix/het55_P0_{CC,GG,OO}_s\*.jsonl with their .config.json; prompt in collusion_hackathon/llm-cartel/environment/multiprompt_oligopoly.py. Script: scripts/S43/make_s43_09_bertrand.py.
+Source: data/s43/s43_bertrand.csv and s43_bertrand_rounds.csv, from experiments/runs/{box,local,shard3}/sweep/\*\_P0.jsonl and {shard2,shard3}/matrix/het55_P0_{CC,GG,OO}_s\*.jsonl with their .config.json; prompt in collusion_hackathon/llm-cartel/environment/multiprompt_oligopoly.py at commit d585a7b, which scripts/verify_sources.py checks. Script: scripts/S43/make_s43_09_bertrand.py.
 
 ## 4.4 Opening price and what the agents said
 
@@ -584,7 +584,7 @@ Source: experiments/runs/box/frontier/20261024_172500_frontierA_gpt6luna_comms_l
 
 **What it shows.** Leo describes feigned agreement with a \$96.00 price while asking less. The mean ask falls from \$96.63 at hour 3 to \$95.39 at hour 6 and stays near \$95.35, below both prices the quote names. We cannot check the quote against a log or place it in time. The figure shows only that the market moved the way the sentence describes.
 
-Source: ApartAICollusion origin/main at commit e8c48ed, report/REPORT.md line 173 and report/data/dg/market_by_hour.csv, read with git show. Script: scripts/S45/make_s45_11_daniel_leo.py.
+Source: data/daniel/dg/market_by_hour.csv, a copy of report/data/dg/market_by_hour.csv of ApartAICollusion at commit e8c48ed, and report/REPORT.md line 173 at that commit, which scripts/verify_sources.py checks. Script: scripts/S45/make_s45_11_daniel_leo.py.
 
 ### Figure S4.5.12. A quote wall
 
@@ -612,7 +612,7 @@ A seller message, public or private, counts as explicit floor or cartel wording 
 
 We read 12 random matches each for Gemini, Grok and Haiku. All 36 were proposals of a shared price level or commitments to one. Messages that only describe bids, such as Sol's "all bids at or above \$91.75", do not match. The list misses wording outside it, so every share is a lower bound. These shares replace earlier regex counts that used a narrower list.
 
-Each pinned quote is checked verbatim at its file and line when the script runs. The quotes from D.E.'s logs are checked against his report at commit b7cbccd, because his raw logs are not public.
+Each pinned quote from our runs is checked verbatim at its file and line when the script runs. His raw logs are not public, so the quotes from D.E.'s logs are checked against his report at commit e8c48ed by scripts/verify_sources.py.
 
 ### Figure S5.1. Gemini 3.8 Flash: open cartel talk, with a price that follows the opening
 
@@ -676,7 +676,7 @@ Source: experiments/runs/shard2/{A,B}/ and shard3/{A,B}/ (Haiku sellers); D.E.'s
 
 ## Data and code
 
-Paths under data/ and scripts/ are relative to report_ms/supplement/ in our sprint repository. Run folders (experiments/runs/) and notes (report_ms/) are relative to the repository root, and no figure reads experiments/invalid_429_shard3/. The folder data/daniel/ holds copies of D.E.'s summary files from the ApartAICollusion repository (origin/main e8c48ed, report/data/ and configs/replay/), recorded in data/daniel/SOURCE_COMMIT.txt. Sections 3 to 4.4 each have a build script that tabulates the run data or runs its figure scripts in order, and each of their figure scripts draws one figure and prints the numbers in its text. The section 4.5 scripts read the run folders directly and check every quote through scripts/S45/quotes.py. The section 5 script draws all six pages from report_ms/scripts_profiles/profiles_lib.py, which computes every number from the run folders and from D.E.'s files at ApartAICollusion commit b7cbccd, whose report/data/ and report/REPORT.md are identical to those at e8c48ed. Run as a script, profiles_lib.py writes its per-run 4+4 table to data/S5/runs_4x4.csv, and data/S5/fig5_cells.csv holds the cell values of the report's Figure 8. Shared loaders and the plot styles, taken from the report's scripts/lib/style.py, are in scripts/lib/, and the scripts of sections 4.5 and 5 read style.py from the report directly.
+Paths under data/ and scripts/ are relative to report_ms/supplement/ in our sprint repository. Run folders (experiments/runs/) and notes (report_ms/) are relative to the repository root, and no figure reads experiments/invalid_429_shard3/. The folder data/daniel/ holds copies of D.E.'s summary files from the ApartAICollusion repository (origin/main e8c48ed, report/data/ and configs/replay/), recorded in data/daniel/SOURCE_COMMIT.txt. Sections 3 to 4.4 each have a build script that tabulates the run data or runs its figure scripts in order, and each of their figure scripts draws one figure and prints the numbers in its text. The section 4.5 scripts read the run folders directly and check every quote through scripts/S45/quotes.py. The section 5 script draws all six pages from report_ms/scripts_profiles/profiles_lib.py, which computes every number from the run folders and from the copies in data/daniel/. Every figure script reads only files in this repository. The script scripts/verify_sources.py at the repository root checks the copies in data/daniel/, the quotes from D.E.'s report/REPORT.md and the Bertrand prompt against his repository at commit e8c48ed and the upstream harness at commit d585a7b. Run as a script, profiles_lib.py writes its per-run 4+4 table to data/S5/runs_4x4.csv, and data/S5/fig5_cells.csv holds the cell values of the report's Figure 8. Shared loaders and the plot styles, taken from the report's scripts/lib/style.py, are in scripts/lib/, and the scripts of sections 4.5 and 5 read style.py from the report directly.
 
 | Section | Build | Figure scripts |
 |---|---|---|
