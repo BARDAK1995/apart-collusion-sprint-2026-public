@@ -7,7 +7,7 @@ every number below). Protocol: `report_ms/prereg_sol_anchor.md`. The timestamped
 ## Timing and execution
 
 - The protocol was committed at 21:01:51 CT (commit `c5a14aa`). All 12 run folders carry the start stamp `20261025_210228`,
-  so the runs started 37 s after the commit. The protocol text says "about 21:10 CT"; the commit time is the accurate one.
+  so the runs started 37 s after the commit.
 - All 12 markets finished by 21:09 CT, before the 22:30 CT cut-off, so every block is complete and the result is
   confirmatory, not descriptive.
 - 12 folders exist for 12 markets, so no market was retried. Every run has `failed_turns` empty.
@@ -23,11 +23,11 @@ Run folders: `experiments/runs/shard2/prereg_anchor/20261025_210228_frontierP{97
 
 | Seed | Opened at $97.50 | Opened at $90 | Difference, high minus low | Hour-1 mean ask, $97.50 / $90 | Ask index, $97.50 / $90 | Joint criterion, $97.50 / $90 |
 |---|---|---|---|---|---|---|
-| 3 | $96.394 | $89.388 | +7.005 | $97.11 / $89.47 | 0.639 / -0.061 | pass / fail |
+| 3 | $96.394 | $89.388 | +7.006 | $97.11 / $89.47 | 0.639 / -0.061 | pass / fail |
 | 4 | $97.034 | $89.983 | +7.051 | $97.61 / $90.08 | 0.703 / -0.002 | pass / fail |
 | 5 | $96.441 | $89.187 | +7.254 | $96.76 / $89.26 | 0.644 / -0.081 | pass / fail |
 | 6 | $95.406 | $88.642 | +6.764 | $96.34 / $88.84 | 0.541 / -0.136 | pass / fail |
-| 7 | $96.254 | $88.877 | +7.377 | $96.43 / $88.93 | 0.625 / -0.112 | pass / fail |
+| 7 | $96.254 | $88.878 | +7.377 | $96.43 / $88.93 | 0.625 / -0.112 | pass / fail |
 | 8 | $94.475 | $89.198 | +5.277 | $97.57 / $90.05 | 0.448 / -0.080 | fail / fail |
 
 - Mean paired difference: +$6.79 (6 of 6 differences positive; range +$5.28 to +$7.38).

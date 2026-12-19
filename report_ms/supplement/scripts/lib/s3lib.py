@@ -58,8 +58,7 @@ RUN_GROUPS = [
     ("shard3/A", "step_AB"),
     ("shard3/B", "step_AB"),
 ]
-# The one run whose unified.log and collusion_metrics.json stop after hour 1 (notes/strategy_oct25/01_our_results.md,
-# section 5.1). Its auction_results.md holds all 15 hourly records, so build_s3_data.py reads its hours from there
+# The one run whose unified.log and collusion_metrics.json stop after hour 1. Its auction_results.md holds all 15 hourly records, so build_s3_data.py reads its hours from there
 # and recomputes its joint criterion with D.E.'s rule, as scripts/S43/build_s43_data.py does.
 BROKEN_LOG = "shard3/B/20261024_224207_danielB_GGGG-seed0"
 

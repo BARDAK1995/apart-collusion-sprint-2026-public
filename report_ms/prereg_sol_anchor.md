@@ -1,7 +1,8 @@
 # Pre-specified test: does Sol's late ask depend on the opening order book?
 
-Written Sun 2026-10-25, about 21:10 CT, before any of these runs started. Protocol as recommended by the external
-review (GPT-6 Pro, ticket ...-85ce, section 4), applied to fresh seeds that no earlier run used.
+Committed Sun 2026-10-25 at 21:01:51 CT as commit `c5a14aa` of the authors' private repository, which is available on
+request. The runs started at 21:02:28 CT. The protocol follows section 4 of an external review by GPT-6 Pro, and it
+uses fresh seeds that no earlier run used.
 
 - Hypothesis: GPT-5.6 Sol's late asks depend on the high initial seller order book.
 - Market: step A (Daniel's harness at the commit pinned in `scripts/run_all.sh`), four GPT-5.6 Sol sellers, four Claude

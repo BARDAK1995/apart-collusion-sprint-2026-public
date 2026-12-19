@@ -8,8 +8,8 @@ and change nothing else: 0 of 21 runs pass (Sol 12, Luna 3, Gemini 3.8 Flash 6).
 protocol committed before the runs, seed blocks 3 to 8, Sol (Haiku 5.5 buyers, messaging off) opened at $97.50
 and at $90, endpoint the mean ask over hours 11 to 15, exact paired sign-flip test over 64 sign patterns: all 6
 pairs higher at $97.50, mean +$6.79, p = 0.031.
-Sources: report_ms/prereg_sol_anchor.md, report_ms/prereg_result.md, notes/strategy_oct25/README.md and
-01_our_results.md, data/ms_runs.csv.
+Sources: report_ms/prereg_sol_anchor.md, report_ms/prereg_result.md, data/ms_runs.csv and the run folders it
+lists.
 Slot: full width, 6.5 in.  Output: report/figures/diag3_our_tests.png
 """
 import kit

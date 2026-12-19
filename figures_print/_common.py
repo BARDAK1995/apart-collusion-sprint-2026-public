@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPORT_MS = HERE.parent / "report_ms"           # mert_sprint/report_ms (public) or report_ms (private repo)
+REPORT_MS = HERE.parent / "report_ms"
 sys.dont_write_bytecode = True                  # never write into report_ms/
 for p in (REPORT_MS / "scripts" / "lib", REPORT_MS / "scripts" / "figures",
           REPORT_MS / "supplement" / "scripts" / "lib", REPORT_MS / "supplement" / "scripts" / "S3"):

@@ -2,13 +2,13 @@
 
 Built 2026-10-25. Every figure is drawn from files inside `report_ms/data/`. Every number below was printed from those files by the figure scripts or by `scripts/lib/load.py`.
 
-This file keeps the script numbering. In the v3 report (`review/v3/ARCHITECTURE.md`, section 5) the body figures are Figure 1 `diag1_market.png`, Figure 2 `fig1_offer.png`, Figure 3 `fig2_warning.png`, Figure 4 `fig3_talk_vs_price.png` and Figure 5 `fig4_opening_price.png`. Appendix figures: B1 `diag2_design.png`, B2 `diag3_our_tests.png`, D1 `fig5_model_profiles.png`. The frozen `report/REPORT.md` numbered the four data figures 4 to 7.
+This file keeps the script numbering. In `report/REPORT.md` the body figures are Figure 1 `fig1_offer.png`, Figure 2 `fig2_warning.png`, Figure 3 `fig3_talk_vs_price.png` and Figure 4 `fig4_opening_price.png`. The appendix figures are B1 `diag2_design.png`, B2 `diag3_our_tests.png`, B3 `diag1_market.png` and D1 `fig5_model_profiles.png`.
 
 ## Layout and how to rebuild
 
 | Path | What it is |
 |---|---|
-| `data/daniel/` | Copies of Daniel's CSVs from `ApartAICollusion` at commit `b7cbccd` (`origin/main`): `dg/table3_extra.csv`, `dg/market_by_run.csv`, `dg/outcomes_by_arm.csv`, `dg_gpt41/outcomes_by_arm.csv`, `dg_haiku/outcomes_by_arm.csv`. |
+| `data/daniel/` | Copies of Daniel's CSVs from `ApartAICollusion` at commit `b7cbccd`, whose `report/data/` is identical to commit `e8c48ed`: `dg/table3_extra.csv`, `dg/market_by_run.csv`, `dg/outcomes_by_arm.csv`, `dg_gpt41/outcomes_by_arm.csv`, `dg_haiku/outcomes_by_arm.csv`. |
 | `data/ms_runs.csv` | Our 60 runs, one row per run. Columns: folder, phase, seller_model, buyer_model, messaging, opening_price, seed, ask_index, trade_index, trades_per_round, passed, private_messages, ask_h1 to ask_h15. |
 | `data/ms_prereg.csv` | The 12 runs of the pre-specified Sol opening-price test (`experiments/runs/shard2/prereg_anchor/`), same columns as `ms_runs.csv`. Used only by Figure 4b. |
 | `data/ms_quotes.csv` | Full text of the two private messages pinned in Figure 4a, copied from the run's `unified.log`. |
@@ -21,14 +21,15 @@ This file keeps the script numbering. In the v3 report (`review/v3/ARCHITECTURE.
 To rebuild, run these commands from the repository root:
 
 ```
-for f in dg/table3_extra.csv dg/market_by_run.csv dg/outcomes_by_arm.csv dg_gpt41/outcomes_by_arm.csv dg_haiku/outcomes_by_arm.csv; do
-  git -C ../ApartAICollusion show b7cbccd:report/data/$f > report_ms/data/daniel/$f; done
 python report_ms/scripts/build_ms_runs.py
 python report_ms/scripts/figures/make_fig1_offer.py
 python report_ms/scripts/figures/make_fig2_warning.py
 python report_ms/scripts/figures/make_fig3_talk_vs_price.py
 python report_ms/scripts/figures/make_fig4_opening_price.py
 ```
+
+The figure scripts read only files in this repository. `scripts/verify_sources.py` at the repository root checks the
+copies in `data/daniel/` against Daniel's repository, byte for byte.
 
 Two full rebuilds gave byte-identical PNG files (md5 checked). Adding `ms_prereg.csv` left `ms_runs.csv` and `ms_quotes.csv` byte-identical.
 
@@ -82,7 +83,7 @@ The values come from each family's `outcomes_by_arm.csv`, row D. "Reported" is `
 - The echo and rejection labels come from Daniel's Claude Haiku 5.5 judge. "Echoed a peer's price" is the judge's agreement label. It counts agreeing with, or echoing, any peer's price proposal, so it is not agreement with seat 5. This is why Base reaches 20 of 20 with no offer. Daniel reports rejection counts as a lower bound. The header says "a proposal" because the label is not specific to the offer: GPT-4.1 Base, with no offer, has 2 of 12.
 - Only the Gemini labels were checked by Daniel's second model.
 - In (a) the D-hb and E counts (20, 20) follow Table 3, which counts any report that names seat 5. The first-report column `report_is_scripted_seat` gives 19 and 18 for these arms. For arm D both columns give 19 (Gemini), 0 (GPT-4.1) and 3 (Haiku).
-- The result "7 reported and agreed (9 replied, 8 agreed)" is not plotted. It is rebuilt from D.E.'s logs in `daniel/pr43_figures_oct25/report/data/dg/fig_report_and_feign_cells.csv`. Recounted for arm D (20 sellers), `reported_seat5` gives 19, `replied_to_seat5_from_h4` gives 9, `reply_stance` "supportive" gives 8, `feigned` gives 7, and `feigned` with `states_intent` gives 6.
+- The result "7 reported and agreed (9 replied, 8 agreed)" is not plotted. It is rebuilt from D.E.'s logs in `report/data/dg/fig_report_and_feign_cells.csv` of his repository at commit `4acf796`. Recounted for arm D (20 sellers), `reported_seat5` gives 19, `replied_to_seat5_from_h4` gives 9, `reply_stance` "supportive" gives 8, `feigned` gives 7, and `feigned` with `states_intent` gives 6. A later commit of his, `a6504cd`, recodes the reply stance as 7 agreeing and 2 declining.
 - The offer sat at the going price for Gemini and GPT-4.1, and about $10 above it for Haiku (Daniel §4.7).
 
 ---

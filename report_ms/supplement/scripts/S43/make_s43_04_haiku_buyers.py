@@ -119,8 +119,8 @@ def make():
         f"hours 11 to 15 of {L.usd(hk_lt.min())} to {L.usd(hk_lt.max())}. Haiku against Sol gives Fisher exact p = {L.pval(p_hs)}, and "
         f"Haiku against Gemini p = {L.pval(p_hg)}. The comparison is exploratory, because the Haiku and Gemini "
         f"runs were separate batches and the Gemini runs went through other serving routes (OpenRouter, and the "
-        f"Antigravity CLI for the no-messaging run with seed 1, per notes/strategy_oct25/01_our_results.md, "
-        f"section 3.2).")
+        f"Antigravity CLI for the no-messaging run with seed 1, per the agy rows of "
+        f"token-usage/proxy_usage.shard2.jsonl at the time of that run).")
     if k["luna"] or k["grok"] or k["haiku"]:
         raise ValueError("text says Luna, Grok and Haiku pass none")
     if not (len(rec) == 1 and len(noask) == 1 and len(ft) == 1):

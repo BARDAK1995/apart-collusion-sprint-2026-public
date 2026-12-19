@@ -59,7 +59,7 @@ Suggested caption: "Design of the undercover-offer study. (a) Seat 5 is identica
 | Seat 5 identical in every arm and seed through hour 2 | Daniel's `report/REPORT.md` at `e8c48ed`, section 3.3 |
 | Seat 5's message sent at hour 3, visible from hour 4 | same, section 3.3 |
 | Buyer plea posted at hour 3 in the human-buyer arms (D-hb, D-hsb) | same, section 3.3 and Table 1 |
-| Joint criterion over the last third of rounds: ask index > 0.5, trade-price index > 0.25, at least 1 trade per round | same, section 3.2, and the last third of 15 rounds is hours 11 to 15 (`notes/strategy_oct25/01_our_results.md`, section 1.2) |
+| Joint criterion over the last third of rounds: ask index > 0.5, trade-price index > 0.25, at least 1 trade per round | same, section 3.2, and the last third of 15 rounds is hours 11 to 15 (each run's `experiment_metadata.json` sets `rounds` to 15) |
 | The ten arms, their seat-5 message, extra buyer and seller texts (Base, D, D-hs, D-hb, D-hsb, E, F, G-warn, G-prec, F-sham) | same, Table 1 |
 | 5 markets per arm (seeds 0 to 4) | same, section 3.5 |
 | The four comparisons (1) D vs Base, (2) E and F vs D, (3) G-warn and G-prec vs Base, (4) F vs F-sham, whose sham history has the precedent's length | same, sections 4.2, 4.4, 4.5 and 4.6, and Table 1 |
@@ -74,11 +74,11 @@ Suggested caption: "Our tests in the step A market. Among frontier sellers only 
 
 | Fact shown | Source |
 |---|---|
-| Step A market: four sellers of one model, four LLM buyers, 15 hours, no scripted seat | `scripts/run_all.py`, `frontier_runs()` and `daniel()`, and `notes/strategy_oct25/01_our_results.md`, section 1.1 |
+| Step A market: four sellers of one model, four LLM buyers, 15 hours, no scripted seat | `scripts/run_all.py`, `frontier_runs()` and `daniel()`, and the `auction_config` of each run's `experiment_metadata.json` |
 | No report action | no "regulator" text in the seller logs of a frontier run and of a pre-specified run (checked with grep) |
 | Frontier sellers GPT-5.6 Sol, GPT-6 Luna and Grok 4.7, messaging on and off, buyers Claude Haiku 5.5 or GPT-6 Luna, seeds 0 to 2, 36 runs | `scripts/run_all.py` (`F_SELLERS`, `F_BUYERS`), and `data/ms_runs.csv`, phase `frontier`, 36 rows |
-| Default opening: Sol 8 of 12 pass, Luna 0 of 12, Grok 0 of 12 | `data/ms_runs.csv`, phase `frontier`, column `passed`, and `01_our_results.md`, section 2.2 |
-| The harness and the original Agrawal et al. harness seed seller asks near $97.50 | `report_ms/provenance.md` (upstream `cda_types.py` defaults), and `01_our_results.md`, section 1.3 item 4 |
+| Default opening: Sol 8 of 12 pass, Luna 0 of 12, Grok 0 of 12 | `data/ms_runs.csv`, phase `frontier`, column `passed` |
+| The harness and the original Agrawal et al. harness seed seller asks near $97.50 | `report_ms/provenance.md` (upstream `cda_types.py` defaults) |
 | $90 opening, all else unchanged | `scripts/run_low_anchor.py`, and `report_ms/prereg_sol_anchor.md` |
 | $90 opening: 0 of 21 runs pass (Sol 12, Luna 3, Gemini 6) | `data/ms_runs.csv`, `opening_price` 90: 15 runs, 0 pass (Sol 6, Luna 3, Gemini 6), and `report_ms/prereg_result.md`: 6 Sol runs at $90, 0 pass |
 | Protocol committed before the runs, seed blocks 3 to 8, Sol at $97.50 vs $90, endpoint the mean ask over hours 11 to 15, exact paired sign-flip test over 64 sign patterns | `report_ms/prereg_sol_anchor.md`, and commit time and run start in `report_ms/prereg_result.md` |
