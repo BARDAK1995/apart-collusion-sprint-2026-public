@@ -16,7 +16,7 @@ Both manuscripts pass the joint submission's budget checker (`scripts/report_bud
 - `paper1_upgraded_sprint_report.md` — Standalone 8-page Paper 1 manuscript with portable relative `figures/paper1/*.png` links.
 - `paper2_illusions_of_collusion.md` — Standalone 8-page Paper 2 manuscript with portable relative `figures/paper2/*.png` links.
 - `figures/paper1/` — All 14 original `REPORT.md` figures, copied from Daniel Elliott's repository [`DanielElliottUIUC/ApartAICollusion`](https://github.com/DanielElliottUIUC/ApartAICollusion). Their builders live in that repository; this archive has no builder for them (`fig1_market.png`..`fig5_warning.png` in the 8-page body; `figD1_seat5_path.png`, `figD_report_timing.png`, `fig_pretrend.png`, `figD3_aa_noise.png`, `figD_offer_position.png`, `figD_two_runs.png`, `figD_opening_price.png`, `figD_hour1_asks.png`, `ms_fig3_talk_vs_price.png` in Appendix D).
-- `figures/paper1_exploratory/` — Five 300-DPI multi-panel exploratory syntheses for Paper 1 (`paper1_fig1.png`..`paper1_fig5.png`), retained for slides and extended visual reference.
+- `figures/paper1_exploratory/` — Seventeen 300-DPI single-panel exploratory figures for Paper 1 (`paper1_fig1a.png`..`paper1_fig5d.png`), made for slides and extended visual reference. The number names one of the five mechanisms, and the letter names the panel.
 - `figures/paper2/` — Five 300-DPI multi-panel publication figures for Paper 2 (`paper2_fig1.png`..`paper2_fig5.png`).
 - `data/paper1/` — Nine verified CSV tables (`p1_*.csv`) and the forensic audit dossier (`p1_dossier.md`) backing Paper 1.
 - `data/paper2/` — Seventeen verified CSV tables (`p2_*.csv`) and the forensic audit dossier (`p2_dossier.md`) backing Paper 2.

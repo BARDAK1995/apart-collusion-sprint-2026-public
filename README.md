@@ -121,7 +121,7 @@ These commands read only data committed in this repository.
 # Rebuild Paper 2 publication figures (post_sprint_papers/figures/paper2/paper2_fig1.png .. paper2_fig5.png)
 python post_sprint_papers/scripts/build_p2_figs.py
 
-# Rebuild Paper 1 exploratory multi-panel figures (post_sprint_papers/figures/paper1_exploratory/paper1_fig1.png .. paper1_fig5.png)
+# Rebuild the 17 Paper 1 exploratory single-panel figures (post_sprint_papers/figures/paper1_exploratory/paper1_fig1a.png .. paper1_fig5d.png)
 python post_sprint_papers/scripts/build_p1_figs.py
 
 # Recompute the GPT-5.6 Sol opening-price test
