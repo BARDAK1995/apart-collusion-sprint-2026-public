@@ -129,10 +129,11 @@ python report_ms/scripts/prereg_result.py
 ```
 
 A separate script checks the committed copies against their sources.
-It reads Daniel's repository at commit `e8c48ed` and the upstream harness at commit `d585a7b`, and it stops with an error when a source is missing.
+It reads Daniel's repository and the upstream harness at fixed commits, and it stops with an error when a source is missing.
+Give it the paths of a clone of each.
 
 ```bash
-python scripts/verify_sources.py
+python scripts/verify_sources.py --daniel PATH/TO/ApartAICollusion --harness PATH/TO/collusion_hackathon
 ```
 
 The two scripts that render the report and the supplement as Word and PDF files also need [`requirements-render.txt`](requirements-render.txt), Windows and Microsoft Word.

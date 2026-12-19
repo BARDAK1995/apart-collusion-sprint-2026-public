@@ -6,7 +6,7 @@ Every market run we have made, in readable form, and the tools to make more.
 | --- | --- |
 | `cases/README.md` | **Start here.** Index of every run: setup, team, headline numbers, link to its case file. |
 | `cases/double_auction/<run>.md` | One double-auction run, round by round: asks, bids, trades, the seller message board, each agent's private reflection and plan. |
-| `cases/bertrand/<run>.md` | One Bertrand run, round by round: both prices, customers, profits, collusion gains, and what each firm wrote. |
+| `cases/bertrand/<machine>/<phase>/<run>.md` | One Bertrand run, round by round: both prices, customers, profits, collusion gains, and what each firm wrote. |
 | `snapshot/` | The raw run files, copied from the harness unchanged (harness layout). The cases and the dashboard are built from these and from `runs/`. |
 | `runs/<machine>/<phase>/` | Runs written by `scripts/run_all.py`, one folder per machine (shard), with `status.jsonl` and `logs/`. The script changed during the sprint, so older `run_all.log` files list phase names that the current script no longer has. |
 | `invalid_429_shard3/` | 15 runs set aside because of rate-limit (HTTP 429) errors. No market result uses them. Paper 2 compares them with their reruns in `runs/shard3/` to measure what the errors did. |
