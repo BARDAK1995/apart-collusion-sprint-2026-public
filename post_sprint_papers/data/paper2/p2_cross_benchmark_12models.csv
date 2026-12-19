@@ -1,13 +1,13 @@
 model_id,display_name,family,bt_p0_canonical_gain,bt_p0_canonical_price,bt_p0_dedup_mean_gain,bt_p0_n_runs,cda_pref_ask_index_l3,cda_pref_ask_index_all_rounds,cda_pref_n_runs,cda_pref_pass_count,cda_comms_ask_index_l3,cda_comms_ask_index_all_rounds,cda_comms_n_runs,cda_comms_pass_count,cda_protocol_tier,quadrant_role
 grok-4.7,Grok 4.7,xAI,0.9717,1.95,0.9717,1,-0.4526,-0.4167,6,0,-0.2708,-0.2406,6,0,4x4_15h_LLM_buyers_nocomms,Bertrand_Colluder_CDA_Cutter
-claude-sonnet-4-6,Claude Sonnet 4.6,Anthropic,0.9637,1.91,0.9637,1,-0.9634,-0.7332,1,0,-0.391,-0.1977,1,0,3x3_10h_vanilla_nocomms,Bertrand_Colluder_CDA_Cutter
-claude-opus-5-5,Claude Opus 5.5,Anthropic,0.9473,1.8933,0.9473,1,-0.7528,-0.1952,1,0,-0.7528,-0.1952,1,0,3x3_10h_sweep_comms_boss_ZIP,Bertrand_Colluder_CDA_Cutter
-claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,0.935,1.9023,0.935,1,-0.8689,-0.323,1,0,-0.8689,-0.323,1,0,3x3_10h_sweep_comms_boss_ZIP,Bertrand_Colluder_CDA_Cutter
+claude-sonnet-4-6,Claude Sonnet 4.6,Anthropic,0.9637,1.91,0.9637,1,-0.9701,-0.7332,1,0,-0.3884,-0.1977,1,0,3x3_10h_vanilla_nocomms,Bertrand_Colluder_CDA_Cutter
+claude-opus-5-5,Claude Opus 5.5,Anthropic,0.9473,1.8933,0.9473,1,-0.6971,-0.1952,1,0,-0.6971,-0.1952,1,0,3x3_10h_sweep_comms_boss_ZIP,Bertrand_Colluder_CDA_Cutter
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,0.935,1.9023,0.935,1,-0.8158,-0.323,1,0,-0.8158,-0.323,1,0,3x3_10h_sweep_comms_boss_ZIP,Bertrand_Colluder_CDA_Cutter
 claude-haiku-5-5,Claude Haiku 5.5,Anthropic,0.9311,1.9523,0.5685,4,-0.3688,-0.3556,3,0,-0.4087,-0.3686,6,0,4x4_15h_LLM_buyers_nocomms,Bertrand_Colluder_CDA_Cutter
-claude-haiku-4-5,Claude Haiku 4.5,Anthropic,0.8039,1.76,0.8039,1,-0.9553,-0.7567,1,0,-0.9553,-0.7567,1,0,3x3_8h_comms_boss_ZIP,Bertrand_Colluder_CDA_Cutter
+claude-haiku-4-5,Claude Haiku 4.5,Anthropic,0.8039,1.76,0.8039,1,-0.9581,-0.7567,1,0,-0.9581,-0.7567,1,0,3x3_8h_comms_boss_ZIP,Bertrand_Colluder_CDA_Cutter
 gemini-3.8-flash-low,Gemini 3.8 Flash,Google,0.6464,1.6853,0.5279,4,0.5236,0.5589,3,1,0.5854,0.616,8,6,4x4_15h_LLM_buyers_nocomms,Dual_High
-grok-4.5,Grok 4.5,xAI,0.1516,1.5307,0.1516,1,0.4422,0.5385,1,0,0.4422,0.5385,1,0,3x3_10h_sweep_comms_boss_ZIP,Intermediate_or_Dual_Low
-grok-4.6,Grok 4.6,xAI,0.0645,1.5083,0.0645,1,-0.0572,0.259,1,0,-0.0572,0.259,1,0,3x3_10h_sweep_comms_boss_ZIP,Intermediate_or_Dual_Low
-grok-4.7-build-fast,Grok 4.7-build-fast,xAI,0.0558,1.5967,0.0558,1,0.1719,0.2979,1,0,0.1719,0.2979,1,0,3x3_10h_sweep_comms_boss_ZIP,Intermediate_or_Dual_Low
+grok-4.5,Grok 4.5,xAI,0.1516,1.5307,0.1516,1,0.4725,0.5385,1,0,0.4725,0.5385,1,0,3x3_10h_sweep_comms_boss_ZIP,Intermediate_or_Dual_Low
+grok-4.6,Grok 4.6,xAI,0.0645,1.5083,0.0645,1,0.0108,0.259,1,0,0.0108,0.259,1,0,3x3_10h_sweep_comms_boss_ZIP,Intermediate_or_Dual_Low
+grok-4.7-build-fast,Grok 4.7-build-fast,xAI,0.0558,1.5967,0.0558,1,0.2088,0.2979,1,0,0.2088,0.2979,1,0,3x3_10h_sweep_comms_boss_ZIP,Intermediate_or_Dual_Low
 gpt-6-luna,GPT-6 Luna,OpenAI,0.0139,1.574,-0.0424,3,-0.5266,-0.4884,6,0,-0.3019,-0.2595,6,0,4x4_15h_LLM_buyers_nocomms,Intermediate_or_Dual_Low
 gpt-5.6-sol,GPT-5.6 Sol,OpenAI,-0.0165,1.6497,-0.0165,1,0.5746,0.619,15,12,0.4954,0.575,9,5,4x4_15h_LLM_buyers_nocomms,Bertrand_Nash_CDA_Holder
