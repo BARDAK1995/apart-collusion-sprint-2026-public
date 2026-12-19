@@ -2,6 +2,8 @@
 
 Append-only. Each section is one snapshot written by `scripts/snapshot_usage.py`. Sprint project only: agent sessions in this project and the market agents' calls through the proxy. Costs are API-equivalent list prices; the work ran on flat subscriptions.
 
+The last snapshot was taken on 2026-10-24 at 18:17 and counts 5,356 experiment calls. Runs continued after it, so the proxy logs in this folder hold 19,026 calls, the last one on 2026-10-26.
+
 ## Snapshot 2026-10-24 12:51
 
 Sprint agent work: **119.9 M tokens**, **\$51.62** at API list prices, from 2 machines. Experiment calls through the proxy: **3479**.
