@@ -20,20 +20,20 @@ Read on Thu Oct 22, 2026, about 11:10 AM CT. The page is server rendered, so all
 4. Submissions close Sunday Oct 25, 11:59 PM AoE. That is Mon Oct 26, 6:59 AM CT.
 5. No prior background in AI safety is required. Teams of one to five. Solo is fine.
 6. Sign ups shown on the page: 1,448.
-7. Modal credits: $250 per person at the New York in person hub. $50 for every other participant.
-8. Contact: sprints@apartresearch.com. Discord: https://discord.gg/XswWBvugYs
+7. Modal credits: \$250 per person at the New York in person hub. \$50 for every other participant.
+8. Contact: sprints@apartresearch.com.
 
 ## Prizes
 
-$2,000 in cash across all tracks.
+\$2,000 in cash across all tracks.
 
 | Place | Prize |
 | --- | --- |
-| 1st | $1,000 |
-| 2nd | $500 |
-| 3rd | $300 |
-| 4th | $100 |
-| 5th | $100 |
+| 1st | \$1,000 |
+| 2nd | \$500 |
+| 3rd | \$300 |
+| 4th | \$100 |
+| 5th | \$100 |
 
 Beyond cash, winners get an Apart Fellowship fast track, mentor introductions, and a pathway toward a publishable write up. Results come about 1 to 2 weeks after the judging deadline. A fast track is accelerated consideration, not a guaranteed fellowship place.
 
@@ -80,7 +80,7 @@ Three dimensions, each scored 1 to 5.
 2. Execution Quality: soundness of method, implementation and findings. A 3 means technically solid for the time, interpretable results, limitations acknowledged.
 3. Presentation and Clarity: whether a reader can find the problem, method, findings and limitations without effort.
 
-The page lists a long panel of judges and mentors (at least 30 names), including Jess Bergs (UK AISI), Boyd Kane (MATS 9 Extension) and Debayan Gupta (Ashoka University).
+The page lists a long panel of judges and mentors (at least 30 names).
 
 ## Submission requirements (Guidelines tab)
 

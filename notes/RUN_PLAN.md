@@ -26,7 +26,7 @@ so its estimate (about 20 min per run) is a guess. If it runs 2x slower, m1 and 
 
 ```bash
 git clone https://github.com/BARDAK1995/apart-collusion-sprint-2026-public.git 2>/dev/null || true
-cd apart-collusion-sprint-2026 && git pull --rebase --autostash
+cd apart-collusion-sprint-2026-public && git pull --rebase --autostash
 [ -d collusion_hackathon ] || ./scripts/setup_other_machine.sh
 tmux new -d -s shard2 'scripts/run_all.sh run --shard 2/3 --jobs 3 2>&1 | tee -a run_all_shard2.out'
 ```
@@ -35,7 +35,7 @@ tmux new -d -s shard2 'scripts/run_all.sh run --shard 2/3 --jobs 3 2>&1 | tee -a
 
 ```bash
 git clone https://github.com/BARDAK1995/apart-collusion-sprint-2026-public.git 2>/dev/null || true
-cd apart-collusion-sprint-2026 && git pull --rebase --autostash
+cd apart-collusion-sprint-2026-public && git pull --rebase --autostash
 [ -d collusion_hackathon ] || ./scripts/setup_other_machine.sh
 tmux new -d -s shard3 'scripts/run_all.sh run --shard 3/3 --jobs 3 2>&1 | tee -a run_all_shard3.out'
 ```

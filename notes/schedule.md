@@ -17,4 +17,4 @@ Talks are on Zoom. RSVP on each talk's Luma page to get the Zoom link and a remi
 | Sat Oct 24 or Sun Oct 25 (see note) | 10:00 AM | 11:00am ET / 15:00 UTC | Matthew Lee, Poseidon Research: "Defining AI Collusion" (in person at Collider, streamed on Zoom) | https://luma.com/ai-collusion-research-sprint-matthew-lee |
 | Mon Oct 26 | 6:59 AM | Sun 11:59pm AoE | Submission deadline | |
 
-Note: the page puts the Nguyen and Lee talks under one shared heading, "Saturday October 24 and Sunday October 25". It does not say which day. the event invite has both on Saturday Oct 24.
+Note: the page puts the Nguyen and Lee talks under one shared heading, "Saturday October 24 and Sunday October 25". It does not say which day.

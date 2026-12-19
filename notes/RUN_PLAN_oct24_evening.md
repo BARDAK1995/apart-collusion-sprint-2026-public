@@ -33,8 +33,8 @@ At most 2 Grok runs go at once (`GROK_MAX=2`).
 Every Gemini id, including `gemini-3.8-flash-low`, is served as `google/gemini-3.8-flash` with its default thinking.
 Note that in the report for the `het55` and sweep runs, which earlier used the low effort setting through agy.
 
-Rough cost: about $1 per Daniel run (his buyer probe cost about $7 for 8 runs), so about $11 for the 11 Daniel runs,
-plus a few dollars for the small runs. $10 may not cover everything; $15 is safer.
+Rough cost: about \$1 per Daniel run (his buyer probe cost about \$7 for 8 runs), so about \$11 for the 11 Daniel runs,
+plus a few dollars for the small runs. \$10 may not cover everything; \$15 is safer.
 The runner starts the longest runs first, so the Daniel runs go before the small ones.
 
 ## Shard 2 (Windows)
@@ -50,9 +50,9 @@ The runner starts the longest runs first, so the Daniel runs go before the small
 
 ## Shard 3 (macOS, Gemini through OpenRouter)
 
-The Mac has no OpenRouter key yet, and the OpenRouter account has $0 credit right now. Before anything runs:
+The Mac has no OpenRouter key yet, and the OpenRouter account has \$0 credit right now. Before anything runs:
 
-1. Mert adds about $10 to $15 at https://openrouter.ai/settings/credits.
+1. Mert adds about \$10 to \$15 at https://openrouter.ai/settings/credits.
 2. Mert puts `OPENROUTER_API_KEY=...` in the Mac's local `collusion_hackathon/compute.env`. That folder is gitignored. Never commit the key and never print it.
 
 Then the agent (the Mac also needs the codex CLI for Luna and the claude CLI for the Haiku buyers, both signed in):

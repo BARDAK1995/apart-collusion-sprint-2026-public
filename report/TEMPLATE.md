@@ -6,8 +6,6 @@ https://docs.google.com/document/d/1Y5wd3VRbXU5N08BvAGiJUQTaWbMCSPjhzXsR-ozuehg/
 
 This is a Google Docs "make a copy" link from the sprint Guidelines tab. It is not LaTeX or a zip. The page says to always use the template linked on the Guidelines tab, because the template in an acceptance email may be older.
 
-Reference exports downloaded on Thu Oct 22, 2026, are in report/template/ (PDF and DOCX). Use a fresh copy from the link above for the real report.
-
 ## Requirements from the Guidelines tab
 
 1. Research report PDF using the official template.

@@ -4,8 +4,6 @@ Reading list and open-access reference URLs collected during the sprint. Third-p
 
 ## Sumeet Motwani (talk Thu Oct 22): collusion, steganography and multi-agent security
 
-Profile and summaries: [`talks/2026-10-22_motwani_steganographic_collusion/speaker.md`](../talks/2026-10-22_motwani_steganographic_collusion/speaker.md)
-
 | Paper | Authors | Year, venue | Source |
 | --- | --- | --- | --- |
 | Secret Collusion among AI Agents: Multi-Agent Deception via Steganography | Motwani, Baranchuk, Strohmeier, Bolina, Torr, Hammond, Schroeder de Witt | 2024, NeurIPS 2024 | https://arxiv.org/abs/2402.07510 |

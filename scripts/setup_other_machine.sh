@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-command setup on a fresh machine (Linux or macOS).
 #   git clone https://github.com/BARDAK1995/apart-collusion-sprint-2026-public.git
-#   cd apart-collusion-sprint-2026 && ./scripts/setup_other_machine.sh
+#   cd apart-collusion-sprint-2026-public && ./scripts/setup_other_machine.sh
 # Needs: git, python3, uv (https://docs.astral.sh/uv/). Uses whatever of codex, claude, agy, grok
 # CLIs are installed and signed in on this machine; no API keys are required for those.
 set -euo pipefail

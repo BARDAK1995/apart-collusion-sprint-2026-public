@@ -11,7 +11,6 @@ These notes are working records from the sprint, kept as they were written. Some
 | [`sprint_overview.md`](sprint_overview.md) | Notes from the sprint Overview tab. |
 | [`schedule.md`](schedule.md) | The sprint Schedule tab, times in CT. |
 | [`resources.md`](resources.md) | Listed papers and starter repos, with URLs. |
-| [`talk_notes.md`](talk_notes.md) | Index of talk notes in `talks/`. |
 | [`reading_notes.md`](reading_notes.md) | Notes on papers read. |
 | [`daily_log.md`](daily_log.md) | Daily log. |
 
@@ -31,19 +30,8 @@ These notes are working records from the sprint, kept as they were written. Some
 | [`shard_assignment.json`](shard_assignment.json) | Machine-to-tag split. |
 | [`pinned90_results_gemini.md`](pinned90_results_gemini.md) | Pinned competitive price runs with Gemini 3.8 Flash sellers (cited by the joint final report). |
 
-## Collaboration on the joint submission
+## Post-sprint papers
 
 | File | Contents |
 | --- | --- |
-| [`collab_daniel/PLAN_AND_TASKS.md`](collab_daniel/PLAN_AND_TASKS.md) | Daniel Elliott's experimental plan and shared task list. |
-| [`daniel_repo_digest.md`](daniel_repo_digest.md) | Digest of `DanielElliottUIUC/ApartAICollusion`. |
-| [`daniel_digest_oct25_late.md`](daniel_digest_oct25_late.md) | Late Oct 25 summary of joint results. |
-| [`collab_daniel/MS_input_for_final_report_oct25_late.md`](collab_daniel/MS_input_for_final_report_oct25_late.md) | Input for joint report v2. |
-| [`collab_daniel/desk/`](collab_daniel/desk/) | Proposed editorial and numerical changes tracked against the joint report draft. |
-
-## Report and strategy
-
-| File | Contents |
-| --- | --- |
-| [`strategy_oct25/`](strategy_oct25/) | Oct 25 submission strategy, log evidence, literature checks, and fact-checks. |
 | [`../post_sprint_papers/README.md`](../post_sprint_papers/README.md) | Two post-sprint standalone 8-page papers, 300-DPI figures, verified forensic CSVs, and portable figure scripts. |

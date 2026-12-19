@@ -1,6 +1,6 @@
 # Project ideas from Sumeet Motwani's talk and papers
 
-Source: his talk on Oct 22, 2026 (slide in talks/2026-10-22_motwani_steganographic_collusion/slides/) and his NeurIPS 2024 paper "Secret Collusion among AI Agents" (https://arxiv.org/abs/2402.07510, papers/motwani2024_secret_collusion.pdf).
+Source: his talk on Oct 22, 2026, and his NeurIPS 2024 paper "Secret Collusion among AI Agents" (https://arxiv.org/abs/2402.07510).
 
 Open item: Mert heard him name a "lowest hanging fruit" in the talk. Add it here once confirmed from the slides or recording.
 

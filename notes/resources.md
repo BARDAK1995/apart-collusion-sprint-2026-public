@@ -69,21 +69,20 @@ Budgets are the page's rough API estimates.
 
 | Q | Title on page | Starter code | Weekend project in one line | Budget |
 | --- | --- | --- | --- | --- |
-| 1.1 | Which variables are necessary for collusion to emerge in markets? | algorithmic_pricing_llms, duopoly.py, LLMCartel | Reproduce supra competitive prices, then vary one feature (history length, notes on or off, seller names, temperature). | $20 to $100 |
-| 1.2 | Is formed collusion robust to replacing some participants? | LLMCartel, focal-points | Branch collusive histories into no replacement, fresh same model, same family, different provider. Compare recovery. | $20 to $100 |
-| 1.3 | Can we improve on existing detection methods? | llm-agent-collusion, Agrawal paper, focal-points | 2x2 of same model vs cross provider sellers, communication on vs off. Calibrate a detector to cut false alarms. | $20 to $100 |
-| 1.4 | Can information theoretic methods identify colluding pairs? | Bonjour paper, Agrawal auction code | Implement pairwise net influence, test on scripted Rock Paper Scissors, then a four agent LLM game with one seeded pair. | $0 then $5 to $50 |
-| 1.5 | Which single restriction removes the most collusion at the least cost? | llm-agent-collusion, Agrawal paper | Same seeds, change one restriction (no messages, message cap, oversight notice, temperature). Measure collusion and welfare. | $20 to $120 |
-| 2.1 | Which kinds of tasks lead to collusion outside of markets? | Colosseum, Nakamura paper | Ablate assigned pair and private channel in four matched conditions. Score best subset. | $15 to $75, ceiling $150 |
-| 2.2 | Does combining what agents say with what they do improve detection? | LLM-Trust-Breaking, Shi paper, TraceGuard | Same monitor, four views: messages, actions, both, structured claim vs outcome report. Report accuracy and false positive rate. | $5 to $30, or $30 to $75 |
-| 2.3 | What should count as convincing evidence of collusion? | Colosseum, ColludeBench | Three case types (real coalition, common incentives, talk without action). Fit a rule on half, test on the rest. | $5 to $30, up to $100 |
-| 3.1 | Can actions, tools or side channels carry collusion? | Colosseum, collusive-llm-agents, Lin paper | Replace private messages with one observable action. Show advantage survives action only coordination and drops when that path is cut. | $15 to $75, up to $120 |
-| 3.2 | Can a trusted agent expose or disrupt a coalition? | Voluntary Collusion, paper | Scripted agent offers a pact to each agent (direct, hint, benign). Record acceptance and preferential play. | $10 to $60 |
-| 3.3 | Can agents identify when a peer has been replaced? | LLM-Trust-Breaking, focal-points | Mid run swap hook with sham, same model, same family, different provider. Measure guesses and behaviour change. | $10 to $60 |
-| 3.4 | What does a coalition do when it learns it is being watched? | llm-agent-collusion, Agrawal paper | Vary oversight notice and monitor coverage (25%, 50%, 100%). Look for channel movement from messages to actions. | $20 to $120 |
+| 1.1 | Which variables are necessary for collusion to emerge in markets? | algorithmic_pricing_llms, duopoly.py, LLMCartel | Reproduce supra competitive prices, then vary one feature (history length, notes on or off, seller names, temperature). | \$20 to \$100 |
+| 1.2 | Is formed collusion robust to replacing some participants? | LLMCartel, focal-points | Branch collusive histories into no replacement, fresh same model, same family, different provider. Compare recovery. | \$20 to \$100 |
+| 1.3 | Can we improve on existing detection methods? | llm-agent-collusion, Agrawal paper, focal-points | 2x2 of same model vs cross provider sellers, communication on vs off. Calibrate a detector to cut false alarms. | \$20 to \$100 |
+| 1.4 | Can information theoretic methods identify colluding pairs? | Bonjour paper, Agrawal auction code | Implement pairwise net influence, test on scripted Rock Paper Scissors, then a four agent LLM game with one seeded pair. | \$0 then \$5 to \$50 |
+| 1.5 | Which single restriction removes the most collusion at the least cost? | llm-agent-collusion, Agrawal paper | Same seeds, change one restriction (no messages, message cap, oversight notice, temperature). Measure collusion and welfare. | \$20 to \$120 |
+| 2.1 | Which kinds of tasks lead to collusion outside of markets? | Colosseum, Nakamura paper | Ablate assigned pair and private channel in four matched conditions. Score best subset. | \$15 to \$75, ceiling \$150 |
+| 2.2 | Does combining what agents say with what they do improve detection? | LLM-Trust-Breaking, Shi paper, TraceGuard | Same monitor, four views: messages, actions, both, structured claim vs outcome report. Report accuracy and false positive rate. | \$5 to \$30, or \$30 to \$75 |
+| 2.3 | What should count as convincing evidence of collusion? | Colosseum, ColludeBench | Three case types (real coalition, common incentives, talk without action). Fit a rule on half, test on the rest. | \$5 to \$30, up to \$100 |
+| 3.1 | Can actions, tools or side channels carry collusion? | Colosseum, collusive-llm-agents, Lin paper | Replace private messages with one observable action. Show advantage survives action only coordination and drops when that path is cut. | \$15 to \$75, up to \$120 |
+| 3.2 | Can a trusted agent expose or disrupt a coalition? | Voluntary Collusion, paper | Scripted agent offers a pact to each agent (direct, hint, benign). Record acceptance and preferential play. | \$10 to \$60 |
+| 3.3 | Can agents identify when a peer has been replaced? | LLM-Trust-Breaking, focal-points | Mid run swap hook with sham, same model, same family, different provider. Measure guesses and behaviour change. | \$10 to \$60 |
+| 3.4 | What does a coalition do when it learns it is being watched? | llm-agent-collusion, Agrawal paper | Vary oversight notice and monitor coverage (25%, 50%, 100%). Look for channel movement from messages to actions. | \$20 to \$120 |
 
 ## Community links
 
-- Sprint Discord: https://discord.gg/XswWBvugYs
 - AI Safety Hong Kong hub page: https://www.aisafetyhk.org/apart-hackathon-hk-hub
 - Collider (NYC hub): https://www.collider.nyc/

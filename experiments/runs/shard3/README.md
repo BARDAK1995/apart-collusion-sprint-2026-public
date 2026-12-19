@@ -79,9 +79,6 @@ latencies differ.
 The likely cause is that both firms got the same prompt with seed 0, which the proxy forwards to OpenRouter. Count the
 pair as one observation. Do not read its gain of 0.968 as two agents coordinating.
 
-Section 5.3 of `notes/strategy_oct25/01_our_results.md` already flags the duplicate between the two files. Its
-replicate table (line 259) still counts `GG s0` as one of 2 passing runs out of 3.
-
 For comparison, the two firms gave the same reply in 7 of 15 rounds of `het55_P0_GG_s1` and in none of
 `het55_P0_GG_s2`.
 
