@@ -43,7 +43,7 @@ def write_lf(path: Path, text: str) -> None:
 
 
 def machine_role() -> str:
-    """The machine's role label from --machine or SPRINT_MACHINE (the runner sets SPRINT_MACHINE=box on the box)."""
+    """The role label of this machine, from --machine or SPRINT_MACHINE."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--machine", default=os.environ.get("SPRINT_MACHINE"),
                     help="role label of this machine, for example box, shard2 or ms-desktop (default: $SPRINT_MACHINE)")
