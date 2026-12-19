@@ -215,7 +215,7 @@ def agents_moved(run: Path) -> bool:
     return False
 
 
-def auction_run_dirs(cda: Path) -> list:
+def shipped_auction_runs(cda: Path) -> list:
     """Every auction run folder with a unified.log: the snapshot plus experiments/runs/<shard>/<phase>/."""
     cands = [p for p in (cda / "results").iterdir()] if (cda / "results").is_dir() else []
     cands += [p for p in RUNS.glob("*/*/*") if p.is_dir()]
@@ -227,6 +227,11 @@ def auction_run_dirs(cda: Path) -> list:
     return sorted(runs, key=lambda run: run.name)
 
 
+def auction_run_dirs(cda: Path) -> list:
+    """The shipped auction runs in which an agent made a move (the runs the dashboard can replay)."""
+    return [run for run in shipped_auction_runs(cda) if agents_moved(run)]
+
+
 def rounds_done(c) -> str:
     """Bertrand rounds logged, with the target when the run stopped early."""
     n, target = len(c["records"]), c["config"].get("rounds")
@@ -234,12 +239,17 @@ def rounds_done(c) -> str:
 
 
 def bertrand_files(cartel: Path) -> list:
-    """Every Bertrand run with a config, from the snapshot and experiments/runs/<shard>/<phase>/, as pairs
-    (run file, page name). The page name keeps the source, because file names repeat across machines."""
+    """Every Bertrand run file with a config, from the snapshot and experiments/runs/<shard>/<phase>/."""
     snap = cartel / "results" / "jsonl"
-    files = [(f, f"snapshot/{f.stem}") for f in sorted(snap.glob("*.jsonl"))] if snap.is_dir() else []
-    files += [(f, f.relative_to(RUNS).with_suffix("").as_posix()) for f in sorted(RUNS.glob("*/*/*.jsonl"))]
-    return [(f, name) for f, name in files if f.with_name(f.stem + ".config.json").exists()]
+    files = sorted(snap.glob("*.jsonl")) if snap.is_dir() else []
+    files += sorted(RUNS.glob("*/*/*.jsonl"))
+    return [f for f in files if f.with_name(f.stem + ".config.json").exists()]
+
+
+def bertrand_page(f: Path) -> str:
+    """The page name of a Bertrand run: its path under experiments/runs/, or snapshot/<stem>. File names alone repeat
+    across machines."""
+    return f.relative_to(RUNS).with_suffix("").as_posix() if RUNS in f.parents else f"snapshot/{f.stem}"
 
 
 def main() -> None:
@@ -251,14 +261,14 @@ def main() -> None:
     rel = lambda p: Path(os.path.relpath(p, HERE.parent)).as_posix()
 
     da_rows = []
-    for run in auction_run_dirs(cda):
+    for run in shipped_auction_runs(cda):
         c = auction_case(run)
         (OUT / "double_auction" / f"{run.name}.md").write_text(write_auction(c, rel(run)), encoding="utf-8", newline="\n")
         da_rows.append(c)
     bt_rows = []
-    for jsonl, name in bertrand_files(cartel):
+    for jsonl in bertrand_files(cartel):
         c = bertrand_case(jsonl)
-        c["name"] = name
+        c["name"] = name = bertrand_page(jsonl)
         page = OUT / "bertrand" / f"{name}.md"
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_text(write_bertrand(c, rel(jsonl)), encoding="utf-8", newline="\n")

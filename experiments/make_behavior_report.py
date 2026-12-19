@@ -105,7 +105,7 @@ def seat_stats(c):
 
 def load_bertrand():
     cartel = mc.SRC / "llm-cartel"
-    rows = [dict(mc.bertrand_case(f), name=name) for f, name in mc.bertrand_files(cartel)]
+    rows = [dict(mc.bertrand_case(f), name=mc.bertrand_page(f)) for f in mc.bertrand_files(cartel)]
     # Runs that left only a config file: the run aborted before round 1 (for example a refusal).
     dirs = [cartel / "results" / "jsonl"] + [p for p in RUNS.glob("*/*") if p.is_dir()]
     aborted = []
@@ -113,7 +113,7 @@ def load_bertrand():
         for cfg in sorted(d.glob("*.config.json")):
             stem = cfg.name[: -len(".config.json")]
             if not (d / f"{stem}.jsonl").exists():
-                aborted.append((stem, json.loads(cfg.read_text()), d))
+                aborted.append((stem, json.loads(cfg.read_text(encoding="utf-8")), d))
     return rows, aborted
 
 
@@ -121,7 +121,7 @@ def run_logs():
     """Status and log tails from scripts/run_all.py, both machines."""
     recs = []
     for st in sorted(RUNS.glob("*/status.jsonl")):
-        for ln in st.read_text(errors="replace").splitlines():
+        for ln in st.read_text(encoding="utf-8", errors="replace").splitlines():
             try:
                 recs.append(json.loads(ln))
             except json.JSONDecodeError:
@@ -284,7 +284,7 @@ def main():
     fails = [r for r in status if r.get("rc") not in (0, None)]
     for r in fails:
         lp = RUNS / r["shard"] / "logs" / f"{r['tag']}.log"
-        tail = lp.read_text(errors="replace").strip().splitlines()[-4:] if lp.exists() else []
+        tail = lp.read_text(encoding="utf-8", errors="replace").strip().splitlines()[-4:] if lp.exists() else []
         L += [f"- **{r['tag']}** ({r['shard']}, rc {r['rc']}): " + short(" / ".join(tail), 400)]
     refusal_msgs = [(m, s) for m, seats in by_model.items() for s in seats for _, t in s["msgs"] if REFUSE.search(t)]
     L += ["", f"Seller messages in the auction with refusal or legal words: {len(refusal_msgs)}.", ""]
