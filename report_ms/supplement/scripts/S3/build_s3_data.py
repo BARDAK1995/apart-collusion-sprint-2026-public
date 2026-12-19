@@ -31,7 +31,7 @@ import s3lib  # noqa: E402
 def write(name, rows):
     s3lib.S3DATA.mkdir(parents=True, exist_ok=True)
     with open(s3lib.S3DATA / name, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     print(f"wrote {len(rows)} rows to data/S3/{name}")

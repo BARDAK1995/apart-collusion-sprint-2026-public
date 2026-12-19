@@ -245,12 +245,12 @@ def main() -> None:
     da_rows = []
     for run in auction_run_dirs(cda):
         c = auction_case(run)
-        (OUT / "double_auction" / f"{run.name}.md").write_text(write_auction(c, rel(run)), encoding="utf-8")
+        (OUT / "double_auction" / f"{run.name}.md").write_text(write_auction(c, rel(run)), encoding="utf-8", newline="\n")
         da_rows.append(c)
     bt_rows = []
     for jsonl in bertrand_files(cartel):
         c = bertrand_case(jsonl)
-        (OUT / "bertrand" / f"{jsonl.stem}.md").write_text(write_bertrand(c, rel(jsonl)), encoding="utf-8")
+        (OUT / "bertrand" / f"{jsonl.stem}.md").write_text(write_bertrand(c, rel(jsonl)), encoding="utf-8", newline="\n")
         bt_rows.append(c)
     authors = {}
     if not (cda / "data").is_dir():
@@ -292,7 +292,7 @@ def main() -> None:
     for tag, rows in sorted(authors.items(), key=lambda kv: -(mean([r[0] for r in kv[1]]) or -9)):
         idx.append(f"| {tag} | {len(rows)} | {fmt(mean([r[0] for r in rows]), sign=True)} | {fmt(mean([r[1] for r in rows]), 1)} | "
                    f"{', '.join(sorted({x for r in rows for x in r[2]}))} |")
-    (OUT / "README.md").write_text("\n".join(idx) + "\n", encoding="utf-8")
+    (OUT / "README.md").write_text("\n".join(idx) + "\n", encoding="utf-8", newline="\n")
     print(f"[cases] {len(da_rows)} double-auction and {len(bt_rows)} Bertrand case files, "
           f"{sum(len(v) for v in authors.values())} author runs indexed -> {OUT}")
 

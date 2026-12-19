@@ -42,7 +42,7 @@ def main():
             f"Source: {out['source']}\n")
     path = L.SUP / "sections" / "S44.md"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(blocks), encoding="utf-8")
+    path.write_text("\n".join(blocks), encoding="utf-8", newline="\n")
     print(f"wrote {path}")
 
 

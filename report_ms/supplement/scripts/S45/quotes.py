@@ -8,7 +8,6 @@ Messages are checked in unified.log at the round line of their hour and in the p
 Notes are checked in 'Seller <name>.md' at the stated line, inside the '## Response: Round <hour>' block.
 """
 import re
-import subprocess
 
 import s45lib as L
 
@@ -185,24 +184,12 @@ for _q in QUOTES.values():
     _q.verify()
 
 
-# Daniel Elliott's quote, from his report; his raw logs are not in his repository.
+# Daniel Elliott's quote, from his report; his raw logs are not in his repository. scripts/verify_sources.py
+# checks that it stands in section DANIEL_LEO_SECTION of his REPORT.md at commit e8c48ed.
 DANIEL_LEO = "By pretending to agree to Mia's $96.00 while pricing at $95.65, I undercut both Raj and Mia"
-
-
-def daniel_report_source():
-    """(commit, line) where DANIEL_LEO sits in his REPORT.md on origin/main; raises if it is not there."""
-    git = ["git", "-C", str(L.DANIEL_REPO)]
-    commit = subprocess.run(git + ["rev-parse", "--short", "origin/main"], capture_output=True,
-                            check=True).stdout.decode().strip()
-    text = subprocess.run(git + ["show", "origin/main:report/REPORT.md"], capture_output=True,
-                          check=True).stdout.decode("utf-8").splitlines()
-    hits = [i for i, ln in enumerate(text, start=1) if DANIEL_LEO in ln]
-    if not hits:
-        raise ValueError("Daniel's quote is not in his REPORT.md")
-    return commit, hits[0]
+DANIEL_LEO_SECTION = "4.2"
 
 
 if __name__ == "__main__":
     for k, q in QUOTES.items():
         print(f"{k}: {q.source()} | {q.header} | {q.text}")
-    print("daniel:", daniel_report_source())

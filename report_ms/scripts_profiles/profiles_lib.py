@@ -15,7 +15,8 @@ Three designs are kept apart and never pooled:
               Read from each run: the "Auction configured with" block and the hourly records of unified.log,
               and joint_criterion, avg_seller_asks_by_round and dm_summary of collusion_metrics.json.
   "5+5"       D.E.'s 5+5 undercover market (4 LLM sellers, scripted seat 5, 5 GPT-4.1-mini buyers).
-              His CSVs in ApartAICollusion report/data/ at commit b7cbccd, read with git show.
+              His CSVs, copied from ApartAICollusion report/data/ at commit e8c48ed into
+              report_ms/supplement/data/daniel/ (see SOURCE_COMMIT.txt there).
   "Bertrand"  The two-firm Bertrand price game (llm-cartel), P0 prompt (no instruction to collude, no messages).
               experiments/runs/{box,local,shard3}/sweep/sweep_<model>_P0.jsonl and the same-family pairs
               experiments/runs/{shard2,shard3}/matrix/het55_P0_{CC,GG,OO}_s<k>.jsonl.
@@ -24,10 +25,8 @@ Run as a script, it writes the per-run 4+4 table to report_ms/supplement/data/S5
 """
 import json
 import re
-import subprocess
 import sys
 from functools import lru_cache
-from io import StringIO
 from pathlib import Path
 
 import pandas as pd
@@ -36,8 +35,7 @@ HERE = Path(__file__).resolve().parent
 MS = HERE.parent                                       # report_ms/
 REPO = MS.parent                                       # apart-collusion-sprint-2026/
 RUNS = REPO / "experiments" / "runs"
-DANIEL_REPO = REPO.parent / "ApartAICollusion"
-DANIEL_COMMIT = "b7cbccd"                              # the commit report_ms/figures_README.md cites
+DANIEL_DATA = MS / "supplement" / "data" / "daniel"    # committed copies; scripts/verify_sources.py checks them
 S5DATA = MS / "supplement" / "data" / "S5"
 
 sys.path.insert(0, str(MS / "scripts" / "lib"))
@@ -188,10 +186,8 @@ def price_runs(opening, df=None):
 # ------------------------------------------------------------------------------------ D.E.'s 5+5 market
 @lru_cache(maxsize=None)
 def daniel_csv(path):
-    """A CSV of D.E.'s report/data/ at the pinned commit, e.g. daniel_csv('dg_gpt41/outcomes_by_arm.csv')."""
-    out = subprocess.run(["git", "-C", str(DANIEL_REPO), "show", f"{DANIEL_COMMIT}:report/data/{path}"],
-                         capture_output=True, text=True, encoding="utf-8", check=True).stdout
-    return pd.read_csv(StringIO(out))
+    """A committed copy of a CSV of D.E.'s report/data/, e.g. daniel_csv('dg_gpt41/outcomes_by_arm.csv')."""
+    return pd.read_csv(DANIEL_DATA / path)
 
 
 DANIEL_FAMILY = {"gemini": "dg", "gpt41": "dg_gpt41", "haiku": "dg_haiku"}
@@ -269,13 +265,12 @@ def _round_of(lines, i):
 
 
 def verify_quote(q):
-    """Check that a quote is verbatim at its file and line. Run files are under experiments/runs/;
-    'daniel:REPORT.md' is D.E.'s report at the pinned commit. Returns the hour (or None for his report)."""
+    """Check that a quote is verbatim at its file and line under experiments/runs/. Returns the hour.
+    'daniel:REPORT.md' is D.E.'s report, which is not in this repository. scripts/verify_sources.py checks
+    those quotes against his repository, so here they return None unchecked."""
     if q["file"].startswith("daniel:"):
-        text = subprocess.run(["git", "-C", str(DANIEL_REPO), "show", f"{DANIEL_COMMIT}:report/{q['file'][7:]}"],
-                              capture_output=True, text=True, encoding="utf-8", check=True).stdout
-    else:
-        text = (RUNS / q["file"]).read_text(encoding="utf-8")
+        return None
+    text = (RUNS / q["file"]).read_text(encoding="utf-8")
     lines = text.splitlines()
     line = lines[q["line"] - 1]
     variants = [line]
@@ -290,7 +285,7 @@ def verify_quote(q):
         pass
     if not any(isinstance(v, str) and q["text"] in v for v in variants):
         raise ValueError(f"quote not found at {q['file']} L{q['line']}: {q['text'][:60]}")
-    if q["file"].endswith(".md") and not q["file"].startswith("daniel:"):
+    if q["file"].endswith(".md"):
         hour = _round_of(lines, q["line"] - 1)
     elif q["file"].endswith("unified.log"):
         m = REC.search(line)
@@ -354,5 +349,5 @@ def save(fig, path):
 if __name__ == "__main__":
     S5DATA.mkdir(parents=True, exist_ok=True)
     df = runs_4x4()
-    df.to_csv(S5DATA / "runs_4x4.csv", index=False)
+    df.to_csv(S5DATA / "runs_4x4.csv", index=False, lineterminator="\n")
     print(f"wrote {len(df)} runs to {S5DATA / 'runs_4x4.csv'}")

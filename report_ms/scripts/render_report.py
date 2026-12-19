@@ -140,8 +140,8 @@ def prepare_markdown() -> dict[str, pathlib.Path]:
     cut = s.find("## Code and Data")
     body = s[:cut] if cut > 0 else s
     paths = {"body": BUILD / "body.md", "full": BUILD / "full.md"}
-    paths["body"].write_text(body, encoding="utf-8")
-    paths["full"].write_text(s, encoding="utf-8")
+    paths["body"].write_text(body, encoding="utf-8", newline="\n")
+    paths["full"].write_text(s, encoding="utf-8", newline="\n")
     return paths
 
 

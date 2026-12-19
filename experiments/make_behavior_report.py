@@ -328,7 +328,7 @@ def main():
             L.append(f"| {sh} | {ph} | {len(tags)} | {len(ok)} | {len(gone)} | {bad} |")
         L.append("")
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
+    OUT.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     print(f"[behavior] {len(auctions)} auctions, {len(bertrand)} Bertrand, {len(aborted)} aborted -> {OUT}")
 
 

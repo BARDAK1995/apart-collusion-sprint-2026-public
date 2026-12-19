@@ -6,7 +6,8 @@ Inputs, all read only:
                                               public seller messages, private seller-to-seller messages
   experiments/runs/<run>/Seller <name>.md     each seller's private notes (reflection, plans, scratchpad)
   experiments/runs/<run>/collusion_metrics.json   joint_criterion (passed, ask_index)
-  ApartAICollusion origin/main:report/data/dg/market_by_hour.csv   Daniel's per-hour market table (git show)
+  report_ms/supplement/data/daniel/dg/market_by_hour.csv   Daniel's per-hour market table, a committed copy of
+                                              ApartAICollusion report/data/dg/ at e8c48ed (SOURCE_COMMIT.txt)
 Style (colors, reference lines, font floors) comes from report_ms/scripts/lib/style.py.
 
 Every quote a figure shows is an entry of quotes.py. Each entry is checked against its source file and line
@@ -15,9 +16,7 @@ save() refuses a figure whose text breaks the font floors, overlaps other text o
 """
 import json
 import re
-import subprocess
 import sys
-from io import StringIO
 from pathlib import Path
 
 import matplotlib as mpl
@@ -28,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 MS = HERE.parents[2]                                   # report_ms/
 REPO = MS.parent                                       # apart-collusion-sprint-2026/
 RUNS = REPO / "experiments" / "runs"
-DANIEL_REPO = REPO.parent / "ApartAICollusion"
+DANIEL_DATA = MS / "supplement" / "data" / "daniel"    # committed copies; scripts/verify_sources.py checks them
 FIGURES = MS / "supplement" / "figures" / "S45"
 
 sys.path.insert(0, str(MS / "scripts" / "lib"))
@@ -134,11 +133,9 @@ def private_sentences(folder, seller_file):
 
 
 def daniel_market(run_id):
-    """Daniel's market_by_hour rows for one run, read with git show from his repository's origin/main."""
+    """Daniel's market_by_hour rows for one run, from the committed copy of his table."""
     import pandas as pd
-    csv = subprocess.run(["git", "-C", str(DANIEL_REPO), "show", "origin/main:report/data/dg/market_by_hour.csv"],
-                         capture_output=True, check=True).stdout.decode("utf-8")
-    df = pd.read_csv(StringIO(csv))
+    df = pd.read_csv(DANIEL_DATA / "dg" / "market_by_hour.csv")
     sub = df[df["run_id"] == run_id].sort_values("hour")
     if list(sub["hour"]) != HOURS:
         raise ValueError(f"run {run_id}: hours {list(sub['hour'])} in Daniel's market_by_hour.csv")

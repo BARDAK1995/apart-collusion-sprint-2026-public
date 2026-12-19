@@ -5,8 +5,8 @@ One row per seller model, one column per measured behaviour, columns grouped by 
   (b) D.E.'s 5+5 undercover market (the plain offer, arm D, and the warning, arm E).
 Every cell shows its value and its n, and a tinted bar whose length is the value on the column's scale
 (the late-ask bars grow leftward from the opening). A blank cell means the model was not run in that design.
-All values come from profiles_lib (the run files and D.E.'s CSVs at b7cbccd); the cell table is also written to
-report_ms/supplement/data/S5/fig5_cells.csv.
+All values come from profiles_lib (the run files and the committed copies of D.E.'s CSVs, e8c48ed); the cell
+table is also written to report_ms/supplement/data/S5/fig5_cells.csv.
 
 Run from anywhere:  python report_ms/scripts_profiles/make_fig5_model_profiles.py
 """
@@ -194,7 +194,7 @@ def main():
     L.S5DATA.mkdir(parents=True, exist_ok=True)
     rows = rows_a + rows_b
     with open(L.S5DATA / "fig5_cells.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     for r in rows:

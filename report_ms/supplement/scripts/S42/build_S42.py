@@ -36,7 +36,7 @@ def main():
         if bad in text:
             raise ValueError(f"dash character {bad!r} in the section text")
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(text, encoding="utf-8")
+    OUT.write_text(text, encoding="utf-8", newline="\n")
     print(f"wrote {OUT} ({len(MODULES)} figures)")
 
 

@@ -39,7 +39,7 @@ def main():
         parts.append(text)
     out = L.SUPP / "sections" / "S41.md"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\n".join(parts), encoding="utf-8")
+    out.write_text("\n".join(parts), encoding="utf-8", newline="\n")
     print(f"wrote {out}")
 
 

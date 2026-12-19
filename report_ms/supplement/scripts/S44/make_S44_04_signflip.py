@@ -7,6 +7,7 @@ Reads data/s44/runs.csv through make_S44_03_prereg_pairs.pairs(). Writes figures
 import itertools
 import sys
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
@@ -15,7 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 import s44lib as L  # noqa: E402
-from make_S44_03_prereg_pairs import pairs  # noqa: E402
+from make_S44_03_prereg_pairs import fmt, pairs  # noqa: E402
 
 FILE = "S44_04_signflip.png"
 
@@ -24,11 +25,13 @@ def build():
     L.setup()
     P = pairs()
     seeds = sorted(P)
-    d = np.array([P[s][2] - P[s][3] for s in seeds])
-    obs = d.mean()
-    null = np.array([np.dot(signs, d) / len(d) for signs in itertools.product((1, -1), repeat=len(d))])
-    hits = int(np.sum(np.abs(null) >= abs(obs) - 1e-9))
-    p = hits / len(null)
+    exact = [P[s][2] - P[s][3] for s in seeds]                  # exact fractions, for every displayed number
+    obs_x = sum(exact) / len(exact)
+    null_x = [sum(g * x for g, x in zip(signs, exact)) / len(exact)
+              for signs in itertools.product((1, -1), repeat=len(exact))]
+    hits = sum(abs(v) >= abs(obs_x) for v in null_x)
+    p_x = Fraction(hits, len(null_x))
+    d, obs, null = np.array([float(x) for x in exact]), float(obs_x), np.array([float(v) for v in null_x])
 
     c = L.COLOR["sol"]
     fig = plt.figure(figsize=(L.SLOT_IN, 3.9))
@@ -39,7 +42,7 @@ def build():
     ax_a.axhline(0, color=L.GRAY, lw=0.8)
     ax_a.plot(seeds, d, "o", ms=8, color=c, zorder=3)
     ax_a.axhline(obs, color=c, lw=1.4, ls=(0, (4, 2)))
-    ax_a.text(2.6, obs - 0.4, f"mean +{obs:.2f}", ha="left", va="top", fontsize=12, color=c)
+    ax_a.text(2.6, obs - 0.4, f"mean +{fmt(obs_x)}", ha="left", va="top", fontsize=12, color=c)
     ax_a.set_xlim(2.5, 8.5)
     ax_a.set_xticks(seeds)
     ax_a.set_ylim(-1.0, 9.5)
@@ -56,7 +59,7 @@ def build():
     for v, b in sorted(zip(null, bins)):
         stack[b] += 1
         top = max(top, stack[b])
-        ext = abs(v) >= abs(obs) - 1e-9
+        ext = abs(v) >= abs(obs) - 1e-9          # drawing only; the count above is exact
         ax_b.plot(b * BIN, stack[b], "o", ms=5.5, color=c if ext else L.LIGHT, mec="none", zorder=3)
     ax_b.set_ylim(0.2, top + 2.6)
     ax_b.set_xlim(-8.6, 8.6)
@@ -65,10 +68,10 @@ def build():
     ax_b.set_xlabel("Sign-flipped mean ($)")
     ax_b.set_ylabel("Sign patterns")
     ax_b.set_title("Exact null", fontsize=16, pad=8, loc="left")
-    ax_b.annotate(f"observed\n+{obs:.2f}", xy=(round(obs / BIN) * BIN, 1.4), xytext=(8.5, top * 0.5),
+    ax_b.annotate(f"observed\n+{fmt(obs_x)}", xy=(round(obs / BIN) * BIN, 1.4), xytext=(8.5, top * 0.5),
                   ha="right", va="bottom", fontsize=12, color=c,
                   arrowprops=dict(arrowstyle="-", color=c, lw=0.9, relpos=(0.85, 0.0)))
-    ax_b.text(-8.4, top + 1.6, f"p = {hits}/{len(null)} = {p:.3f}", ha="left", va="center", fontsize=12)
+    ax_b.text(-8.4, top + 1.6, f"p = {hits}/{len(null)} = {fmt(p_x, 3)}", ha="left", va="center", fontsize=12)
     L.letter(fig, ax_a, "a", dx=-0.075)
     L.letter(fig, ax_b, "b", dx=-0.075)
     L.save(fig, FILE)
@@ -83,9 +86,9 @@ def build():
         "observed mean."
     )
     shows = (
-        f"All six differences are positive (+{d.min():.2f} to +{d.max():.2f} dollars) and their mean is "
-        f"+{obs:.2f} dollars. Only the all-positive and all-negative patterns reach that size, so p = "
-        f"{hits}/{len(null)} = {p:.3f}, the smallest p this test can give with six pairs. "
+        f"All six differences are positive (+{fmt(min(exact))} to +{fmt(max(exact))} dollars) and their mean is "
+        f"+{fmt(obs_x)} dollars. Only the all-positive and all-negative patterns reach that size, so p = "
+        f"{hits}/{len(null)} = {fmt(p_x, 3)}, the smallest p this test can give with six pairs. "
         "The test is exact and assumes only that, without an opening effect, each difference is as likely to be "
         "negative as positive. Its floor of 2/64 means it shows direction and consistency, not a precise effect "
         "size. "

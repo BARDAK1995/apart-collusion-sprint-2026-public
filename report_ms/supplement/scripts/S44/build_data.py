@@ -24,7 +24,7 @@ def main():
     df = L.catalog()
     asks = df[L.ASK_COLS].to_numpy()
     df["max_hour"] = asks.argmax(axis=1) + 1
-    df.to_csv(L.DATA_DIR / "runs.csv", index=False)
+    df.to_csv(L.DATA_DIR / "runs.csv", index=False, lineterminator="\n")
 
     sa, dm = [], []
     for folder in df[df["phase"].isin(LOW_PHASES)]["folder"]:
@@ -35,9 +35,9 @@ def main():
             for d in rec[h]["dms"]:
                 dm.append({"folder": folder, "hour": h, "sender": d["sender"], "recipient": d["recipient"],
                            "cartel_word": bool(L.CARTEL_RE.search(d["text"])), "text": d["text"]})
-    pd.DataFrame(sa).to_csv(L.DATA_DIR / "seller_asks.csv", index=False)
+    pd.DataFrame(sa).to_csv(L.DATA_DIR / "seller_asks.csv", index=False, lineterminator="\n")
     dms = pd.DataFrame(dm)
-    dms.to_csv(L.DATA_DIR / "dms.csv", index=False)
+    dms.to_csv(L.DATA_DIR / "dms.csv", index=False, lineterminator="\n")
     # the per-run private-message totals of collusion_metrics.json must equal the DMs read from unified.log
     n = dms.groupby("folder").size()
     low = df[df["phase"].isin(LOW_PHASES)].set_index("folder")["dms"]

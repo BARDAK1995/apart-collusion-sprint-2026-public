@@ -220,7 +220,7 @@ def main() -> None:
     s = re.sub(r"<!--.*?-->", "", SOURCE.read_text(encoding="utf-8"), flags=re.S)
     s, breaks, notes = layout(s)
     md, docx, pdf = BUILD / "supplement.md", BUILD / "supplement.docx", BUILD / "supplement.pdf"
-    md.write_text(s, encoding="utf-8")
+    md.write_text(s, encoding="utf-8", newline="\n")
     pypandoc.convert_file(str(md), "docx", outputfile=str(docx),
                           extra_args=[f"--reference-doc={ref}", f"--resource-path={ROOT}", "--dpi=300"])
     page_breaks(docx, breaks)

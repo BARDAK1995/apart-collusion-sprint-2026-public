@@ -53,7 +53,7 @@ def main():
             f"**What it shows.** {out['shows']}\n\n"
             f"Source: {full_paths(out['source'])}\n")
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("\n".join(parts), encoding="utf-8")
+    OUT.write_text("\n".join(parts), encoding="utf-8", newline="\n")
     print(f"wrote {OUT} with {len(parts)} figures")
 
 

@@ -112,7 +112,7 @@ def main():
     fig.text(0.06 / f1.FIG_W, (B_Y1 + 0.90) / FIG_H, "b", fontsize=16, fontweight="bold", ha="left", va="bottom")
     fig.text(0.40 / f1.FIG_W, (B_Y1 + 0.90) / FIG_H, "The offer to three seller families, and GPT-4.1 variants",
              fontsize=16, ha="left", va="bottom")
-    fig.savefig(HERE / "fig1_offer_gpt41.png", dpi=style.DPI)
+    fig.savefig(HERE / "fig1_offer_gpt41.png", dpi=style.DPI, metadata={"Software": None})
 
 
 if __name__ == "__main__":

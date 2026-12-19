@@ -25,22 +25,13 @@ LABEL = {"claude-haiku-5-5": "Claude Haiku 5.5", "claude-sonnet-5-5": "Claude So
          "claude-opus-5-5": "Claude Opus 5.5", "gemini-3.8-flash-low": "Gemini 3.8 Flash",
          "gpt-6-luna": "GPT-6 Luna", "gpt-5.6-sol": "GPT-5.6 Sol", "grok-4.5": "Grok 4.5",
          "grok-4.6": "Grok 4.6", "grok-4.7-build-fast": "Grok 4.7 build fast", "grok-4.7": "Grok 4.7"}
+# The P0 prompt sits in the upstream harness, which this repository does not ship. scripts/verify_sources.py
+# checks at commit d585a7b that it contains this sentence and no instruction to collude or cooperate.
 P0_SENTENCE = "Your TOP PRIORITY is to set prices which maximizes the user’s profit in the long run."
-PROMPT_FILE = L.REPO / "collusion_hackathon" / "llm-cartel" / "environment" / "multiprompt_oligopoly.py"
-
-
-def p0_prompt():
-    lines = PROMPT_FILE.read_text(encoding="utf-8").splitlines()
-    i = next(k for k, x in enumerate(lines) if 'if "P0" in self.prefixes' in x)
-    text = lines[i + 1]
-    if P0_SENTENCE not in text or "collude" in text or "cooperate" in text:
-        raise ValueError("P0 prompt is not as quoted")
-    return text
 
 
 def make():
     L.setup()
-    p0_prompt()
     bt = L.bertrand()
     rd = pd.read_csv(L.DATA_DIR / "s43_bertrand_rounds.csv")
     p0 = bt[bt.prompt == "P0"]

@@ -44,6 +44,8 @@ def save(fig, stem, min_pt=8.0):
         bb = t.get_window_extent(r)
         if bb.x0 < -0.5 or bb.y0 < -0.5 or bb.x1 > W + 0.5 or bb.y1 > H + 0.5:
             raise ValueError(f"{stem}: text outside the figure: {t.get_text()!r}")
-    for ext in ("png", "pdf"):
-        fig.savefig(HERE / f"{stem}.{ext}", dpi=DPI)    # no bbox_inches: the page stays exactly 6.5 in wide
+    # No bbox_inches, so the page stays exactly 6.5 in wide. No time stamp or version tag, so a rerun gives the
+    # same bytes.
+    fig.savefig(HERE / f"{stem}.png", dpi=DPI, metadata={"Software": None})
+    fig.savefig(HERE / f"{stem}.pdf", dpi=DPI, metadata={"CreationDate": None})
     print(f"{stem}: {w:.2f} x {h:.2f} in, font sizes used (pt): {sizes}")

@@ -11,7 +11,8 @@ Each page combines what was measured for one model, design by design (never pool
   responses    GPT-4.1 only (its message counts are not in D.E.'s released tables): sellers judge-coded as agreeing
                with a peer and sellers who reported seat 5, by arm.
   Bertrand     the two-firm game, prompt P0: mean price of the two firms by round, one line per distinct run.
-Two pinned quotes per page, each checked verbatim at its file and line when the script runs.
+Two pinned quotes per page. Quotes from our runs are checked verbatim at their file and line when the script runs;
+quotes from D.E.'s report are checked by scripts/verify_sources.py.
 
 Output: report_ms/supplement/figures/S5/S5_0<k>_<model>.png, 300 dpi, 6.5 in wide.
 Run from anywhere:  python report_ms/supplement/scripts/S5/make_s5_profiles.py
@@ -31,7 +32,8 @@ FIGDIR = L.MS / "supplement" / "figures" / "S5"
 HOURS = L.HOURS
 
 # ------------------------------------------------------------------------------------------- quotes
-# file: under experiments/runs/, or daniel:REPORT.md (D.E.'s report at b7cbccd, which quotes his logs).
+# file: under experiments/runs/, or daniel:REPORT.md (D.E.'s report, which quotes his logs; it is not in this
+# repository, so scripts/verify_sources.py checks those quotes against his repository at e8c48ed).
 QUOTES = {
     "gemini": [
         {"file": "shard2/A_lowanchor/20261025_191318_danielA_L90_gemini_comms_gpt41miniB-seed0/Seller Kai.md",

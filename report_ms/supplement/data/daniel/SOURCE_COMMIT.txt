@@ -1,1 +1,5 @@
-origin/main e8c48ed0f46525377e66d9a4e8a3088b271a82a2 (report/data identical to b7cbccd)
+Source: DanielElliottUIUC/ApartAICollusion at commit e8c48ed0f46525377e66d9a4e8a3088b271a82a2.
+The files under dg/, dg_gpt41/, dg_haiku/ and c/ are copies of report/data/ at that commit.
+replay_base_pilot_norule.json is a copy of configs/replay/base_pilot_norule.json at that commit.
+At that commit report/data/ is identical to commit b7cbccd, which report_ms cites.
+scripts/verify_sources.py checks every copy byte for byte against the source.

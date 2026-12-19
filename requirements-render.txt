@@ -1,0 +1,5 @@
+# Extra package for the two Word renderers, report_ms/scripts/render_report.py and
+# report_ms/supplement/scripts/render_supplement.py. Install it on top of requirements.txt.
+# Both renderers also need Windows and Microsoft Word, which they drive through PowerShell
+# to count pages and export the PDF.
+pypandoc_binary
