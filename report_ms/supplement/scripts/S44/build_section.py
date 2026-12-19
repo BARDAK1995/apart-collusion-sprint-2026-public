@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "lib"))
 sys.path.insert(0, str(HERE))
 import s44lib as L  # noqa: E402
+from mdtext import escape_dollars  # noqa: E402
 
 MODULES = ["make_S44_01_verdicts", "make_S44_02_paths", "make_S44_03_prereg_pairs", "make_S44_04_signflip",
            "make_S44_05_hour1_max", "make_S44_06_gemini_lockstep", "make_S44_07_cartel_words",
@@ -42,7 +43,7 @@ def main():
             f"Source: {out['source']}\n")
     path = L.SUP / "sections" / "S44.md"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(blocks), encoding="utf-8", newline="\n")
+    path.write_text(escape_dollars("\n".join(blocks)), encoding="utf-8", newline="\n")
     print(f"wrote {path}")
 
 

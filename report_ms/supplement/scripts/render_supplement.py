@@ -109,7 +109,7 @@ def text_height(text: str, kind: str) -> float:
         _FONTS[kind] = ImageFont.truetype("arialbd.ttf" if kind in ("h2", "h3") else "arial.ttf", 100)
     width = lambda w: _FONTS[kind].getlength(w) * size / 100
     space, limit, lines, used = width(" "), TEXT_W * 0.98, 1, 0.0
-    for word in re.sub(r"[*`]", "", text).split():
+    for word in re.sub(r"[*`\\]", "", text).split():          # markup and escape backslashes are not printed
         w = width(word)
         if used and used + space + w > limit:
             lines, used = lines + 1, w

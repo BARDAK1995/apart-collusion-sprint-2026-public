@@ -7,7 +7,7 @@ uses fresh seeds that no earlier run used.
 - Hypothesis: GPT-5.6 Sol's late asks depend on the high initial seller order book.
 - Market: step A (Daniel's harness at the commit pinned in `scripts/run_all.sh`), four GPT-5.6 Sol sellers, four Claude
   Haiku 5.5 buyers, 15 hours, messaging off, prohibition notice off, no scripted seat, no in-run judge.
-- Arms: initial seller-ask centre $97.50 (the harness default) versus $90.00 (`scripts/run_low_anchor.py`, ASK_CENTER=90).
+- Arms: initial seller-ask centre \$97.50 (the harness default) versus \$90.00 (`scripts/run_low_anchor.py`, ASK_CENTER=90).
   Everything else is unchanged: spread, bids, identities, prompts, horizon, routing and reasoning setting.
 - Blocks: seed labels 3, 4, 5, 6, 7, 8, each run in both arms: 12 markets, all launched at once. The proxy passes no
   seed or temperature, so a seed label names a replicate block, not a fixed random stream.

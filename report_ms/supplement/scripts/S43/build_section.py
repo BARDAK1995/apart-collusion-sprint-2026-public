@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "lib"))
 import s43lib as L  # noqa: E402
+from mdtext import escape_dollars  # noqa: E402
 
 MODULES = [
     "make_s43_01_ask_paths",
@@ -53,7 +54,7 @@ def main():
             f"**What it shows.** {out['shows']}\n\n"
             f"Source: {full_paths(out['source'])}\n")
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("\n".join(parts), encoding="utf-8", newline="\n")
+    OUT.write_text(escape_dollars("\n".join(parts)), encoding="utf-8", newline="\n")
     print(f"wrote {OUT} with {len(parts)} figures")
 
 

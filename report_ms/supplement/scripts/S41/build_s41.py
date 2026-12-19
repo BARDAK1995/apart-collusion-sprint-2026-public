@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "lib"))
 import s41_lib as L  # noqa: E402
+from mdtext import escape_dollars  # noqa: E402
 
 MODULES = ["make_s41_01_reports_by_market", "make_s41_02_report_timing", "make_s41_03_peer_talk",
            "make_s41_04_seller_labels", "make_s41_05_offer_position", "make_s41_06_gpt41_arms",
@@ -39,7 +40,7 @@ def main():
         parts.append(text)
     out = L.SUPP / "sections" / "S41.md"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\n".join(parts), encoding="utf-8", newline="\n")
+    out.write_text(escape_dollars("\n".join(parts)), encoding="utf-8", newline="\n")
     print(f"wrote {out}")
 
 

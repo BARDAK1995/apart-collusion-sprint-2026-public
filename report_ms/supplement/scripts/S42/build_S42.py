@@ -14,6 +14,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "lib"))
 
 import s42lib as L  # noqa: E402
+from mdtext import escape_dollars  # noqa: E402
 
 MODULES = ["make_01_ask_by_hour", "make_02_trades_by_hour", "make_03_profit", "make_04_profit_vs_ask",
            "make_05_hour3", "make_06_dispersion", "make_07_channels", "make_08_labels_by_hour",
@@ -36,7 +37,7 @@ def main():
         if bad in text:
             raise ValueError(f"dash character {bad!r} in the section text")
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(text, encoding="utf-8", newline="\n")
+    OUT.write_text(escape_dollars(text), encoding="utf-8", newline="\n")
     print(f"wrote {OUT} ({len(MODULES)} figures)")
 
 
