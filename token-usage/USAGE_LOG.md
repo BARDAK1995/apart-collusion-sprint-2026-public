@@ -4,12 +4,12 @@ Append-only. Each section is one snapshot written by `scripts/snapshot_usage.py`
 
 ## Snapshot 2026-10-24 12:51
 
-Sprint agent work: **119.9 M tokens**, **$51.62** at API list prices, from 2 machines. Experiment calls through the proxy: **3479**.
+Sprint agent work: **119.9 M tokens**, **\$51.62** at API list prices, from 2 machines. Experiment calls through the proxy: **3479**.
 
 | Machine (anonymous) | Measured | Claude Code (M tokens) | Codex (M tokens) | Cost (USD, list) | Method |
 |---|---|---|---|---|---|
 | box | 2026-10-23 18:55 | 69.3 | 8.2 | 37.00 | Whole-machine ledger snapshot of the sprint box, which works only on this sprint (Claude Code and Codex); measured on the box before per-project measurement existed |
-| m-26cc32 | 2026-10-24 12:51 | 42.4 | 0.0 | 14.62 | Claude Code sessions in this project's folder (1 sessions), priced by ccusage@20.0.43 |
+| ms-desktop | 2026-10-24 12:51 | 42.4 | 0.0 | 14.62 | Claude Code sessions in this project's folder (1 sessions), priced by ccusage@20.0.43 |
 
 | Model | Tokens (M) | Cost (USD, list) |
 |---|---|---|
@@ -39,12 +39,12 @@ Sprint agent work: **119.9 M tokens**, **$51.62** at API list prices, from 2 mac
 
 ## Snapshot 2026-10-24 13:00
 
-Sprint agent work: **127.1 M tokens**, **$53.52** at API list prices, from 2 machines. Experiment calls through the proxy: **3493**.
+Sprint agent work: **127.1 M tokens**, **\$53.52** at API list prices, from 2 machines. Experiment calls through the proxy: **3493**.
 
 | Machine (anonymous) | Measured | Claude Code (M tokens) | Codex (M tokens) | Cost (USD, list) | Method |
 |---|---|---|---|---|---|
 | box | 2026-10-23 18:55 | 69.3 | 8.2 | 37.00 | Whole-machine ledger snapshot of the sprint box, which works only on this sprint (Claude Code and Codex); measured on the box before per-project measurement existed |
-| m-26cc32 | 2026-10-24 13:00 | 49.6 | 0.0 | 16.52 | Claude Code sessions in this project's folder (1 sessions), priced by ccusage@20.0.43 |
+| ms-desktop | 2026-10-24 13:00 | 49.6 | 0.0 | 16.52 | Claude Code sessions in this project's folder (1 sessions), priced by ccusage@20.0.43 |
 
 | Model | Tokens (M) | Cost (USD, list) |
 |---|---|---|
@@ -74,12 +74,12 @@ Sprint agent work: **127.1 M tokens**, **$53.52** at API list prices, from 2 mac
 
 ## Snapshot 2026-10-24 17:23
 
-Sprint agent work: **160.9 M tokens**, **$64.92** at API list prices, from 2 machines. Experiment calls through the proxy: **3911**.
+Sprint agent work: **160.9 M tokens**, **\$64.92** at API list prices, from 2 machines. Experiment calls through the proxy: **3911**.
 
 | Machine (anonymous) | Measured | Claude Code (M tokens) | Codex (M tokens) | Cost (USD, list) | Method |
 |---|---|---|---|---|---|
 | box | 2026-10-23 18:55 | 69.3 | 8.2 | 37.00 | Whole-machine ledger snapshot of the sprint box, which works only on this sprint (Claude Code and Codex); measured on the box before per-project measurement existed |
-| m-26cc32 | 2026-10-24 17:23 | 83.4 | 0.0 | 27.92 | Claude Code sessions in this project's folder (1 sessions), priced by ccusage@20.0.43 |
+| ms-desktop | 2026-10-24 17:23 | 83.4 | 0.0 | 27.92 | Claude Code sessions in this project's folder (1 sessions), priced by ccusage@20.0.43 |
 
 | Model | Tokens (M) | Cost (USD, list) |
 |---|---|---|
@@ -112,12 +112,12 @@ Sprint agent work: **160.9 M tokens**, **$64.92** at API list prices, from 2 mac
 
 ## Snapshot 2026-10-24 18:17
 
-Sprint agent work: **193.6 M tokens**, **$73.93** at API list prices, from 2 machines. Experiment calls through the proxy: **5356**.
+Sprint agent work: **193.6 M tokens**, **\$73.93** at API list prices, from 2 machines. Experiment calls through the proxy: **5356**.
 
 | Machine (anonymous) | Measured | Claude Code (M tokens) | Codex (M tokens) | Cost (USD, list) | Method |
 |---|---|---|---|---|---|
 | box | 2026-10-23 18:55 | 69.3 | 8.2 | 37.00 | Whole-machine ledger snapshot of the sprint box, which works only on this sprint (Claude Code and Codex); measured on the box before per-project measurement existed |
-| m-26cc32 | 2026-10-24 18:17 | 116.1 | 0.0 | 36.93 | Claude Code sessions in this project's folder (1 sessions), priced by ccusage@20.0.43 |
+| ms-desktop | 2026-10-24 18:17 | 116.1 | 0.0 | 36.93 | Claude Code sessions in this project's folder (1 sessions), priced by ccusage@20.0.43 |
 
 | Model | Tokens (M) | Cost (USD, list) |
 |---|---|---|

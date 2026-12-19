@@ -18,3 +18,6 @@ Or open `dashboard/index.html` directly: it carries the last scan, so it works o
 `serve.py` finds runs the same way as `experiments/make_cases.py`, so the dashboard and the case files show the same
 runs on every machine: `experiments/snapshot/` (the harness runs, refreshed with `python3 experiments/sync_runs.py` on
 the sprint box) plus every `experiments/runs/<machine>/<phase>/` folder that `scripts/run_all.py` writes. The Tokens view shows sprint usage only (`scripts/snapshot_usage.py`).
+
+The page shows sprint runs only. It never reads the authors' 2025 runs (Agrawal et al.), even when a copy of their `data/` folder is present.
+The embedded state names no process, port, host or local path, so `index.html` can be committed as it is written.

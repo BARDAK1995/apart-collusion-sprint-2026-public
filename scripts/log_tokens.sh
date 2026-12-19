@@ -2,11 +2,13 @@
 # Append a sprint token snapshot to token-usage/LEDGER.md.
 # Uses the Claude usage-ledger (~/.claude/scripts/usage-ledger/usage_report.py) for Claude Code,
 # Codex and Grok sessions in this project, plus the proxy's own per-call log for experiment calls.
+# The section names the machine by its role label (SPRINT_MACHINE), never by its host name.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LEDGER="$ROOT/token-usage/LEDGER.md"; mkdir -p "$ROOT/token-usage"
 SINCE="${SINCE:-2026-10-22}"
+ROLE="${SPRINT_MACHINE:?set SPRINT_MACHINE to the role label of this machine, for example box or ms-desktop}"
 {
-  echo; echo "## $(date '+%Y-%m-%d %H:%M %Z') on $(hostname -s)"
+  echo; echo "## $(date '+%Y-%m-%d %H:%M %Z') on $ROLE"
   if [ -f "$HOME/.claude/scripts/usage-ledger/usage_report.py" ]; then
     ( cd "$ROOT" && python3 "$HOME/.claude/scripts/usage-ledger/usage_report.py" --since "$SINCE" )
   else

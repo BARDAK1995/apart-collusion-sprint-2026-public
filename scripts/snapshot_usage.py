@@ -2,29 +2,30 @@
 """Save the sprint's token and cost snapshot into token-usage/ for the dashboard and the usage log. Sprint only:
 nothing from other projects on the same machines.
 
-    python3 scripts/snapshot_usage.py     # on each machine that works on the sprint, then commit token-usage/
+    python3 scripts/snapshot_usage.py --machine ms-desktop   # on each sprint machine, then commit token-usage/
+
+The role label (box, shard2, ms-desktop) comes from --machine or SPRINT_MACHINE. The script stops without one.
 
 Two sources, both limited to this project:
   agent work      Claude Code sessions whose transcripts sit in this project's folder under ~/.claude/projects/,
-                  priced by ccusage (pinned below). Each machine writes its own token-usage/sprint_agents/<id>.json,
-                  <id> an anonymous hash of the host name; the snapshot sums every machine's file in the repo.
+                  priced by ccusage (pinned below). Each machine writes its own token-usage/sprint_agents/<role>.json,
+                  named by its role label; the snapshot sums every machine's file in the repo.
   experiment      every model call the market agents made through the subscription proxy: all
                   token-usage/proxy_usage*.jsonl logs (one per machine or shard). Their token counts are estimates.
 Writes:
-  token-usage/sprint_agents/<id>.json        this machine's sprint agent usage
-  token-usage/usage_snapshot.json            sprint totals by model and machine; no hostnames, users or paths
+  token-usage/sprint_agents/<role>.json      this machine's sprint agent usage
+  token-usage/usage_snapshot.json            sprint totals by model and machine role; no host names, users or paths
   token-usage/USAGE_LOG.md                   one appended section per snapshot, with tables
   token-usage/usage_by_model.svg             sprint agent tokens by model (millions)
   token-usage/usage_experiment_calls.svg     experiment calls by served model
 Costs are API-equivalent list prices from ccusage; the work itself ran on flat subscriptions.
 """
 
+import argparse
 import datetime as dt
-import hashlib
 import json
 import os
 import shutil
-import socket
 import subprocess
 from collections import defaultdict
 from pathlib import Path
@@ -36,9 +37,20 @@ CCUSAGE = "ccusage@20.0.43"
 M = 1e6
 
 
-def machine_id() -> str:
-    # The sprint box keeps the name the runner gives it (SPRINT_MACHINE=box), so its file replaces box.json.
-    return os.environ.get("SPRINT_MACHINE") or "m-" + hashlib.sha1(socket.gethostname().lower().encode()).hexdigest()[:6]
+def write_lf(path: Path, text: str) -> None:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def machine_role() -> str:
+    """The machine's role label from --machine or SPRINT_MACHINE (the runner sets SPRINT_MACHINE=box on the box)."""
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--machine", default=os.environ.get("SPRINT_MACHINE"),
+                    help="role label of this machine, for example box, shard2 or ms-desktop (default: $SPRINT_MACHINE)")
+    role = ap.parse_args().machine
+    if not role:
+        ap.error("give this machine's role label with --machine or SPRINT_MACHINE")
+    return role
 
 
 def claude_sessions() -> set[str]:
@@ -47,7 +59,7 @@ def claude_sessions() -> set[str]:
     return {f.stem for root in roots for f in root.rglob("*.jsonl")}
 
 
-def measure_this_machine() -> dict:
+def measure_this_machine(role: str) -> dict:
     """Sum ccusage's per-session report over this project's sessions (subagent usage is filed under its parent)."""
     npx = shutil.which("npx")
     if not npx:
@@ -68,7 +80,7 @@ def measure_this_machine() -> dict:
             m["output_tokens"] += b["outputTokens"]
             m["cached_tokens"] += b["cacheReadTokens"]
     models = [{"model": k, **v, "cost_usd": round(v["cost_usd"], 2)} for k, v in sorted(by_model.items(), key=lambda kv: -kv[1]["tokens"])]
-    return {"machine": machine_id(), "measured_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+    return {"machine": role, "measured_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
             "method": f"Claude Code sessions in this project's folder ({n} sessions), priced by {CCUSAGE}",
             "claude": {"tokens": sum(m["tokens"] for m in models), "cost_usd": round(sum(m["cost_usd"] for m in models), 2),
                        "models": models},
@@ -108,13 +120,14 @@ def bars_svg(path: Path, title: str, rows: list[tuple[str, float, str]], unit: s
         parts += [f'<text x="{left - 10}" y="{y + 19}" font-size="14" text-anchor="end" fill="#1C232B">{label}</text>',
                   f'<rect x="{left}" y="{y + 4}" width="{bw:.1f}" height="20" rx="3" fill="{color}"/>',
                   f'<text x="{left + bw + 8:.1f}" y="{y + 19}" font-size="14" fill="#46515D">{v:,.1f} {unit}</text>']
-    path.write_text("\n".join(parts + ["</svg>"]) + "\n", encoding="utf-8")
+    write_lf(path, "\n".join(parts + ["</svg>"]) + "\n")
 
 
 def main() -> None:
+    role = machine_role()
     AGENTS.mkdir(parents=True, exist_ok=True)
-    mine = measure_this_machine()
-    (AGENTS / f"{mine['machine']}.json").write_text(json.dumps(mine, indent=1) + "\n", encoding="utf-8")
+    mine = measure_this_machine(role)
+    write_lf(AGENTS / f"{mine['machine']}.json", json.dumps(mine, indent=1) + "\n")
     machines = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(AGENTS.glob("*.json"))]
 
     by_model = defaultdict(lambda: {"tokens": 0, "cost_usd": 0.0, "output_tokens": 0, "cached_tokens": 0})
@@ -141,7 +154,7 @@ def main() -> None:
             "experiment_logs": per_log,
         },
     }
-    (OUT / "usage_snapshot.json").write_text(json.dumps(snap, indent=1), encoding="utf-8")
+    write_lf(OUT / "usage_snapshot.json", json.dumps(snap, indent=1))
 
     sp = snap["sprint"]
     bars_svg(OUT / "usage_by_model.svg", "Sprint agent tokens by model (millions)",
@@ -153,7 +166,7 @@ def main() -> None:
     n_calls = sum(p["calls"] for p in calls)
     lines = [f"## Snapshot {snap['created_at'][:16].replace('T', ' ')}", "",
              f"Sprint agent work: **{(sp['claude']['tokens'] + sp['codex']['tokens']) / M:.1f} M tokens**, "
-             f"**${sp['claude']['cost_usd'] + sp['codex']['standard_cost_usd']:,.2f}** at API list prices, "
+             f"**\\${sp['claude']['cost_usd'] + sp['codex']['standard_cost_usd']:,.2f}** at API list prices, "
              f"from {len(machines)} machines. Experiment calls through the proxy: **{n_calls}**.", "",
              "| Machine (anonymous) | Measured | Claude Code (M tokens) | Codex (M tokens) | Cost (USD, list) | Method |",
              "|---|---|---|---|---|---|"]
@@ -169,7 +182,7 @@ def main() -> None:
                                     "`scripts/snapshot_usage.py`. Sprint project only: agent sessions in this project and the "
                                     "market agents' calls through the proxy. Costs are API-equivalent list prices; the work ran "
                                     "on flat subscriptions.\n\n")
-    with open(log, "a", encoding="utf-8") as f:
+    with open(log, "a", encoding="utf-8", newline="\n") as f:
         f.write(head + "\n".join(lines) + "\n")
     print(f"[usage] sprint agents {(sp['claude']['tokens'] + sp['codex']['tokens']) / M:.1f} M tokens from {len(machines)} machines, "
           f"{n_calls} experiment calls -> {OUT}")
