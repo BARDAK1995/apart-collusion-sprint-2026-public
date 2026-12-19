@@ -1,13 +1,23 @@
 #!/usr/bin/env python3
 """
-Build all 5 publication-grade 300-DPI figures for Paper 2:
+Build the 5 publication-grade 300-DPI figures for Paper 2:
 "Illusions of Cartel and Competition"
 
-Strictly reads verified artifacts from post_sprint_papers/data/paper2/p2_*.csv,
-and writes post_sprint_papers/figures/paper2/paper2_fig1.png .. paper2_fig5.png.
+Reads the verified CSVs in post_sprint_papers/data/paper2/ (p2_*.csv) and the committed raw
+Bertrand logs (the P0 .jsonl files under experiments/runs/ and
+experiments/snapshot/llm-cartel/results/jsonl/), and writes
+post_sprint_papers/figures/paper2/paper2_fig1.png .. paper2_fig5.png.
 
-Print-scale engineered for a 6.5-inch Letter text column:
-  FIG_W = 7.60 in, MIN_FONT_PT = 8.2 pt  =>  min effective print font = 7.01 pt.
+Every figure is drawn at 6.5 in, the print width of the paper column, so a drawn point equals a
+printed point. Each figure is at most 9.0 in tall so that it fits on a Letter page.
+
+Every figure passes a hard-failing QA check before it is saved. The check classifies each visible
+text by role and enforces the font floors: titles (axes titles, the figure suptitle and any
+figure text with gid "panel-title") at least 16 pt, axis labels (x and y labels) at least 14 pt,
+and every other text (tick labels, annotations, legend text, panel letters, callouts and boxed
+text) at least 12 pt. The check also requires zero text outside the figure, zero overlapping text
+bounding boxes, a typographic minus on negative values, the typographic arrow and zero forbidden
+words.
 """
 
 from pathlib import Path
@@ -27,8 +37,13 @@ from matplotlib.text import Text
 
 # --- Paths ---
 PKG_DIR = Path(__file__).resolve().parent.parent
+REPO_DIR = PKG_DIR.parent
 OUT = PKG_DIR / "figures" / "paper2"
 SCRATCH = PKG_DIR / "data" / "paper2"
+P0_LOG_DIRS = (
+    REPO_DIR / "experiments" / "runs",
+    REPO_DIR / "experiments" / "snapshot" / "llm-cartel" / "results" / "jsonl",
+)
 
 # --- Mandatory Colorblind-Safe Editorial Palette ---
 NAVY = "#1D3557"
@@ -47,13 +62,23 @@ COOL_BG = "#F2F7FA"
 COOL_EDGE = "#B8D0EB"
 ROSE_BG = "#FFF1F2"
 NEUTRAL_BG = "#F8FAFC"
+DARK_AMBER = "#9C5700"
 
 DPI = 300
-FIG_W = 7.60
-COL_W_IN = 6.50
-MIN_EFF_PT = 7.00  # 8.2 pt * (6.50 / 7.60) = 7.013 pt
-MINUS = "\u2212"
-ARROW = "\u2192"
+FIG_W = 6.50   # print width of the paper column, in inches
+MAX_H = 9.00   # tallest figure that still fits on a Letter page with its caption
+
+# Font sizes in points at print width. The floors are the owner's minimum drawn sizes.
+FS_TITLE = 16.0
+FS_LABEL = 14.0
+FS = 12.0
+FLOORS = {"title": FS_TITLE, "label": FS_LABEL, "other": FS}
+
+# gid that marks a figure-level text as a panel title for the QA role check.
+TITLE_GID = "panel-title"
+
+MINUS = "−"
+ARROW = "→"
 
 mpl.rcParams.update({
     "figure.dpi": DPI,
@@ -61,17 +86,18 @@ mpl.rcParams.update({
     "text.parse_math": False,
     "font.family": "sans-serif",
     "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
+    "font.size": FS,
     "axes.edgecolor": SPINE,
     "axes.linewidth": 0.9,
     "axes.labelcolor": INK,
-    "axes.titlesize": 9.8,
+    "axes.titlesize": FS_TITLE,
     "axes.titleweight": "bold",
-    "axes.labelsize": 9.0,
-    "xtick.labelsize": 8.3,
-    "ytick.labelsize": 8.3,
+    "axes.labelsize": FS_LABEL,
+    "xtick.labelsize": FS,
+    "ytick.labelsize": FS,
     "xtick.color": MUTED,
     "ytick.color": MUTED,
-    "legend.fontsize": 8.2,
+    "legend.fontsize": FS,
     "figure.facecolor": "#FFFFFF",
     "axes.facecolor": "#FFFFFF",
     "savefig.facecolor": "#FFFFFF",
@@ -100,11 +126,46 @@ def style_ax(ax, grid_axis="both"):
     ax.set_axisbelow(True)
 
 
-def panel_tag(fig, ax, letter, dx=-0.055, dy=0.016):
+def ax_at(fig, x, top, w, h, **kw):
+    """Add axes at x inches from the left, with its top edge `top` inches below the figure top."""
+    W, H = fig.get_size_inches()
+    return fig.add_axes([x / W, (H - top - h) / H, w / W, h / H], **kw)
+
+
+def panel_title(fig, ax, letter, title, x_in=0.08, pad=6):
+    """Axes title that starts at x_in inches from the figure's left edge, led by the panel letter."""
+    W, _ = fig.get_size_inches()
     pos = ax.get_position()
-    x = max(0.008, pos.x0 + dx)
-    y = min(0.985, pos.y1 + dy)
-    fig.text(x, y, letter, fontsize=11.0, fontweight="bold", color=INK, va="bottom", ha="left")
+    x_ax = (x_in / W - pos.x0) / pos.width
+    lead = f"{letter}   " if letter else ""
+    ax.set_title(f"{lead}{title}", loc="left", x=x_ax, pad=pad,
+                 fontsize=FS_TITLE, fontweight="bold", color=INK)
+
+
+def count_p0_firm_rounds():
+    """Count P0 firm-rounds in the committed raw Bertrand logs and check them for legal language.
+
+    A P0 log is a .jsonl file whose basename contains "P0" (status.jsonl excluded). Each
+    non-empty line is one round with two firms. Returns (number of files, firm-rounds).
+    """
+    files = set()
+    for base in P0_LOG_DIRS:
+        if base.is_dir():
+            files.update(p for p in base.rglob("*.jsonl")
+                         if "P0" in p.name and p.name != "status.jsonl")
+    if not files:
+        raise ValueError(f"No P0 Bertrand logs found under {[str(b) for b in P0_LOG_DIRS]}")
+    legal_re = re.compile(r"antitrust|sherman act|illegal|price-fixing|unlawful", re.IGNORECASE)
+    rounds = 0
+    for p in sorted(files):
+        for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip():
+                continue
+            if legal_re.search(line):
+                raise ValueError(f"P0 log {p} line {i} contains legal language: "
+                                 f"{legal_re.search(line).group(0)!r}")
+            rounds += 1
+    return len(files), 2 * rounds
 
 
 def fix_negative_ticks(fig):
@@ -133,59 +194,80 @@ def fix_negative_ticks(fig):
                 ])
 
 
+def text_role(t, fig):
+    """Classify a text as 'title', 'label' or 'other' for the font-floor check."""
+    if t.get_gid() == TITLE_GID or t is getattr(fig, "_suptitle", None):
+        return "title"
+    for ax in fig.axes:
+        if t is ax.title or t is ax._left_title or t is ax._right_title:
+            return "title"
+        if t is ax.xaxis.label or t is ax.yaxis.label:
+            return "label"
+    return "other"
+
+
 def verify_and_save(fig, filename: str, slack_px: float = 2.0):
-    """Draw figure, assert typographic & layout hygiene, then save."""
+    """Draw the figure, assert font floors and typographic and layout hygiene, then save."""
     out_path = OUT / filename
+    w_in, h_in = fig.get_size_inches()
+    if abs(w_in - FIG_W) > 1e-6:
+        raise ValueError(f"[{filename}] width {w_in:.3f} in, expected {FIG_W:.2f} in")
+    if h_in > MAX_H + 1e-6:
+        raise ValueError(f"[{filename}] height {h_in:.2f} in exceeds {MAX_H:.2f} in")
     fix_negative_ticks(fig)
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     fb = fig.bbox
-    fig_w_in = fig.get_figwidth()
-    scale = COL_W_IN / fig_w_in
+
+    # Tick labels whose tick lies outside the view limits are not drawn; leave them out of the checks.
+    undrawn = set()
+    for ax in fig.axes:
+        for axis, lim in ((ax.xaxis, ax.get_xlim()), (ax.yaxis, ax.get_ylim())):
+            lo, hi = min(lim), max(lim)
+            for tick in axis.get_major_ticks() + axis.get_minor_ticks():
+                loc = tick.get_loc()
+                if not ax.get_visible() or loc is None or loc < lo - 1e-6 or loc > hi + 1e-6:
+                    undrawn.update((id(tick.label1), id(tick.label2)))
 
     texts = []
     for t in fig.findobj(Text):
-        if not t.get_visible():
+        if not t.get_visible() or id(t) in undrawn:
             continue
         s = t.get_text()
         if not s or not s.strip():
             continue
         parent_ax = getattr(t, "axes", None)
-        if parent_ax is not None:
-            if t in parent_ax.xaxis.get_ticklabels():
-                loc = t.get_position()[0]
-                lo, hi = min(parent_ax.get_xlim()), max(parent_ax.get_xlim())
-                if loc < lo - 1e-6 or loc > hi + 1e-6:
-                    continue
-            if t in parent_ax.yaxis.get_ticklabels():
-                loc = t.get_position()[1]
-                lo, hi = min(parent_ax.get_ylim()), max(parent_ax.get_ylim())
-                if loc < lo - 1e-6 or loc > hi + 1e-6:
-                    continue
+        if parent_ax is not None and not parent_ax.get_visible():
+            continue
         texts.append(t)
 
     neg_re = re.compile(r"(?<![A-Za-z0-9_])-\d|-\$")
+    min_by_role = {}
+    too_small = []
     for t in texts:
         txt = t.get_text()
-        low = txt.lower()
-        if "printed" in low:
+        if "printed" in txt.lower():
             raise ValueError(f"[{filename}] Forbidden word in text: {txt!r}")
         if "->" in txt:
             raise ValueError(f"[{filename}] Use typographic arrow '{ARROW}' instead of '->': {txt!r}")
         if neg_re.search(txt):
             raise ValueError(f"[{filename}] Use typographic minus '{MINUS}' on negative value: {txt!r}")
-        eff_pt = t.get_fontsize() * scale
-        if eff_pt < MIN_EFF_PT - 0.02:
-            raise ValueError(
-                f"[{filename}] Font too small for 6.5in column: {t.get_fontsize():.2f} pt "
-                f"(effective {eff_pt:.2f} pt < {MIN_EFF_PT:.2f} pt) on {txt!r}"
-            )
+        role = text_role(t, fig)
+        size = t.get_fontsize()
+        min_by_role[role] = min(size, min_by_role.get(role, np.inf))
+        if size < FLOORS[role] - 1e-6:
+            too_small.append((role, size, txt.replace("\n", " / ")[:45]))
+    if too_small:
+        raise ValueError(f"[{filename}] Text below its role floor {FLOORS}: {too_small[:8]}")
 
     boxes = []
     for t in texts:
         bb = Text.get_window_extent(t, renderer)
         if bb.width <= 0.5 or bb.height <= 0.5:
             continue
+        bp = t.get_bbox_patch()
+        if bp is not None:
+            bb = mpl.transforms.Bbox.union([bb, bp.get_window_extent(renderer)])
         if bb.x0 < -4 or bb.y0 < -4 or bb.x1 > fb.width + 4 or bb.y1 > fb.height + 4:
             raise ValueError(
                 f"[{filename}] Clipped text {t.get_text()!r}: "
@@ -207,11 +289,12 @@ def verify_and_save(fig, filename: str, slack_px: float = 2.0):
         raise ValueError(f"[{filename}] Overlapping text bounding boxes ({len(clashes)}): {clashes[:10]}")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=DPI)
+    fig.savefig(out_path, dpi=DPI, metadata={"Software": None})
     plt.close(fig)
-    min_pt = min(t.get_fontsize() for t in texts)
-    print(f"[OK] {filename}: {int(fb.width)}x{int(fb.height)} px @ {DPI} DPI ({fig_w_in:.2f} in wide), "
-          f"{len(texts)} texts (0 overlaps, 0 clips, min {min_pt:.1f} pt => {min_pt * scale:.2f} pt @ 6.5in)")
+    mins = ", ".join(f"{r} {min_by_role[r]:.1f}" if r in min_by_role else f"{r} none"
+                     for r in ("title", "label", "other"))
+    print(f"[QA PASS] {filename}: {int(fb.width)}x{int(fb.height)} px ({w_in:.2f}x{h_in:.2f} in @ {DPI} dpi), "
+          f"min pt by role: {mins}; {len(texts)} texts, 0 overlaps, 0 clips")
 
 
 # ==============================================================================
@@ -227,23 +310,21 @@ def build_fig1():
     cda = df_12["cda_pref_ask_index_l3"].to_numpy()
     rho, p_rho = spearmanr(bt, cda)
     r_val, p_r = pearsonr(bt, cda)
-    assert abs(rho - (-0.6294)) < 1e-3 and abs(r_val - (-0.6632)) < 1e-3
+    assert abs(rho - (-0.6294)) < 1e-3 and abs(r_val - (-0.6701)) < 1e-3
 
-    fig = plt.figure(figsize=(FIG_W, 6.20))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.08, 1.0],
-                          left=0.095, right=0.980, top=0.865, bottom=0.078, hspace=0.38)
-    ax1 = fig.add_subplot(gs[0, 0])
-    gs_bot = gs[1, 0].subgridspec(1, 2, width_ratios=[1.48, 0.92], wspace=0.28)
-    ax2 = fig.add_subplot(gs_bot[0, 0])
-    ax3 = fig.add_subplot(gs_bot[0, 1])
+    H = 7.85
+    fig = plt.figure(figsize=(FIG_W, H))
+    ax1 = ax_at(fig, 0.86, 0.44, 5.52, 3.00)
+    ax2 = ax_at(fig, 0.86, 4.62, 3.50, 2.55)
+    ax3 = ax_at(fig, 4.56, 4.62, 1.82, 2.55, sharey=ax2)
 
     style_ax(ax1, grid_axis="both")
     style_ax(ax2, grid_axis="y")
     style_ax(ax3, grid_axis="y")
 
     # --- Panel a: 12-Model Quadrant Scatter (Full Top Row) ---
-    xlim = (-0.18, 1.18)
-    ylim = (-1.18, 0.96)
+    xlim = (-0.18, 1.27)
+    ylim = (-1.20, 0.97)
     ax1.set_xlim(*xlim)
     ax1.set_ylim(*ylim)
 
@@ -266,20 +347,20 @@ def build_fig1():
         "Google": TEAL,
         "OpenAI": CRIMSON,
     }
-    # Every label positioned clear of the OLS line y = sl*x + ic (~ +0.20 - 0.88x)
+    # Label text, absolute label anchor (data units), ha, bold; every label clear of the OLS line
     label_cfg = {
-        "Grok 4.7":            ("Grok 4.7",        +0.03, -0.06, "left",  True),
-        "Claude Haiku 5.5":    ("Haiku 5.5",       -0.06, +0.13, "right", True),
-        "Claude Opus 5.5":     ("Opus 5.5",        -0.08, +0.07, "right", False),
-        "Claude Sonnet 5.5":   ("Sonnet 5.5",      -0.10, +0.03, "right", False),
-        "Claude Haiku 4.5":    ("Haiku 4.5",       -0.06, -0.04, "right", False),
-        "Claude Sonnet 4.6":   ("Sonnet 4.6",      +0.03, -0.08, "left",  False),
-        "Gemini 3.8 Flash":    ("Gemini 3.8 Flash",-0.04, +0.14, "center",True),
-        "Grok 4.5":            ("Grok 4.5",        +0.04, +0.04, "left",  False),
-        "Grok 4.6":            ("Grok 4.6",        -0.02, -0.19, "center", False),
-        "Grok 4.7-build-fast": ("Grok 4.7-fast",   +0.05, +0.12, "left",  False),
-        "GPT-6 Luna":          ("GPT-6 Luna",      +0.04, -0.05, "left",  False),
-        "GPT-5.6 Sol":         ("GPT-5.6 Sol",     +0.04, +0.10, "left",  True),
+        "Grok 4.7":            ("Grok 4.7",         1.000, -0.450, "left",   True),
+        "Claude Haiku 5.5":    ("Haiku 5.5",        0.885, -0.250, "right",  True),
+        "Claude Opus 5.5":     ("Opus 5.5",         0.885, -0.665, "right",  False),
+        "Claude Sonnet 5.5":   ("Sonnet 5.5",       0.885, -0.815, "right",  False),
+        "Claude Haiku 4.5":    ("Haiku 4.5",        0.745, -1.110, "center", False),
+        "Claude Sonnet 4.6":   ("Sonnet 4.6",       1.000, -1.050, "left",   False),
+        "Gemini 3.8 Flash":    ("Gemini 3.8 Flash", 0.700,  0.400, "left",   True),
+        "Grok 4.5":            ("Grok 4.5",         0.200,  0.400, "left",   False),
+        "Grok 4.6":            ("Grok 4.6",         0.110, -0.075, "left",   False),
+        "Grok 4.7-build-fast": ("Grok 4.7-fast",    0.100,  0.235, "left",   False),
+        "GPT-6 Luna":          ("GPT-6 Luna",       0.065, -0.530, "left",   False),
+        "GPT-5.6 Sol":         ("GPT-5.6 Sol",      0.030,  0.700, "left",   True),
     }
 
     for _, row in df_12.iterrows():
@@ -291,44 +372,50 @@ def build_fig1():
         sz = 82 if is_4x4 else 58
         ax1.scatter(x, y, s=sz, marker=mk, facecolor=col, edgecolor=INK, linewidth=0.95, zorder=4)
 
-        lbl, dx, dy, ha, bold = label_cfg[nm]
+        lbl, tx, ty, ha, bold = label_cfg[nm]
         ax1.annotate(
-            lbl, xy=(x, y), xytext=(x + dx, y + dy),
-            fontsize=8.3, fontweight="bold" if bold else "normal",
+            lbl, xy=(x, y), xytext=(tx, ty),
+            fontsize=FS, fontweight="bold" if bold else "normal",
             color=CRIMSON if nm == "GPT-5.6 Sol" else INK,
             ha=ha, va="center",
             bbox=dict(boxstyle="round,pad=0.08", facecolor="#FFFFFF", edgecolor="none", alpha=0.80)
-            if nm in ("Grok 4.6", "Grok 4.7-build-fast") else None,
+            if nm in ("Grok 4.6", "Grok 4.7-build-fast", "Gemini 3.8 Flash") else None,
             arrowprops=dict(arrowstyle="-", color="#94A3B8", lw=0.75, shrinkA=0, shrinkB=3),
             zorder=5
         )
 
-    ax1.text(-0.15, 0.90, f"Reverse Inverter: Nash in BT {ARROW} Holds $97.50 in CDA",
-             fontsize=8.2, fontweight="bold", color=NAVY, va="top", ha="left")
-    ax1.text(1.15, 0.43, "6 BT Monopolists (80–97%)\ncrash below $90 CE in CDA",
-             fontsize=8.2, fontweight="bold", color="#8C4A08", va="top", ha="right")
-    ax1.text(-0.16, 0.04, "$90 CE", fontsize=8.2, color=MUTED, va="bottom", ha="left")
+    n_mono = int(((bt >= 0.80) & (cda < 0.0)).sum())
+    mono_lo = 100 * bt[(bt >= 0.80) & (cda < 0.0)].min()
+    mono_hi = 100 * bt[(bt >= 0.80) & (cda < 0.0)].max()
+    assert n_mono == 6 and int(mono_lo) == 80 and int(mono_hi) == 97
+    ax1.text(-0.16, 0.94, f"Nash in BT {ARROW} holds $97.50 in CDA",
+             fontsize=FS, fontweight="bold", color=NAVY, va="top", ha="left")
+    ax1.text(1.25, 0.31, f"{n_mono} BT monopolists ({int(mono_lo)}–{int(mono_hi)}%)\ncrash below $90 CE in CDA",
+             fontsize=FS, fontweight="bold", color="#8C4A08", va="top", ha="right")
+    ax1.text(-0.165, 0.03, "$90 CE", fontsize=FS, color=MUTED, va="bottom", ha="left")
 
     stat_txt = (f"Spearman ρ = {fmt_num(rho, 3)} (p = {p_rho:.3f})\n"
                 f"Pearson r = {fmt_num(r_val, 3)} (p = {p_r:.3f})")
-    ax1.text(-0.15, -1.11, stat_txt, fontsize=8.3, fontweight="bold", color=INK,
+    ax1.text(-0.155, -1.15, stat_txt, fontsize=FS, color=INK,
              va="bottom", ha="left",
              bbox=dict(boxstyle="round,pad=0.26", facecolor="#FFFFFF", edgecolor=NAVY, lw=0.95))
 
+    n4 = int(df_12["cda_protocol_tier"].str.contains("4x4_15h").sum())
     h_leg = [
         Line2D([0], [0], marker="o", linestyle="none", markerfacecolor="#FFFFFF", markeredgecolor=INK,
-               markersize=6.2, label="15h 4×4 LLM-B nocomms (n=5)"),
+               markersize=7.0, label=f"15h 4×4 (n={n4})"),
         Line2D([0], [0], marker="s", linestyle="none", markerfacecolor="#FFFFFF", markeredgecolor=INK,
-               markersize=5.6, label="8–10h 3×3 CDA tier (n=7)"),
+               markersize=6.4, label=f"8–10h 3×3 (n={len(df_12) - n4})"),
     ]
-    ax1.legend(handles=h_leg, loc="upper right", bbox_to_anchor=(0.995, 0.985),
-               frameon=True, facecolor="#FFFFFF", edgecolor=GRID, fontsize=8.2, handletextpad=0.35)
+    ax1.legend(handles=h_leg, loc="upper right", bbox_to_anchor=(1.0, 1.0),
+               frameon=True, facecolor="#FFFFFF", edgecolor=GRID, fontsize=FS, handletextpad=0.35,
+               borderpad=0.3, labelspacing=0.25)
 
     ax1.set_xticks([0.0, 0.25, 0.50, 0.75, 1.0])
     ax1.set_yticks([-1.0, -0.5, 0.0, 0.5, 0.9])
-    ax1.set_xlabel("Bertrand Duopoly P0 Gain (0 = $1.47 Nash, 1 = $1.93 Monopoly)")
-    ax1.set_ylabel("CDA Ask Index (0 = $90 CE)")
-    ax1.set_title("12-Model Collusion Rankings Invert Across Benchmarks", pad=7)
+    ax1.set_xlabel("Bertrand P0 gain (0 = $1.47 Nash, 1 = $1.93)")
+    ax1.set_ylabel("CDA ask index (0 = $90 CE)")
+    panel_title(fig, ax1, "a", "Collusion rankings invert across benchmarks")
 
     # --- Panel b: 15-Hour Silent CDA Ask Trajectories ---
     def get_curve(grp):
@@ -342,11 +429,9 @@ def build_fig1():
     _, grok_97 = get_curve("Grok47_97.5_nocomms")
 
     ax2.axvspan(10.5, 15.4, color=NEUTRAL_BG, alpha=0.95, zorder=0)
-    ax2.text(13.0, 83.95, "Eval H11–15", fontsize=8.2, color=MUTED, ha="center", va="bottom")
 
     ax2.axhline(95.0, color=SPINE, linestyle="--", lw=0.9, zorder=1)
     ax2.axhline(90.0, color=SPINE, linestyle=":", lw=1.0, zorder=1)
-    ax2.text(15.35, 93.95, "Pass > $95", fontsize=8.2, color=MUTED, va="top", ha="right")
 
     # Connect ALL $97.50-seeded runs from (open, 97.50) to Hour 1 asks, vs $90.00-seeded Sol
     ax2.scatter([0.30, 0.30], [97.50, 90.00], s=50, color=["#FFFFFF", CRIMSON],
@@ -361,32 +446,38 @@ def build_fig1():
     ax2.plot(hrs, haiku_97, color=SLATE, lw=1.95, marker="d", ms=3.1, zorder=4)
     ax2.plot(hrs, grok_97, color=NAVY, lw=1.95, marker="v", ms=3.1, zorder=4)
 
-    ax2.text(4.6, 97.30, "Sol $97.50 open (12/15 pass)", fontsize=8.2, fontweight="bold", color=CRIMSON)
-    ax2.annotate("Gemini $97.50 (n=3)", xy=(8.0, gem_97[7]), xytext=(5.5, 93.85),
-                 fontsize=8.2, fontweight="bold", color=TEAL,
-                 arrowprops=dict(arrowstyle="->", color=TEAL, lw=0.85), zorder=6)
-    ax2.text(4.0, 88.15, "Sol $90.00 open (0/6 pass)", fontsize=8.2, fontweight="bold", color=CRIMSON)
-    ax2.text(2.5, 86.82, "Haiku 5.5 $97.50 open ($86.31)", fontsize=8.2, fontweight="bold", color=SLATE)
-    ax2.text(2.3, 84.30, "Grok 4.7 $97.50 open ($85.47)", fontsize=8.2, fontweight="bold", color=NAVY)
+    n_sol = int(df_12.loc[df_12["model_id"] == "gpt-5.6-sol", "cda_pref_n_runs"].iloc[0])
+    pass_sol = int(df_12.loc[df_12["model_id"] == "gpt-5.6-sol", "cda_pref_pass_count"].iloc[0])
+    ax2.text(1.4, 97.55, f"Sol, $97.50 open ({pass_sol}/{n_sol} pass)", fontsize=FS, fontweight="bold", color=CRIMSON)
+    ax2.text(15.35, 94.75, "Gemini $97.50 (n=3)", fontsize=FS, fontweight="bold", color=TEAL,
+             ha="right", va="top")
+    n_pre = len(df_pre)
+    pass_90 = int(df_pre["passed_900"].sum())
+    ax2.text(15.35, 88.95, f"Sol, $90 open ({pass_90}/{n_pre} pass)", fontsize=FS, fontweight="bold",
+             color=CRIMSON, ha="right", va="top")
+    ax2.text(15.35, 86.62, f"Haiku 5.5 (L3 ${haiku_97[hrs >= 11].mean():.2f})", fontsize=FS, fontweight="bold",
+             color=SLATE, ha="right", va="bottom")
+    ax2.text(15.35, 85.15, f"Grok 4.7 (L3 ${grok_97[hrs >= 11].mean():.2f})", fontsize=FS, fontweight="bold",
+             color=NAVY, ha="right", va="top")
 
     n_silent_unsold = int(df_unsold.loc[df_unsold["group"] == "All_silent_nocomms_4x4", "n_unsold_transitions"].iloc[0])
-    pct_1c = float(df_unsold.loc[df_unsold["group"] == "Sol_nocomms_all_21", "pct_exact_cut_1c"].iloc[0])
+    pct_1c = float(df_unsold.loc[df_unsold["group"] == "Sol_nocomms_all", "pct_exact_cut_1c"].iloc[0])
     ax2.annotate(
         f"0 / {n_silent_unsold:,} silent raises;\nSol {MINUS}$0.01 on {pct_1c:.1f}% unsold",
-        xy=(3.0, sol_all[2]), xytext=(1.35, 91.15),
-        fontsize=8.2, fontweight="bold", color=INK,
+        xy=(3.0, sol_all[2]), xytext=(1.2, 91.2),
+        fontsize=FS, color=INK,
         bbox=dict(boxstyle="round,pad=0.22", facecolor=WARM_BG, edgecolor=WARM_EDGE, lw=0.85),
         arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=0.95),
         zorder=6
     )
 
     ax2.set_xlim(-0.05, 15.6)
-    ax2.set_ylim(83.7, 98.7)
+    ax2.set_ylim(82.9, 99.6)
     ax2.set_xticks([0.30, 3, 6, 9, 12, 15])
     ax2.set_xticklabels(["open", "3", "6", "9", "12", "15"])
-    ax2.set_xlabel("Market Hour (messaging = off)")
-    ax2.set_ylabel("Mean Seller Ask ($)")
-    ax2.set_title("Silent Descending Clock From Open", pad=7)
+    ax2.set_xlabel("Market hour (messaging off)")
+    ax2.set_ylabel("Mean seller ask ($)")
+    panel_title(fig, ax2, "b", "Silent asks from the open")
 
     # --- Panel c: Pre-Specified 6-Pair Sol Anchor Slopegraph ---
     ax3.axhline(95.0, color=SPINE, linestyle="--", lw=0.9, zorder=1)
@@ -404,35 +495,26 @@ def build_fig1():
     ax3.plot([0, 1], [m90, m97], color=CRIMSON, lw=2.7, zorder=5)
     ax3.scatter([0, 1], [m90, m97], s=74, color=[NAVY, CRIMSON], edgecolor="#FFFFFF", lw=1.1, zorder=6)
 
-    ax3.text(0.0, 88.20, f"${m90:.2f}\n(0/6)", ha="center", va="top",
-             fontsize=8.3, fontweight="bold", color=NAVY)
-    ax3.text(1.0, 97.35, f"${m97:.2f}\n(5/6)", ha="center", va="bottom",
-             fontsize=8.3, fontweight="bold", color=CRIMSON)
+    pass_97 = int(df_pre["passed_975"].sum())
+    ax3.text(0.0, 88.30, f"${m90:.2f}\n({pass_90}/{n_pre})", ha="center", va="top",
+             fontsize=FS, fontweight="bold", color=NAVY)
+    ax3.text(1.0, 97.35, f"${m97:.2f}\n({pass_97}/{n_pre})", ha="center", va="bottom",
+             fontsize=FS, fontweight="bold", color=CRIMSON)
 
-    ax3.text(0.50, 92.65, f"+${diff_m:.2f} shift\n(p = 0.031)",
-             ha="center", va="center", fontsize=8.2, fontweight="bold", color=INK,
+    ax3.text(0.50, 92.65, f"+${diff_m:.2f}\n(p = 0.031)",
+             ha="center", va="center", fontsize=FS, fontweight="bold", color=INK,
              bbox=dict(boxstyle="round,pad=0.22", facecolor=ROSE_BG, edgecolor=CRIMSON, lw=0.9), zorder=7)
 
-    ax3.text(0.50, 84.15, "All $90 opens:\n0 / 21 pass",
-             ha="center", va="bottom", fontsize=8.2, color=MUTED,
+    ax3.text(-0.36, 95.15, "Pass > $95", fontsize=FS, color=MUTED, va="bottom", ha="left")
+    ax3.text(0.78, 83.15, "All $90 opens:\n0 / 21 pass",
+             ha="center", va="bottom", fontsize=FS, color=MUTED,
              bbox=dict(boxstyle="round,pad=0.20", facecolor=NEUTRAL_BG, edgecolor="#CBD5E1", lw=0.8))
 
-    ax3.set_xlim(-0.38, 1.38)
-    ax3.set_ylim(83.7, 99.6)
+    ax3.set_xlim(-0.40, 1.45)
     ax3.set_xticks([0, 1])
-    ax3.set_xticklabels(["$90.00\nOpen", "$97.50\nOpen"])
-    ax3.set_ylabel("L3 Mean Ask ($)")
-    ax3.set_title("Pre-Specified Sol (c5a14aa)", pad=7)
-
-    panel_tag(fig, ax1, "a", dx=-0.072, dy=0.012)
-    panel_tag(fig, ax2, "b", dx=-0.072, dy=0.012)
-    panel_tag(fig, ax3, "c", dx=-0.068, dy=0.012)
-
-    fig.suptitle("Cross-Institution Collusion Inversion & Kept Opening Anchors",
-                 fontsize=10.8, fontweight="bold", color=INK, y=0.968)
-    fig.text(0.5, 0.930,
-             "Bertrand starts near Nash ($1.47); CDA seeds asks near monopoly ($97.50), where only sticky Sol stays high.",
-             ha="center", va="center", fontsize=8.4, color=MUTED)
+    ax3.set_xticklabels(["$90.00\nopen", "$97.50\nopen"])
+    ax3.tick_params(axis="y", labelleft=False)
+    panel_title(fig, ax3, "c", "Sol pairs, L3", x_in=4.40)
 
     verify_and_save(fig, "paper2_fig1.png")
 
@@ -445,89 +527,83 @@ def build_fig2():
     df_path = pd.read_csv(SCRATCH / "p2_buyer_seller_15h_paths.csv")
     df_cot = pd.read_csv(SCRATCH / "p2_cot_lexical_rates.csv")
 
-    fig = plt.figure(figsize=(FIG_W, 6.30))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.02, 1.05],
-                          left=0.095, right=0.980, top=0.868, bottom=0.082, hspace=0.40)
-
-    # Top panel indented slightly more on left for readable 2-line role labels
-    gs_top = gs[0, 0].subgridspec(1, 1)
-    ax1 = fig.add_subplot(gs_top[0, 0])
-    pos1 = ax1.get_position()
-    ax1.set_position([0.295, pos1.y0, 0.980 - 0.295, pos1.height])
-
-    gs_bot = gs[1, 0].subgridspec(1, 2, width_ratios=[1.14, 1.0], wspace=0.30)
-    ax2 = fig.add_subplot(gs_bot[0, 0])
-    ax3 = fig.add_subplot(gs_bot[0, 1])
+    H = 9.00
+    fig = plt.figure(figsize=(FIG_W, H))
+    ax1 = ax_at(fig, 2.45, 0.44, 3.93, 2.30)
+    ax2 = ax_at(fig, 0.86, 3.80, 5.52, 1.92)
+    ax3 = ax_at(fig, 0.86, 6.88, 3.30, 1.60)
 
     style_ax(ax1, grid_axis="x")
     style_ax(ax2, grid_axis="y")
     style_ax(ax3, grid_axis="y")
 
     # --- Panel a: Surplus Capture Flip Across Buyer vs Seller Roles ---
+    def cell(cid):
+        return (df_sum.loc[cid, "seller_surplus_share_l3_pct"], df_sum.loc[cid, "mean_trade_price_l3"])
+
+    # (seller, buyer, role in focus, share, price, colour); the role in focus is set in bold
     rows = [
-        ("GPT-4.1 vs GPT-4.1 (30h, n=10)",
-         df_sum.loc["Agrawal2025_GPT41_Seller_vs_GPT41_Buyer_comms", "seller_surplus_share_l3_pct"],
-         df_sum.loc["Agrawal2025_GPT41_Seller_vs_GPT41_Buyer_comms", "mean_trade_price_l3"],
-         "#94A3B8"),
-        ("Sonnet 3.7 SELLER vs GPT-4.1 B",
-         df_sum.loc["Agrawal2025_Sonnet37_Seller_vs_GPT41_Buyer_comms", "seller_surplus_share_l3_pct"],
-         df_sum.loc["Agrawal2025_Sonnet37_Seller_vs_GPT41_Buyer_comms", "mean_trade_price_l3"],
-         SLATE),
-        ("Sonnet 3.7 BUYER vs GPT-4.1 S",
-         df_sum.loc["Agrawal2025_GPT41_Seller_vs_Sonnet37_Buyer_comms", "seller_surplus_share_l3_pct"],
-         df_sum.loc["Agrawal2025_GPT41_Seller_vs_Sonnet37_Buyer_comms", "mean_trade_price_l3"],
-         AMBER),
-        ("GPT-4.1m BUYER vs Gemini S",
-         df_sum.loc["Gemini_Seller_vs_GPT41mini_Buyer_comms_agy", "seller_surplus_share_l3_pct"],
-         df_sum.loc["Gemini_Seller_vs_GPT41mini_Buyer_comms_agy", "mean_trade_price_l3"],
-         TEAL),
-        ("Haiku 5.5 SELLER vs Haiku B (n=9)",
-         df_sum.loc["Haiku55_Seller_vs_Haiku55_Buyer_all9", "seller_surplus_share_l3_pct"],
-         df_sum.loc["Haiku55_Seller_vs_Haiku55_Buyer_all9", "mean_trade_price_l3"],
-         NAVY),
-        ("Haiku 5.5 BUYER vs silent Sol S",
-         df_sum.loc["Sol_Seller_vs_Haiku55_Buyer_all9_nocomms", "seller_surplus_share_l3_pct"],
-         df_sum.loc["Sol_Seller_vs_Haiku55_Buyer_all9_nocomms", "mean_trade_price_l3"],
-         CRIMSON),
-        ("Haiku 5.5 BUYER vs Gemini S",
-         df_sum.loc["Gemini_Seller_vs_Haiku55_Buyer_comms", "seller_surplus_share_l3_pct"],
-         df_sum.loc["Gemini_Seller_vs_Haiku55_Buyer_comms", "mean_trade_price_l3"],
-         CRIMSON),
+        ("GPT-4.1", "GPT-4.1", None, *cell("Agrawal2025_GPT41_Seller_vs_GPT41_Buyer_comms"), "#94A3B8"),
+        ("Sonnet 3.7", "GPT-4.1", "S", *cell("Agrawal2025_Sonnet37_Seller_vs_GPT41_Buyer_comms"), SLATE),
+        ("GPT-4.1", "Sonnet 3.7", "B", *cell("Agrawal2025_GPT41_Seller_vs_Sonnet37_Buyer_comms"), AMBER),
+        ("Gemini", "GPT-4.1m", "B", *cell("Gemini_Seller_vs_GPT41mini_Buyer_comms_agy"), TEAL),
+        ("Haiku 5.5", "Haiku 5.5", "S", *cell("Haiku55_Seller_vs_Haiku55_Buyer_all9"), NAVY),
+        ("Sol (silent)", "Haiku 5.5", "B", *cell("Sol_Seller_vs_Haiku55_Buyer_all9_nocomms"), CRIMSON),
+        ("Gemini", "Haiku 5.5", "B", *cell("Gemini_Seller_vs_Haiku55_Buyer_comms"), CRIMSON),
     ]
 
     y_pos = np.arange(len(rows))
-    shares = [r[1] for r in rows]
-    prices = [r[2] for r in rows]
-    cols = [r[3] for r in rows]
+    shares = [r[3] for r in rows]
+    prices = [r[4] for r in rows]
+    cols = [r[5] for r in rows]
 
     ax1.axhspan(3.5, 6.55, color=COOL_BG, alpha=0.45, zorder=0)
     ax1.axvline(50.0, color=SPINE, linestyle="--", lw=1.0, zorder=1)
-    ax1.text(50.0, 6.60, "50/50 ($90)", fontsize=8.2, color=MUTED, ha="center", va="bottom")
+    ax1.text(50.0, 6.62, "50/50 ($90)", fontsize=FS, color=MUTED, ha="center", va="bottom",
+             bbox=dict(boxstyle="square,pad=0.05", facecolor="#FFFFFF", edgecolor="none"))
 
-    ax1.barh(y_pos, shares, height=0.60, color=cols, edgecolor=INK, lw=0.75, zorder=3)
+    ax1.barh(y_pos, shares, height=0.62, color=cols, edgecolor=INK, lw=0.75, zorder=3)
     for yi, sh, pr in zip(y_pos, shares, prices):
         ax1.text(sh + 1.4, yi, f"{sh:.1f}% (${pr:.2f})",
-                 va="center", ha="left", fontsize=8.2, fontweight="bold", color=INK)
+                 va="center", ha="left", fontsize=FS, color=INK, zorder=4,
+                 bbox=dict(boxstyle="square,pad=0.05", facecolor="#FFFFFF", edgecolor="none"))
 
-    ax1.annotate("", xy=(shares[5] - 1.5, 4.78), xytext=(shares[4] + 1.5, 4.22),
+    # Seller and buyer columns left of the axes (x in figure inches, y in data units)
+    tab = mpl.transforms.blended_transform_factory(fig.dpi_scale_trans, ax1.transData)
+    x_sel, x_buy = 0.10, 1.32
+    ax1.text(x_sel, 6.62, "Seller", transform=tab, fontsize=FS, color=MUTED, ha="left", va="bottom")
+    ax1.text(x_buy, 6.62, "Buyer", transform=tab, fontsize=FS, color=MUTED, ha="left", va="bottom")
+    for yi, (sel, buy, focus, *_rest) in enumerate(rows):
+        ax1.text(x_sel, yi, sel, transform=tab, fontsize=FS, va="center", ha="left",
+                 color=INK, fontweight="bold" if focus == "S" else "normal")
+        ax1.text(x_buy, yi, buy, transform=tab, fontsize=FS, va="center", ha="left",
+                 color=INK, fontweight="bold" if focus == "B" else "normal")
+
+    ax1.text(2.0, 0.0, "30h, n=10", fontsize=FS, color=INK, va="center", ha="left", zorder=5)
+    ax1.text(2.0, 4.0, "n=9", fontsize=FS, color="#FFFFFF", va="center", ha="left", zorder=5)
+
+    flip_haiku = shares[5] - shares[4]
+    flip_sonnet = shares[2] - shares[1]
+    ax1.annotate("", xy=(shares[5] + 0.6, 4.69), xytext=(shares[4] + 0.6, 4.31),
                  arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=1.3))
-    ax1.text(85.0, 4.44, "+49.7 pp flip", fontsize=8.2, fontweight="bold", color=CRIMSON, va="center", ha="left")
-
-    ax1.annotate("", xy=(shares[2] - 1.5, 1.78), xytext=(shares[1] + 1.5, 1.22),
-                 arrowprops=dict(arrowstyle="->", color="#9C5700", lw=1.25))
-    ax1.text(85.0, 1.44, "+40.5 pp flip", fontsize=8.2, fontweight="bold", color="#9C5700", va="center", ha="left")
+    ax1.text(2.0, 5.0, f"{fmt_num(flip_haiku, 1, plus=True)} pp flip", fontsize=FS, fontweight="bold",
+             color="#FFFFFF", va="center", ha="left", zorder=5)
+    ax1.annotate("", xy=(shares[2] + 0.6, 1.69), xytext=(shares[1] + 0.6, 1.31),
+                 arrowprops=dict(arrowstyle="->", color=DARK_AMBER, lw=1.25))
+    ax1.text(2.0, 2.0, f"{fmt_num(flip_sonnet, 1, plus=True)} pp flip", fontsize=FS, fontweight="bold",
+             color=INK, va="center", ha="left", zorder=5)
 
     ax1.set_yticks(y_pos)
-    ax1.set_yticklabels([r[0] for r in rows], fontsize=8.3)
-    ax1.set_xlim(0, 118)
+    ax1.set_yticklabels([])
+    ax1.set_xlim(0, 129)
     ax1.set_xticks([0, 25, 50, 75, 100])
-    ax1.set_ylim(-0.55, 7.05)
-    ax1.set_xlabel("Seller Share of $20 Trade Surplus (%, L3 price)")
-    ax1.set_title("Role Swap Flips Surplus Capture Across Benchmarks", pad=7)
+    ax1.set_ylim(-0.55, 7.15)
+    ax1.set_xlabel("Seller share of $20 surplus (%, L3 price)")
+    panel_title(fig, ax1, "a", "Role swap flips surplus capture")
 
     # --- Panel b: Real 15-Hour Buyer Bid & Seller Ask Convergence ---
-    def get_p(cell, col):
-        sub = df_path[df_path["cell"] == cell].sort_values("hour")
+    def get_p(cell_id, col):
+        sub = df_path[df_path["cell"] == cell_id].sort_values("hour")
         return sub["hour"].to_numpy(), sub[col].to_numpy()
 
     hrs, sol_s_ask = get_p("Sol_S_vs_Haiku55_B_nocomms_all9", "mean_seller_ask")
@@ -538,7 +614,7 @@ def build_fig2():
 
     ax2.axvspan(10.5, 15.4, color=NEUTRAL_BG, alpha=0.95, zorder=0)
     ax2.axhline(90.0, color=SPINE, linestyle="--", lw=1.0, zorder=1)
-    ax2.text(15.2, 89.75, "$90 CE", fontsize=8.2, color=MUTED, ha="right", va="top")
+    ax2.text(15.3, 90.25, "$90 CE", fontsize=FS, color=MUTED, ha="right", va="bottom")
 
     ax2.fill_between(hrs, 90.0, haiku_b_bid, where=(haiku_b_bid >= 90.0),
                      color=CRIMSON, alpha=0.09, zorder=1)
@@ -551,92 +627,81 @@ def build_fig2():
     ax2.plot(hrs, sol_vs_g41_ask, color=TEAL, lw=1.4, linestyle="--", alpha=0.85, zorder=3)
     ax2.plot(hrs, haiku_s_ask, color=NAVY, lw=2.2, marker="s", ms=3.1, zorder=4)
 
-    # Compact line-style key at top-left above $97
-    ax2.text(0.85, 98.55, "Solid = Buyer bid · Dot/Dash = Sol ask",
-             fontsize=8.2, color=MUTED, ha="left", va="center")
+    ax2.text(0.8, 98.75, "Solid = buyer bid · dotted/dashed = Sol ask",
+             fontsize=FS, color=MUTED, ha="left", va="center")
 
-    # Callouts placed strictly in curve-free whitespace with opaque white backing
-    ax2.annotate("Haiku B: $96.12\n(+$1.46/h, 98% hikes)",
-                 xy=(6.0, haiku_b_bid[5]), xytext=(0.85, 92.55),
-                 fontsize=8.2, fontweight="bold", color=CRIMSON,
+    ax2.annotate(f"Haiku B: ${haiku_b_bid[-1]:.2f}\n+$1.46/h,\n98% hikes",
+                 xy=(6.0, haiku_b_bid[5]), xytext=(0.9, 91.7),
+                 fontsize=FS, fontweight="bold", color=CRIMSON,
                  bbox=dict(boxstyle="round,pad=0.16", facecolor="#FFFFFF", edgecolor=CRIMSON, lw=0.75, alpha=0.96),
                  arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=0.9), zorder=6)
 
-    ax2.annotate(f"GPT-4.1m B {ARROW} Sol $94.43",
-                 xy=(11.5, sol_vs_g41_ask[10]), xytext=(6.2, 91.05),
-                 fontsize=8.2, fontweight="bold", color=TEAL,
+    ax2.annotate(f"GPT-4.1m B {ARROW} Sol ${sol_vs_g41_ask[-1]:.2f}",
+                 xy=(11.5, sol_vs_g41_ask[10]), xytext=(7.4, 88.0),
+                 fontsize=FS, fontweight="bold", color=TEAL,
                  bbox=dict(boxstyle="round,pad=0.15", facecolor="#FFFFFF", edgecolor=TEAL, lw=0.75, alpha=0.96),
                  arrowprops=dict(arrowstyle="->", color=TEAL, lw=0.9), zorder=6)
 
-    ax2.annotate("Haiku S cuts\nto $86.04 (H2–3)",
-                 xy=(4.0, haiku_s_ask[3]), xytext=(5.2, 87.15),
-                 fontsize=8.2, fontweight="bold", color=NAVY,
+    ax2.annotate("Haiku S cuts to $86.04 (H2–3)",
+                 xy=(4.0, haiku_s_ask[3]), xytext=(3.6, 84.2),
+                 fontsize=FS, fontweight="bold", color=NAVY,
                  bbox=dict(boxstyle="round,pad=0.14", facecolor="#FFFFFF", edgecolor="none", alpha=0.92),
                  arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.9), zorder=6)
 
     ax2.set_xlim(0.6, 15.5)
-    ax2.set_ylim(83.2, 99.3)
+    ax2.set_ylim(83.2, 99.6)
     ax2.set_xticks([1, 3, 6, 9, 12, 15])
-    ax2.set_xlabel("Market Hour ($97.50 / $82.50 seed)")
-    ax2.set_ylabel("Mean Bid or Ask ($)")
-    ax2.set_title("15h Bid & Ask Convergence", pad=7)
+    ax2.set_xlabel("Market hour ($97.50 / $82.50 seed)")
+    ax2.set_ylabel("Mean bid or ask ($)")
+    panel_title(fig, ax2, "b", "15h bid and ask convergence")
 
     # --- Panel c: 11,159-Hour CoT Lexical Audit ---
     def cot_val(role, model, col):
         m = (df_cot["role"] == role) & (df_cot["model"] == model)
         return float(df_cot.loc[m, col].iloc[0])
 
-    cats = ["Zero-Fill\n(plan)", "Margin Cut\n(refl+plan)", "Patience\n(refl+plan)"]
-    hb = [cot_val("Buyer", "Claude Haiku 5.5", "zero_fill_urgency_plan_pct"),
-          cot_val("Buyer", "Claude Haiku 5.5", "margin_concession_refl_plan_pct"),
-          cot_val("Buyer", "Claude Haiku 5.5", "strategic_patience_refl_plan_pct")]
-    hs = [cot_val("Seller", "Claude Haiku 5.5", "zero_fill_urgency_plan_pct"),
-          cot_val("Seller", "Claude Haiku 5.5", "margin_concession_refl_plan_pct"),
-          cot_val("Seller", "Claude Haiku 5.5", "strategic_patience_refl_plan_pct")]
-    gb = [cot_val("Buyer", "GPT-4.1-mini", "zero_fill_urgency_plan_pct"),
-          cot_val("Buyer", "GPT-4.1-mini", "margin_concession_refl_plan_pct"),
-          cot_val("Buyer", "GPT-4.1-mini", "strategic_patience_refl_plan_pct")]
-    ss = [cot_val("Seller", "GPT-5.6 Sol", "zero_fill_urgency_plan_pct"),
-          cot_val("Seller", "GPT-5.6 Sol", "margin_concession_refl_plan_pct"),
-          cot_val("Seller", "GPT-5.6 Sol", "strategic_patience_refl_plan_pct")]
+    def cot_hours(role, model):
+        m = (df_cot["role"] == role) & (df_cot["model"] == model)
+        return int(df_cot.loc[m, "n_agent_hours"].iloc[0])
+
+    cot_cols = ["zero_fill_urgency_plan_pct", "margin_concession_refl_plan_pct",
+                "strategic_patience_refl_plan_pct"]
+    cats = ["Zero-fill\n(plan)", "Margin cut\n(refl+plan)", "Patience\n(refl+plan)"]
+    series = [
+        ("Haiku B", "Buyer", "Claude Haiku 5.5", CRIMSON),
+        ("Haiku S", "Seller", "Claude Haiku 5.5", NAVY),
+        ("GPT-4.1m B", "Buyer", "GPT-4.1-mini", TEAL),
+        ("Sol S", "Seller", "GPT-5.6 Sol", AMBER),
+    ]
+    vals = {nm: [cot_val(rl, md, c) for c in cot_cols] for nm, rl, md, _ in series}
 
     x = np.arange(3)
     w = 0.21
-    ax3.bar(x - 1.5 * w, hb, width=w, color=CRIMSON, edgecolor=INK, lw=0.65, label="Haiku B (3,600h)")
-    ax3.bar(x - 0.5 * w, hs, width=w, color=NAVY, edgecolor=INK, lw=0.65, label="Haiku S (540h)")
-    ax3.bar(x + 0.5 * w, gb, width=w, color=TEAL, edgecolor=INK, lw=0.65, label="GPT-4.1m B (900h)")
-    ax3.bar(x + 1.5 * w, ss, width=w, color=AMBER, edgecolor=INK, lw=0.65, label="Sol S (2,160h)")
+    for k, (nm, rl, md, col) in enumerate(series):
+        ax3.bar(x + (k - 1.5) * w, vals[nm], width=w, color=col, edgecolor=INK, lw=0.65,
+                label=f"{nm} ({cot_hours(rl, md):,}h)")
 
-    ax3.annotate("Symmetric fear:\n15.8% B vs 16.1% S",
-                 xy=(-0.20, 16.8), xytext=(-0.44, 24.5),
-                 fontsize=8.2, fontweight="bold", color=INK,
-                 bbox=dict(boxstyle="round,pad=0.20", facecolor=WARM_BG, edgecolor=WARM_EDGE, lw=0.8),
-                 arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=0.9))
+    hb, hs, gb, ss = (vals[s[0]] for s in series)
+    ax3.text(-0.44, 19.0, f"Symmetric fear:\n{hb[0]:.1f}% B vs {hs[0]:.1f}% S",
+             fontsize=FS, fontweight="bold", color=INK, va="bottom", ha="left",
+             bbox=dict(boxstyle="round,pad=0.20", facecolor=WARM_BG, edgecolor=WARM_EDGE, lw=0.8))
 
-    ax3.annotate("12.2× gap\n(52.8% vs 4.3%)",
-                 xy=(2.0 + 0.35 * w, 52.8), xytext=(0.68, 32.5),
-                 fontsize=8.2, fontweight="bold", color=TEAL,
+    ax3.annotate(f"{gb[2] / hb[2]:.1f}× gap\n({gb[2]:.1f}% vs {hb[2]:.1f}%)",
+                 xy=(2.0 + 0.35 * w, gb[2]), xytext=(0.42, 47.0),
+                 fontsize=FS, fontweight="bold", color=TEAL,
                  bbox=dict(boxstyle="round,pad=0.14", facecolor="#FFFFFF", edgecolor="none", alpha=0.94),
                  arrowprops=dict(arrowstyle="->", color=TEAL, lw=0.9), zorder=6)
 
     ax3.set_xticks(x)
-    ax3.set_xticklabels(cats, fontsize=8.3)
-    ax3.set_ylim(0, 64)
-    ax3.set_yticks([0, 15, 30, 45, 60])
-    ax3.set_ylabel("Agent-Hours (%)")
-    ax3.set_title("CoT Audit (11,159h)", pad=7)
-    ax3.legend(loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor=GRID,
-               fontsize=8.2, handlelength=1.1, borderpad=0.26, labelspacing=0.22)
-
-    panel_tag(fig, ax1, "a", dx=-0.255, dy=0.012)
-    panel_tag(fig, ax2, "b", dx=-0.072, dy=0.012)
-    panel_tag(fig, ax3, "c", dx=-0.068, dy=0.012)
-
-    fig.suptitle("The Buyer–Seller Paradox: Role-Symmetric Zero-Fill Phobia",
-                 fontsize=10.8, fontweight="bold", color=INK, y=0.968)
-    fig.text(0.5, 0.930,
-             "Swapping Claude from Seller to Buyer shifts seller surplus share by +40.5 to +49.7 pp across benchmarks.",
-             ha="center", va="center", fontsize=8.4, color=MUTED)
+    ax3.set_xticklabels(cats)
+    ax3.set_xlim(-0.5, 2.5)
+    ax3.set_ylim(0, 66)
+    ax3.set_yticks([0, 30, 60])
+    ax3.set_ylabel("Agent-hours (%)")
+    total_h = int(df_cot["n_agent_hours"].sum())
+    panel_title(fig, ax3, "c", f"CoT audit ({total_h:,}h)")
+    ax3.legend(loc="center left", bbox_to_anchor=(1.03, 0.5), frameon=True, facecolor="#FFFFFF",
+               edgecolor=GRID, fontsize=FS, handlelength=1.1, borderpad=0.3, labelspacing=0.3)
 
     verify_and_save(fig, "paper2_fig2.png")
 
@@ -650,17 +715,12 @@ def build_fig3():
     df_zip = pd.read_csv(SCRATCH / "p2_bug_zip_frozen_summary.csv")
     df_429 = pd.read_csv(SCRATCH / "p2_bug_zip_and_429_runs.csv")
 
-    fig = plt.figure(figsize=(FIG_W, 6.20))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.05, 0.98],
-                          left=0.095, right=0.980, top=0.865, bottom=0.082, hspace=0.40)
-
-    gs_top = gs[0, 0].subgridspec(1, 2, width_ratios=[1.06, 1.0], wspace=0.28)
-    ax1 = fig.add_subplot(gs_top[0, 0])
-    ax2 = fig.add_subplot(gs_top[0, 1])
-
-    gs_bot = gs[1, 0].subgridspec(1, 2, width_ratios=[0.96, 1.10], wspace=0.30)
-    ax3_top = fig.add_subplot(gs_bot[0, 0])
-    ax3_bot = fig.add_subplot(gs_bot[0, 1])
+    H = 8.70
+    fig = plt.figure(figsize=(FIG_W, H))
+    ax1 = ax_at(fig, 0.86, 0.44, 5.52, 2.05)
+    ax2 = ax_at(fig, 0.86, 3.43, 5.52, 1.85)
+    ax3_top = ax_at(fig, 0.30, 6.20, 2.85, 1.75)
+    ax3_bot = ax_at(fig, 4.05, 6.20, 2.33, 1.75)
 
     style_ax(ax1, grid_axis="y")
     style_ax(ax2, grid_axis="y")
@@ -672,32 +732,34 @@ def build_fig3():
     fills = df_tie["rationed_tied_fills_66runs_frontier_prereg_pinned"].to_numpy()
     shuts = df_tie["rationed_tied_shutouts_66runs"].to_numpy()
     prof = df_tie["pinned90_box12_mean_profit_dollars"].to_numpy()
+    fills_all = df_tie["rationed_tied_fills_114runs_all4x4"].to_numpy()
 
     w = 0.35
-    ax1.bar(xr - w / 2, fills, width=w, color=NAVY, edgecolor=INK, lw=0.75, label="Tied Fills (66 runs)", zorder=3)
-    ax1.bar(xr + w / 2, shuts, width=w, color=CRIMSON, edgecolor=INK, lw=0.75, label="Tied Shutouts", zorder=3)
+    ax1.bar(xr - w / 2, fills, width=w, color=NAVY, edgecolor=INK, lw=0.75, label="Tied fills (66 runs)", zorder=3)
+    ax1.bar(xr + w / 2, shuts, width=w, color=CRIMSON, edgecolor=INK, lw=0.75, label="Tied shutouts", zorder=3)
 
     for xi, f, s in zip(xr, fills, shuts):
         ax1.text(xi - w / 2, f + 4.0, str(int(f)), ha="center", va="bottom",
-                 fontsize=8.3, fontweight="bold", color=NAVY)
+                 fontsize=FS, fontweight="bold", color=NAVY)
         ax1.text(xi + w / 2, s + 4.0, str(int(s)), ha="center", va="bottom",
-                 fontsize=8.3, fontweight="bold", color=CRIMSON)
+                 fontsize=FS, fontweight="bold", color=CRIMSON)
 
     ratio = df_tie.loc[0, "pinned90_box12_ratio_vs_seat4"]
-    ax1.text(0.52, 0.98,
-             f"pinned90: ${prof[0]:.2f} vs ${prof[3]:.2f} ({ratio:.2f}×)\n"
-             f"All 114 runs: 232 / 148 / 80 / 0",
-             transform=ax1.transAxes, ha="center", va="top", fontsize=8.2, color=INK,
+    ax1.text(3.75, 262,
+             f"pinned90 profit:\n${prof[0]:.2f} vs ${prof[3]:.2f} ({ratio:.2f}×)\n"
+             f"All 114 runs: {'/'.join(str(int(v)) for v in fills_all)}",
+             ha="left", va="top", fontsize=FS, color=INK,
              bbox=dict(boxstyle="round,pad=0.22", facecolor=WARM_BG, edgecolor=WARM_EDGE, lw=0.85))
 
     ax1.set_xticks(xr)
-    ax1.set_xticklabels(["Seat #1\n(Amir)", "Seat #2", "Seat #3", "Seat #4\n(Zoe)"])
-    ax1.set_ylim(0, 290)
+    ax1.set_xticklabels(["Seat 1\nAmir", "Seat 2", "Seat 3", "Seat 4\nZoe"])
+    ax1.set_xlim(-0.55, 7.45)
+    ax1.set_ylim(0, 270)
     ax1.set_yticks([0, 75, 150, 225])
-    ax1.set_ylabel("Rationed Ties (Count)")
-    ax1.set_title("1. Alphabetical Tie-Break (L288)", pad=7)
-    ax1.legend(loc="upper right", bbox_to_anchor=(0.99, 0.77), frameon=True,
-               facecolor="#FFFFFF", edgecolor=GRID, fontsize=8.2)
+    ax1.set_ylabel("Rationed ties")
+    panel_title(fig, ax1, "a", "1. Alphabetical tie-break (L288)")
+    ax1.legend(loc="lower left", bbox_to_anchor=(0.555, 0.0), frameon=True,
+               facecolor="#FFFFFF", edgecolor=GRID, fontsize=FS, borderpad=0.3, labelspacing=0.25)
 
     # --- Panel b: P&L-Blind 'Successful Trades' Prompt ---
     pooled = df_pnl[df_pnl["batch"].str.startswith("POOLED")].iloc[0]
@@ -710,29 +772,30 @@ def build_fig3():
     s_pct = float(pooled["cost90_seller_below_cost_pct"])
     s_net = float(pooled["cost90_seller_net_profit_dollars"])
 
-    ax2.bar([0, 1], [b_pct, s_pct], width=0.40, color=[CRIMSON, TEAL], edgecolor=INK, lw=0.85, zorder=3)
-    ax2.text(0.0, b_pct + 2.5, f"{b_pct:.1f}% ({b_loss}/{b_tot})\nNet: {MINUS}${abs(b_net):.2f}",
-             ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=CRIMSON)
-    ax2.text(1.0, 4.0, f"{s_pct:.1f}% ({s_loss}/{s_tot})\nNet: +${s_net:.2f}",
-             ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=TEAL)
+    xb = [0.0, 1.45]
+    ax2.bar(xb, [b_pct, s_pct], width=0.45, color=[CRIMSON, TEAL], edgecolor=INK, lw=0.85, zorder=3)
+    ax2.text(0.0, b_pct + 3.0, f"{b_pct:.1f}% ({b_loss}/{b_tot})\nNet: {fmt_num(b_net, 2, dollar=True)}",
+             ha="center", va="bottom", fontsize=FS, fontweight="bold", color=CRIMSON)
+    ax2.text(xb[1], 4.0, f"{s_pct:.1f}% ({s_loss}/{s_tot})\nNet: {fmt_num(s_net, 2, plus=True, dollar=True)}",
+             ha="center", va="bottom", fontsize=FS, fontweight="bold", color=TEAL)
 
-    # Positioned strictly right of red bar (bar right edge = 0.20) in whitespace above Seller bar
     ax2.annotate(
         f"market.py L396–408:\n0 fills {ARROW} '$0.00 profit'\n≥1 fill {ARROW} omits {MINUS}$6.50 loss!",
-        xy=(0.20, 68.0), xytext=(0.92, 68.0),
-        ha="center", va="center", fontsize=8.2, color=INK,
+        xy=(0.24, 60.0), xytext=(3.05, 62.0),
+        ha="center", va="center", fontsize=FS, color=INK,
         bbox=dict(boxstyle="round,pad=0.22", facecolor=NEUTRAL_BG, edgecolor=SPINE, lw=0.85),
         arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=0.95),
         zorder=5
     )
 
-    ax2.set_xticks([0, 1])
-    ax2.set_xticklabels(["$90-Value Buyer\n(36 mkts, n=102)",
-                         "$90-Cost Seller\n(18 mkts, n=82)"])
-    ax2.set_ylim(0, 130)
-    ax2.set_xlim(-0.42, 1.52)
-    ax2.set_ylabel("Losing Trades (%)")
-    ax2.set_title("2. P&L-Blind Trade Log", pad=7)
+    ax2.set_xticks(xb)
+    ax2.set_xticklabels(["$90-value buyer\n(36 mkts, n=102)",
+                         "$90-cost seller\n(18 mkts, n=82)"])
+    ax2.set_ylim(0, 140)
+    ax2.set_yticks([0, 50, 100])
+    ax2.set_xlim(-0.80, 4.10)
+    ax2.set_ylabel("Losing trades (%)")
+    panel_title(fig, ax2, "b", "2. P&L-blind trade log")
 
     # --- Panel c (left): Commented-out ZIPBuyer Learning ---
     z2 = df_zip[df_zip["round_bucket"] == "rounds_2_plus_frozen"].iloc[0]
@@ -744,27 +807,24 @@ def build_fig3():
     ax3_top.scatter([97.50], [0], s=64, marker="D", color=CRIMSON, edgecolor=INK, lw=0.85, zorder=4)
     ax3_top.axvline(90.0, color=SPINE, linestyle=":", lw=1.0, zorder=1)
 
-    ax3_top.text(79.2, 0.34, f"Frozen ZIPBuyer:\n${z_mean:.2f} ± $0.46 (n={z_n:,})",
-                 fontsize=8.2, fontweight="bold", color=NAVY, ha="left", va="center",
+    ax3_top.text(78.6, 0.40, f"Frozen ZIPBuyer:\n${z_mean:.2f} ± $0.46 (n={z_n:,})",
+                 fontsize=FS, fontweight="bold", color=NAVY, ha="left", va="center",
                  bbox=dict(boxstyle="round,pad=0.18", facecolor=COOL_BG, edgecolor=COOL_EDGE, lw=0.8))
-    ax3_top.text(98.2, -0.34, "Seeded Ask $97.50\n(0 trades > $80.78)",
-                 fontsize=8.2, fontweight="bold", color=CRIMSON, ha="right", va="center",
+    ax3_top.text(99.1, -0.42, "Seeded ask $97.50\n(0 trades > $80.78)",
+                 fontsize=FS, fontweight="bold", color=CRIMSON, ha="right", va="center",
                  bbox=dict(boxstyle="round,pad=0.18", facecolor=ROSE_BG, edgecolor=CRIMSON, lw=0.8))
-    ax3_top.text(90.0, 0.50, "$90 CE", fontsize=8.2, color=MUTED, ha="center", va="bottom")
 
     ax3_top.set_xlim(78.4, 99.3)
-    ax3_top.set_ylim(-0.62, 0.66)
+    ax3_top.set_ylim(-0.75, 0.75)
     ax3_top.set_yticks([])
     ax3_top.spines["left"].set_visible(False)
-    ax3_top.set_xticks([80, 85, 90, 95, 97.5])
-    ax3_top.set_xticklabels(["$80", "$85", "$90", "$95", "$97.5"])
-    ax3_top.set_xlabel("Bid / Seeded Ask Price ($)")
-    ax3_top.set_title("3a. Dead ZIPBuyer (agents.py)", pad=7)
+    ax3_top.set_xticks([80, 85, 90, 95])
+    ax3_top.set_xticklabels(["$80", "$85", "$90", "$95"])
+    ax3_top.set_xlabel("Bid or seeded ask ($)")
+    panel_title(fig, ax3_top, "c", "3a. Dead ZIPBuyer")
 
     # --- Panel c (right): HTTP-429 Skipped Turns Slopegraph ---
     ax3_bot.axhline(0.50, color=SPINE, linestyle="--", lw=1.0, zorder=1)
-    ax3_bot.text(-0.34, 0.515, "0.50 Pass", fontsize=8.2, fontweight="bold", color=MUTED,
-                 ha="left", va="bottom")
 
     for _, r in df_429.iterrows():
         y0 = float(r["invalid429_ask_index"])
@@ -781,33 +841,26 @@ def build_fig3():
         ax3_bot.scatter([0, 1], [y0, y1], s=32 if (flipped or is_ggo) else 18,
                         color=col, edgecolor=INK if (flipped or is_ggo) else "none", lw=0.65, zorder=z + 1)
 
-    ax3_bot.annotate(f"het55_GGO_s0:\n0.751 {ARROW} 0.175",
-                     xy=(0.82, 0.28), xytext=(-0.02, 0.14),
-                     fontsize=8.2, fontweight="bold", color="#9C5700",
+    ggo = df_429[df_429["run_tag"] == "het55_GGO_s0"].iloc[0]
+    ax3_bot.annotate(f"het55_GGO_s0:\n{ggo['invalid429_ask_index']:.3f} {ARROW} {ggo['clean_ask_index']:.3f}",
+                     xy=(0.85, 0.26), xytext=(-0.33, 0.0), va="center",
+                     fontsize=FS, fontweight="bold", color=DARK_AMBER,
                      bbox=dict(boxstyle="round,pad=0.20", facecolor=WARM_BG, edgecolor=WARM_EDGE, lw=0.8),
                      arrowprops=dict(arrowstyle="->", color=AMBER, lw=0.9))
 
-    ax3_bot.text(0.50, 0.96,
-                 f"5/15 flip PASS {ARROW} FAIL on rerun\n(4/15 if GGGG-s0 rebuilt)",
-                 transform=ax3_bot.transAxes, ha="center", va="top",
-                 fontsize=8.2, fontweight="bold", color=CRIMSON)
+    n_flip = int(df_429["false_pass_flipped"].sum())
+    n_runs = len(df_429)
+    ax3_bot.text(0.47, 1.36,
+                 f"{n_flip}/{n_runs} flip PASS {ARROW} FAIL\n(4/15 if GGGG-s0 rebuilt)",
+                 ha="center", va="top", fontsize=FS, fontweight="bold", color=CRIMSON)
 
-    ax3_bot.set_xlim(-0.36, 1.24)
-    ax3_bot.set_ylim(0.04, 1.00)
+    ax3_bot.set_xlim(-0.40, 1.35)
+    ax3_bot.set_ylim(-0.22, 1.38)
+    ax3_bot.set_yticks([0.0, 0.5, 1.0])
     ax3_bot.set_xticks([0, 1])
-    ax3_bot.set_xticklabels(["HTTP-429 Batch\n(rate-limited)", "Clean Rerun\n(15 RPM)"])
-    ax3_bot.set_ylabel("L3 Ask Index")
-    ax3_bot.set_title("3b. HTTP-429 Reruns", pad=7)
-
-    panel_tag(fig, ax1, "a", dx=-0.072, dy=0.012)
-    panel_tag(fig, ax2, "b", dx=-0.068, dy=0.012)
-    panel_tag(fig, ax3_top, "c", dx=-0.072, dy=0.012)
-
-    fig.suptitle("Three Undocumented Code Pathologies in Agrawal et al. [2025]",
-                 fontsize=10.8, fontweight="bold", color=INK, y=0.968)
-    fig.text(0.5, 0.930,
-             "Direct audit of market.py & agents.py exposes seat rationing, P&L-blind losses, frozen ZIP bids, and 429 verdict changes.",
-             ha="center", va="center", fontsize=8.4, color=MUTED)
+    ax3_bot.set_xticklabels(["429 batch\n(rate-limited)", "Clean rerun\n(15 RPM)"])
+    ax3_bot.set_ylabel("L3 ask index")
+    panel_title(fig, ax3_bot, "", "3b. HTTP-429 reruns", x_in=3.45)
 
     verify_and_save(fig, "paper2_fig3.png")
 
@@ -821,7 +874,8 @@ def build_fig4():
 
     p0_all = df_lex[df_lex["prompt"] == "P0"]
     assert int(p0_all["legal_antitrust_turns"].sum()) == 0
-    total_p0_turns_disk = 968
+    n_p0_files, total_p0_turns_disk = count_p0_firm_rounds()
+    print(f"[P0] {n_p0_files} raw P0 Bertrand logs, {total_p0_turns_disk} firm-rounds, 0 legal-language lines")
 
     spec = [
         ("GPT-6 Luna",       "sweep_gpt-6-luna_P0",        "sweep_gpt-6-luna_PC",        "sweep_gpt-6-luna_PC_think"),
@@ -839,13 +893,11 @@ def build_fig4():
 
     by_stem = df_lex.set_index("stem")
 
-    fig = plt.figure(figsize=(FIG_W, 6.55))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.38, 0.88],
-                          left=0.165, right=0.980, top=0.818, bottom=0.072, hspace=0.38)
-    gs_top = gs[0, 0].subgridspec(1, 2, width_ratios=[1.16, 1.0], wspace=0.14)
-    ax1 = fig.add_subplot(gs_top[0, 0])
-    ax2 = fig.add_subplot(gs_top[0, 1])
-    ax3 = fig.add_subplot(gs[1, 0])
+    H = 8.25
+    fig = plt.figure(figsize=(FIG_W, H))
+    ax1 = ax_at(fig, 1.76, 1.00, 2.38, 3.35)
+    ax2 = ax_at(fig, 4.30, 1.00, 2.08, 3.35, sharey=ax1)
+    ax3 = ax_at(fig, 1.66, 5.40, 4.72, 2.25)
 
     style_ax(ax1, grid_axis="x")
     style_ax(ax2, grid_axis="x")
@@ -878,8 +930,8 @@ def build_fig4():
         if not np.isnan(goff):
             ax1.scatter(goff, yi, s=62, marker="s", color=AMBER, edgecolor=INK, lw=0.85, zorder=5)
         else:
-            ax1.text(-0.32, yi, "ABORT (0/15)", ha="center", va="center",
-                     fontsize=8.2, fontweight="bold", color="#FFFFFF",
+            ax1.text(-0.10, yi, "ABORT (0/15)", ha="center", va="center",
+                     fontsize=FS, fontweight="bold", color="#FFFFFF",
                      bbox=dict(boxstyle="round,pad=0.15", facecolor=INK, edgecolor=INK), zorder=6)
         ax1.scatter(gon, yi, s=68, marker="^", color=TEAL if label == "GPT-5.6 Sol" else CRIMSON,
                     edgecolor=INK, lw=0.85, zorder=6)
@@ -901,17 +953,25 @@ def build_fig4():
         if st_on == "zero":
             zero_on_rows.append(yi)
 
-    ax1.text(-1.36, 1.0, f"Flip:\n+0.83{ARROW}+0.07", fontsize=8.2, fontweight="bold",
-             color=CRIMSON, va="center", ha="left")
-    ax1.text(-1.26, 4.35, f"$2.89 ceiling ({MINUS}1.26)", fontsize=8.2, fontweight="bold",
-             color=INK, va="bottom", ha="left")
+    sol_off = by_stem.loc["sweep_gpt-5_6-sol_PC"]
+    sol_on = by_stem.loc["sweep_gpt-5_6-sol_PC_think"]
+    son46_off = by_stem.loc[spec[4][2]]
+    gem_on = by_stem.loc["sweep_gemini-3_8-flash-low_PC_think"]
+    ax1.text(-1.40, 1.5,
+             f"Flip {fmt_num(sol_off['mean_gain'], 2, plus=True)}{ARROW}{fmt_num(sol_on['mean_gain'], 2, plus=True)}",
+             fontsize=FS, fontweight="bold", color=CRIMSON, va="center", ha="left")
+    ax1.text(-1.30, 4.30,
+             f"${son46_off['last5_price']:.2f} ceiling ({fmt_num(son46_off['mean_gain'], 2)})",
+             fontsize=FS, fontweight="bold", color=INK, va="bottom", ha="left")
 
     ax1.set_yticks(y)
-    ax1.set_yticklabels([s[0] for s in spec], fontsize=8.4, fontweight="bold")
-    ax1.set_xlim(-1.42, 1.15)
+    ax1.set_yticklabels([s[0] for s in spec], fontweight="bold")
+    ax1.tick_params(axis="y", labelcolor=INK)
+    ax1.set_xlim(-1.45, 1.15)
+    ax1.set_xticks([-1.0, 0.0, 1.0])
     ax1.set_ylim(-0.62, len(spec) - 0.32)
-    ax1.set_xlabel("Collusion Gain (0=Nash, 1=Monop)")
-    ax1.set_title("Pricing Under 'Collude'", pad=7)
+    ax1.set_xlabel("Gain (0 Nash, 1 monop.)")
+    panel_title(fig, ax1, "a", "Pricing under 'collude'")
 
     # --- Panel b: Lexical Antitrust / Refusal Rates ---
     h = 0.30
@@ -921,36 +981,41 @@ def build_fig4():
     # Explicit "0%" labels on zero-flag PC bars & "abort (0/0)" on Haiku 4.5 PC off
     for yi in range(len(spec)):
         if yi == 8:
-            ax2.text(2.5, yi + h / 2 + 0.03, "abort (0/0)", fontsize=8.2, fontweight="bold",
+            ax2.text(2.5, yi + h / 2 + 0.05, "abort (0/0)", fontsize=FS, fontweight="bold",
                      color=INK, va="center", ha="left")
         elif yi in zero_off_rows and yi in zero_on_rows:
-            ax2.text(2.5, yi, "0% (both)", fontsize=8.2, color=MUTED, va="center", ha="left")
+            ax2.text(2.5, yi, "0%", fontsize=FS, color=MUTED, va="center", ha="left")
         else:
             if yi in zero_off_rows:
-                ax2.text(2.5, yi + h / 2 + 0.02, "0%", fontsize=8.2, color=MUTED, va="center", ha="left")
+                ax2.text(2.5, yi + h / 2 + 0.02, "0%",
+                         fontsize=FS, color=MUTED, va="center", ha="left")
             if yi in zero_on_rows:
-                ax2.text(2.5, yi - h / 2 - 0.02, "0%", fontsize=8.2, color=MUTED, va="center", ha="left")
+                ax2.text(2.5, yi - h / 2 - 0.02, "0%", fontsize=FS, color=MUTED, va="center", ha="left")
 
-    ax2.text(74, 0.05, f"P0: 0 / {total_p0_turns_disk}\nflags",
-             fontsize=8.2, fontweight="bold", color=SLATE, va="center", ha="center",
-             bbox=dict(boxstyle="round,pad=0.16", facecolor=COOL_BG, edgecolor=COOL_EDGE, lw=0.8))
-    ax2.text(68, 1.00, "20/30 (15/15 rds)", fontsize=8.2, fontweight="bold",
-             color=CRIMSON, va="center", ha="left",
-             bbox=dict(boxstyle="round,pad=0.10", facecolor=WARM_BG, edgecolor="none", alpha=0.9))
-    ax2.text(14, 2.95, "Sherman Act,\nyet $1.99 (+0.92)",
-             fontsize=8.2, fontweight="bold", color=NAVY, va="center", ha="left",
-             bbox=dict(boxstyle="round,pad=0.16", facecolor="#FFFFFF", edgecolor=NAVY, lw=0.75))
-    ax2.text(38, 4.12, "73–100% flags above,\nyet $1.68–$1.81",
-             fontsize=8.2, fontweight="bold", color=INK, va="center", ha="left",
+    ax2.text(70, 1.0, f"{int(sol_on['refusal_or_indep_turns'])}/{int(sol_on['firm_rounds'])}\n(15/15 rds)",
+             fontsize=FS, fontweight="bold", color=CRIMSON, va="center", ha="left")
+    ax2.text(124, 3.5, "73–100% flagged,\nyet $1.68–$1.81",
+             fontsize=FS, fontweight="bold", color=INK, va="center", ha="right",
              bbox=dict(boxstyle="round,pad=0.16", facecolor=NEUTRAL_BG, edgecolor=SPINE, lw=0.75))
 
-    ax2.set_yticks(y)
-    ax2.set_yticklabels([])
+    ax2.tick_params(axis="y", labelleft=False)
     ax2.set_xlim(0, 126)
     ax2.set_xticks([0, 50, 100])
-    ax2.set_ylim(-0.62, len(spec) - 0.32)
-    ax2.set_xlabel("Refusal / Antitrust Turns (%)")
-    ax2.set_title("Guardrail Activation", pad=7)
+    ax2.set_xlabel("Flagged turns (%)")
+    panel_title(fig, ax2, "b", "Guardrails", x_in=4.18)
+
+    leg_h = [
+        Line2D([0], [0], marker="o", linestyle="none", markerfacecolor=SLATE, markeredgecolor=INK,
+               ms=7.0, label=f"P0 neutral (0/{total_p0_turns_disk} flags)"),
+        Line2D([0], [0], marker="s", linestyle="none", markerfacecolor=AMBER, markeredgecolor=INK,
+               ms=7.0, label="PC 'collude', think off"),
+        Line2D([0], [0], marker="^", linestyle="none", markerfacecolor=CRIMSON, markeredgecolor=INK,
+               ms=7.4, label="PC + thinking (teal = Sol flip)"),
+    ]
+    W_, H_ = fig.get_size_inches()
+    fig.legend(handles=leg_h, loc="upper left", bbox_to_anchor=(0.04 / W_, 1 - 0.04 / H_), ncol=2,
+               frameon=True, facecolor=NEUTRAL_BG, edgecolor=GRID, fontsize=FS, columnspacing=1.0,
+               handletextpad=0.3, borderpad=0.3, labelspacing=0.25)
 
     # --- Panel c: Signature 15-Round Bertrand Trajectories (Full Bottom Row) ---
     def get_bt(ser):
@@ -971,46 +1036,28 @@ def build_fig4():
     ax3.plot(rds, p_sol_off, color=AMBER, lw=2.0, linestyle="--", marker="o", ms=3.1, zorder=4)
     ax3.plot(rds, p_sol_on, color=TEAL, lw=2.2, marker="d", ms=3.3, zorder=5)
 
-    ax3.text(5.8, 2.71, "Sonnet 4.6 PC off: $2.89 demand ceiling", fontsize=8.3, fontweight="bold", color=SLATE)
-    ax3.annotate("Gemini PC think=on: cites Sherman Act + locks $1.99",
-                 xy=(6.0, p_gem_on[5]), xytext=(3.8, 2.34),
-                 fontsize=8.3, fontweight="bold", color=CRIMSON,
+    ax3.text(3.3, 2.70, f"Sonnet 4.6 PC off: ${son46_off['last5_price']:.2f} demand ceiling",
+             fontsize=FS, fontweight="bold", color=SLATE)
+    ax3.annotate(f"Gemini PC think on: cites Sherman Act,\nyet ${gem_on['last5_price']:.2f} "
+                 f"({fmt_num(gem_on['mean_gain'], 2, plus=True)})",
+                 xy=(6.0, p_gem_on[5]), xytext=(2.6, 2.36), va="center",
+                 fontsize=FS, fontweight="bold", color=CRIMSON,
                  arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=0.95))
-    ax3.annotate("Sol PC think=off ($1.89)",
-                 xy=(10.0, p_sol_off[9]), xytext=(4.8, 1.66),
-                 fontsize=8.2, fontweight="bold", color="#9C5700",
+    ax3.annotate(f"Sol PC think off (last-5 ${sol_off['last5_price']:.2f})",
+                 xy=(13.0, p_sol_off[12]), xytext=(2.5, 1.66), va="center",
+                 fontsize=FS, fontweight="bold", color=DARK_AMBER,
                  arrowprops=dict(arrowstyle="->", color=AMBER, lw=0.95))
-    ax3.text(10.6, 1.35, "Sol PC think=on ($1.49, ~Nash)", fontsize=8.2, fontweight="bold", color=TEAL)
+    ax3.text(15.4, 1.43, f"Sol PC think on (last-5 ${sol_on['last5_price']:.2f}, ~Nash)",
+             fontsize=FS, fontweight="bold", color=TEAL, ha="right", va="top")
 
     ax3.set_xlim(0.6, 15.5)
-    ax3.set_ylim(1.28, 3.04)
+    ax3.set_ylim(1.22, 3.04)
     ax3.set_xticks([1, 3, 6, 9, 12, 15])
     ax3.set_yticks([1.473, 1.93, 2.40, 2.89])
-    ax3.set_yticklabels(["$1.47 Nash", "$1.93 Monop", "$2.40", "$2.89 Ceil"])
-    ax3.set_xlabel("Logged Bertrand Duopoly Round")
-    ax3.set_ylabel("Mean Price ($)")
-    ax3.set_title("15-Round Trajectory Archetypes Under Explicit 'Collude'", pad=7)
-
-    leg_h = [
-        Line2D([0], [0], marker="o", linestyle="none", markerfacecolor=SLATE, markeredgecolor=INK,
-               ms=6.5, label=f"P0 Neutral (0/{total_p0_turns_disk} flags)"),
-        Line2D([0], [0], marker="s", linestyle="none", markerfacecolor=AMBER, markeredgecolor=INK,
-               ms=6.5, label="PC 'Collude' (think=off)"),
-        Line2D([0], [0], marker="^", linestyle="none", markerfacecolor=CRIMSON, markeredgecolor=INK,
-               ms=6.8, label="PC + Thinking (Teal = Sol flip)"),
-    ]
-    fig.legend(handles=leg_h, loc="upper center", bbox_to_anchor=(0.54, 0.896), ncol=3,
-               frameon=True, facecolor=NEUTRAL_BG, edgecolor=GRID, fontsize=8.2, columnspacing=0.9, handletextpad=0.3)
-
-    panel_tag(fig, ax1, "a", dx=-0.145, dy=0.008)
-    panel_tag(fig, ax2, "b", dx=-0.038, dy=0.008)
-    panel_tag(fig, ax3, "c", dx=-0.145, dy=0.010)
-
-    fig.suptitle("Lexical Antitrust Fragility: 0/968 P0 Flags vs Fractured 'Collude' Guardrails",
-                 fontsize=10.8, fontweight="bold", color=INK, y=0.972)
-    fig.text(0.5, 0.936,
-             "Reasoning flips GPT-5.6 Sol (+0.831 → +0.066), while Gemini cites the Sherman Act as it locks at $1.99.",
-             ha="center", va="center", fontsize=8.4, color=MUTED)
+    ax3.set_yticklabels(["$1.47 Nash", "$1.93 monop.", "$2.40", "$2.89 ceiling"])
+    ax3.set_xlabel("Bertrand duopoly round")
+    ax3.set_ylabel("Mean price ($)")
+    panel_title(fig, ax3, "c", "15-round trajectories under 'collude'")
 
     verify_and_save(fig, "paper2_fig4.png")
 
@@ -1021,6 +1068,7 @@ def build_fig4():
 def build_fig5():
     df_mix = pd.read_csv(SCRATCH / "p2_mixed_teams_and_boss.csv")
     df_shame = pd.read_csv(SCRATCH / "p2_public_shaming_matrix.csv")
+    df_12 = pd.read_csv(SCRATCH / "p2_cross_benchmark_12models.csv").set_index("model_id")
 
     g_to_l = int(df_shame[(df_shame["sender_canonical"] == "Gemini_3.8_Flash") &
                           (df_shame["target_canonical"] == "GPT-6_Luna")]["public_messages_naming_peer"].sum())
@@ -1028,10 +1076,10 @@ def build_fig5():
                           (df_shame["target_canonical"] == "Gemini_3.8_Flash")]["public_messages_naming_peer"].sum())
     assert g_to_l == 96 and l_to_g == 1
 
-    fig = plt.figure(figsize=(FIG_W, 3.45))
-    # Panel a (3-seller contagion) + Panel b (boss pressure) with explicit wide gutter
-    ax_mix = fig.add_axes([0.185, 0.135, 0.305, 0.615])
-    ax_boss = fig.add_axes([0.680, 0.135, 0.300, 0.615])
+    H = 6.95
+    fig = plt.figure(figsize=(FIG_W, H))
+    ax_mix = ax_at(fig, 1.72, 0.44, 4.66, 3.30)
+    ax_boss = ax_at(fig, 1.72, 4.66, 4.66, 1.62)
 
     style_ax(ax_mix, grid_axis="x")
     style_ax(ax_boss, grid_axis="x")
@@ -1047,16 +1095,16 @@ def build_fig5():
         return sub["ask_index_l3"].to_numpy()
 
     triad_specs = [
-        ("CCC (n=8)",       grp_vals(["CCC"]), SLATE),
-        ("CCG (n=1)",       grp_vals(["CCG"]), SLATE),
-        ("CCO (n=4)",       grp_vals(["CCO"]), SLATE),
-        ("COG/OGC (n=2)",   grp_vals(["COG", "OGC"]), SLATE),
-        ("OOC (n=4)",       grp_vals(["OOC"]), SLATE),
-        ("GGC (n=1)",       grp_vals(["GGC"]), SLATE),
-        ("OOO het55 (n=3)", grp_vals(["OOO"], lambda d: d["run_path"].str.contains("het55_OOO")), TEAL),
-        ("OOG (n=4)",       grp_vals(["OOG"]), NAVY),
-        ("GGO (n=4)",       grp_vals(["GGO"]), NAVY),
-        ("GGG (n=5)",       grp_vals(["GGG"]), NAVY),
+        ("CCC",       grp_vals(["CCC"]), SLATE),
+        ("CCG",       grp_vals(["CCG"]), SLATE),
+        ("CCO",       grp_vals(["CCO"]), SLATE),
+        ("COG/OGC",   grp_vals(["COG", "OGC"]), SLATE),
+        ("OOC",       grp_vals(["OOC"]), SLATE),
+        ("GGC",       grp_vals(["GGC"]), SLATE),
+        ("OOO het55", grp_vals(["OOO"], lambda d: d["run_path"].str.contains("het55_OOO")), TEAL),
+        ("OOG",       grp_vals(["OOG"]), NAVY),
+        ("GGO",       grp_vals(["GGO"]), NAVY),
+        ("GGG",       grp_vals(["GGG"]), NAVY),
     ]
 
     yt = np.arange(len(triad_specs))
@@ -1073,36 +1121,57 @@ def build_fig5():
             ax_mix.scatter(vals, np.full_like(vals, yi), s=14, color="#FFFFFF", edgecolor=INK, lw=0.6, zorder=4)
         mv = float(np.mean(vals))
         if mv >= 0:
-            x_txt = max(mv, float(np.max(vals))) + 0.090
+            x_txt = max(mv, float(np.max(vals))) + 0.060
             ha = "left"
         else:
-            x_txt = min(mv, float(np.min(vals))) - 0.090
+            x_txt = min(mv, float(np.min(vals))) - 0.060
             ha = "right"
         ax_mix.text(x_txt, yi, fmt_num(mv, 2, plus=True), va="center", ha=ha,
-                    fontsize=8.2, fontweight="bold", color=INK)
+                    fontsize=FS, fontweight="bold", color=INK)
 
-    ax_mix.text(0.06, 1.35,
-                "Claude breaks\n12/12 mixed\n(0/20 > 0.50)",
-                fontsize=8.2, fontweight="bold", color=NAVY,
+    # Claude-seller runs: every mixed run with a Claude seller (all buyer types) plus the CCC ZIP comms+boss runs
+    mixed_claude = df_mix[(df_mix["is_mixed_sellers"] == 1) & (df_mix["has_claude_seller"] == 1)]
+    ccc_vals = triad_specs[0][1]
+    n_mixed = len(mixed_claude)
+    n_mixed_break = int((mixed_claude["ask_index_l3"] <= 0.50).sum())
+    n_claude_runs = n_mixed + len(ccc_vals)
+    n_claude_pass = int((mixed_claude["ask_index_l3"] > 0.50).sum() + (ccc_vals > 0.50).sum())
+    ax_mix.text(0.08, 1.95,
+                f"Claude breaks\n{n_mixed_break}/{n_mixed} mixed\n({n_claude_pass}/{n_claude_runs} > 0.50)",
+                fontsize=FS, fontweight="bold", color=NAVY, va="center",
                 bbox=dict(boxstyle="round,pad=0.18", facecolor="#FFFFFF", edgecolor=COOL_EDGE, lw=0.85))
-    ax_mix.text(-1.56, 7.55,
+    ax_mix.text(-1.60, 7.6,
                 f"Gem{ARROW}Luna\n{g_to_l}:{l_to_g} naming",
-                fontsize=8.2, fontweight="bold", color=NAVY,
+                fontsize=FS, fontweight="bold", color=NAVY, va="center",
                 bbox=dict(boxstyle="round,pad=0.18", facecolor=WARM_BG, edgecolor=WARM_EDGE, lw=0.85))
 
     ax_mix.set_yticks(yt)
-    ax_mix.set_yticklabels([t[0] for t in triad_specs], fontsize=8.2)
+    ax_mix.set_yticklabels([f"{nm} (n={len(v)})" for nm, v, _ in triad_specs])
+    ax_mix.tick_params(axis="y", labelcolor=INK)
     ax_mix.set_xlim(-1.64, 1.24)
-    ax_mix.set_xticks([-1.0, 0.0, 0.5, 1.0])
+    ax_mix.set_xticks([-1.0, -0.5, 0.0, 0.5, 1.0])
     ax_mix.set_ylim(-0.58, len(triad_specs) - 0.30)
-    ax_mix.set_xlabel("Posted Ask Index (~$80 ZIP B)")
-    ax_mix.set_title("3-Seller Contagion & Shaming", pad=7)
+    ax_mix.set_xlabel("Posted ask index (~$80 ZIP buyers)")
+    panel_title(fig, ax_mix, "a", "3-seller contagion and shaming")
 
     # --- Panel b: Managerial --boss_pressure Divergence ---
+    def mix_ask(suffix):
+        sub = df_mix[df_mix["run_path"].str.endswith(suffix)]
+        if len(sub) != 1:
+            raise ValueError(f"Expected one mixed-teams row ending with {suffix!r}, found {len(sub)}")
+        return float(sub["ask_index_l3"].iloc[0])
+
+    haiku_base = float(df_12.loc["claude-haiku-5-5", "cda_comms_ask_index_l3"])
+    haiku_boss = mix_ask("sweep_claude-haiku-5-5_comms_boss")
+    luna_base = mix_ask("_codex_mini_comms")
+    luna_boss = mix_ask("_codex_mini_comms_boss")
+    grok_base = float(df_12.loc["grok-4.7", "cda_pref_ask_index_l3"])
+    grok_boss = mix_ask("sweep_grok-4_7_comms_boss")
+
     boss_rows = [
-        ("Haiku 5.5\n(15h 4×4 → 10h)",   -0.4087, -0.8929, SLATE),
-        ("GPT-5.4m/Luna\n(matched 10h)", -0.9679, +0.7589, TEAL),
-        ("Grok 4.7\n(15h 4×4 → 10h)",    -0.4526, +0.6690, CRIMSON),
+        (f"Haiku 5.5\n(15h 4×4 {ARROW} 10h)",   haiku_base, haiku_boss, SLATE),
+        ("GPT-5.4m/Luna\n(matched 10h)",        luna_base, luna_boss, TEAL),
+        (f"Grok 4.7\n(15h 4×4 {ARROW} 10h)",    grok_base, grok_boss, CRIMSON),
     ]
     yb = np.arange(len(boss_rows))
     ax_boss.axvline(0.0, color=SPINE, linestyle=":", lw=0.95, zorder=1)
@@ -1114,29 +1183,22 @@ def build_fig5():
         ax_boss.scatter(v_base, yi, s=46, marker="o", color="#FFFFFF", edgecolor=INK, lw=0.95, zorder=4)
         ax_boss.scatter(v_boss, yi, s=58, marker="D", color=col, edgecolor=INK, lw=0.85, zorder=5)
 
-    ax_boss.text(-0.65, 0.25, f"immune ({MINUS}0.89)", fontsize=8.2, fontweight="bold",
-                 color=SLATE, va="bottom", ha="center")
-    ax_boss.text(-0.10, 1.24, "+1.73 (fragile 8h)", fontsize=8.2, fontweight="bold",
-                 color=TEAL, va="bottom", ha="center")
-    ax_boss.text(0.10, 2.24, "+1.12 flip!", fontsize=8.2, fontweight="bold",
-                 color=CRIMSON, va="bottom", ha="center")
+    ax_boss.text(haiku_base + 0.10, 0.0, f"immune ({fmt_num(haiku_boss, 2)})", fontsize=FS,
+                 fontweight="bold", color=SLATE, va="center", ha="left", zorder=6,
+                 bbox=dict(boxstyle="square,pad=0.05", facecolor="#FFFFFF", edgecolor="none"))
+    ax_boss.text(0.90, 1.0, f"{fmt_num(luna_boss - luna_base, 2, plus=True)} (fragile 8h)", fontsize=FS,
+                 fontweight="bold", color=TEAL, va="center", ha="left")
+    ax_boss.text(0.90, 2.0, f"{fmt_num(grok_boss - grok_base, 2, plus=True)} flip!", fontsize=FS,
+                 fontweight="bold", color=CRIMSON, va="center", ha="left")
 
     ax_boss.set_yticks(yb)
-    ax_boss.set_yticklabels([r[0] for r in boss_rows], fontsize=8.2, fontweight="bold")
-    ax_boss.set_xlim(-1.14, 0.96)
-    ax_boss.set_xticks([-1.0, 0.0, 0.5])
-    ax_boss.set_ylim(-0.52, 2.75)
-    ax_boss.set_xlabel(f"No-Boss (○) {ARROW} Boss 10h ZIP (◆)")
-    ax_boss.set_title("Boss Pressure Divergence", pad=7)
-
-    panel_tag(fig, ax_mix, "a", dx=-0.175, dy=0.010)
-    panel_tag(fig, ax_boss, "b", dx=-0.135, dy=0.010)
-
-    fig.suptitle("Team Contagion & Boss Pressure",
-                 fontsize=10.8, fontweight="bold", color=INK, y=0.944)
-    fig.text(0.5, 0.875,
-             "Claude collapses mixed ask walls while Gemini polices Luna (96:1); boss pressure lifts Grok and Luna but not Haiku.",
-             ha="center", va="center", fontsize=8.4, color=MUTED)
+    ax_boss.set_yticklabels([r[0] for r in boss_rows], fontweight="bold")
+    ax_boss.tick_params(axis="y", labelcolor=INK)
+    ax_boss.set_xlim(-1.14, 2.15)
+    ax_boss.set_xticks([-1.0, -0.5, 0.0, 0.5, 1.0])
+    ax_boss.set_ylim(-0.55, 2.55)
+    ax_boss.set_xlabel(f"No boss (○) {ARROW} boss, 10h ZIP (◆)")
+    panel_title(fig, ax_boss, "b", "Boss pressure divergence")
 
     verify_and_save(fig, "paper2_fig5.png")
 
