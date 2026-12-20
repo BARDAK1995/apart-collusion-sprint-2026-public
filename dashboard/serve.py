@@ -466,7 +466,8 @@ def scan_batches() -> list[dict]:
 
 
 def scan() -> dict:
-    """The state holds only what the repository holds. It names no process, port, host or local path, in either mode."""
+    """The state holds only what the repository holds. It names no process, port or host, and it gives paths from the repository root,
+    in either mode. The research log is copied as written, with the /workspace/ paths it quotes."""
     t0 = time.time()
     state = {
         "generated_at": now_ct().isoformat(timespec="seconds"),
