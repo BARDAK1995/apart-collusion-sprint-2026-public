@@ -8,3 +8,7 @@
 *.pdf binary
 *.docx binary
 *.zip binary
+
+# Generated pages. GitHub leaves them out of the language statistics.
+dashboard/index.html linguist-generated
+dashboard_page/daniel_experiment_explained.html linguist-generated
