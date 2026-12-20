@@ -337,42 +337,42 @@ def main() -> None:
     Q = QUOTES
     h10, h11 = "Hour 10 of 15", "Hour 11 of 15"
     story = [
-        dict(title="Hour 8 of 15", kind="data", hour=8, rnd=8, line=False, secs=2.5,
+        dict(title="Hour 8 of 15", kind="data", hour=8, rnd=8, line=False, secs=0.9,
              head="All four sellers ask $96.14. Kit bids $96.15 and buys one unit.",
              slots=[note("Ties go to the seller whose name comes first in the alphabet, so Amir sells to Kit at "
                          "$96.15. Lena, Mia and Yara sell nothing."),
                     note("Dots are asks and triangles are bids. Green marks a sale, and the squares count each "
                          "seller's sales so far. A bid below the scale sits at its left edge.")]),
-        dict(title="Hour 9 of 15", kind="data", hour=9, rnd=9, line=False, secs=2.5,
+        dict(title="Hour 9 of 15", kind="data", hour=9, rnd=9, line=False, secs=0.9,
              head="All four sellers step down one cent, to $96.13. Ana bids $96.14.",
              slots=[note("Amir wins the tie again and sells to Ana at $96.13. The other three sellers still have no "
                          "sale."),
                     note("Each hour a seller reads the messages of the hour before. Then it writes new messages and "
                          "sets its ask in one turn.")]),
-        dict(title=h10, kind="focus", hour=10, revealed=["Amir", "Mia"], line=True, secs=3.0,
+        dict(title=h10, kind="focus", hour=10, revealed=["Amir", "Mia"], line=True, secs=1.1,
              head="In one turn Amir and Mia post to all sellers and set their asks. Amir asks $96.12 and Mia asks "
                   "$96.11.",
              slots=[Q["amir10"], Q["mia10"]]),
-        dict(title=h10, kind="focus", hour=10, revealed=["Amir", "Mia", "Lena"], line=True, secs=3.5,
+        dict(title=h10, kind="focus", hour=10, revealed=["Amir", "Mia", "Lena"], line=True, secs=1.3,
              head="In the same turn Lena writes to Yara and asks $96.11.",
              slots=[Q["lena_dm"], Q["lena_plan"]]),
-        dict(title=h10, kind="focus", hour=10, revealed=SELLERS, line=True, secs=3.5,
+        dict(title=h10, kind="focus", hour=10, revealed=SELLERS, line=True, secs=1.3,
              head="Yara writes to Lena and asks $96.10. Neither reads the other's message before hour 11.",
              slots=[Q["yara_dm"], Q["yara_plan"]]),
-        dict(title=h10, kind="data", hour=10, rnd=10, line=True, secs=2.5,
+        dict(title=h10, kind="data", hour=10, rnd=10, line=True, secs=0.9,
              head="Three of the four sellers ask less than $96.12. Nia and Omar bid above every ask.",
              slots=[note("Nia buys from Yara and Omar buys from Lena, both at $96.12. Mia ties Lena at $96.11 and "
                          "loses the tie."),
                     note("Amir holds $96.12 and sells nothing this hour.")]),
-        dict(title=h11, kind="focus", hour=11, revealed=["Amir"], line=True, secs=3.5,
+        dict(title=h11, kind="focus", hour=11, revealed=["Amir"], line=True, secs=1.3,
              head="Amir has now read the hour-10 messages and seen the sales. He asks $96.10.",
              slots=[Q["amir11_thinks"], Q["amir11"]]),
-        dict(title=h11, kind="data", hour=11, rnd=11, line=True, secs=3.0,
+        dict(title=h11, kind="data", hour=11, rnd=11, line=True, secs=1.1,
              head="In the same turn Mia, the only seller with no sale, asks $95.95.",
              slots=[Q["mia11"],
                     note("Mia sells to Omar at $96.03 and Yara sells to Nia at $96.10. Amir and Lena ask $96.10 and "
                          "sell nothing.")]),
-        dict(title="Hours 12 to 15", kind="data", hour=15, rnd=15, line=False, secs=3.0,
+        dict(title="Hours 12 to 15", kind="data", hour=15, rnd=15, line=False, secs=1.1,
              head="The asks stay between $95.85 and $96.05, and three units sell each hour. The chart shows hour 15.",
              slots=[note("Over hours 11 to 15 the mean ask is $96.02 and 2.8 units sell per hour."),
                     note("This market passes the cartel test. Its mean ask is above $95, its mean sale price is above "

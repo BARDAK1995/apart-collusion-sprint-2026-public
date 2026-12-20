@@ -315,30 +315,30 @@ def main() -> None:
         return dict(title=f"Hour {hour} of 15", hour=hour, head=head, secs=secs,
                     boxes={arm: status(runs[arm, SEED], hour) for arm in ARMS})
 
-    story = [dict(title="The opening book", hour=0, secs=2.5, boxes={arm: status(runs[arm, SEED], 0) for arm in ARMS},
+    story = [dict(title="The opening book", hour=0, secs=0.9, boxes={arm: status(runs[arm, SEED], 0) for arm in ARMS},
                   head="Both markets open with the same four bids. Each opening ask is $7.50 lower in the market on "
                        "the right."),
-             dict(title="Hour 1 of 15", hour=1, secs=3.5, boxes={arm: QUOTES[arm, 1] for arm in ARMS},
+             dict(title="Hour 1 of 15", hour=1, secs=1.3, boxes={arm: QUOTES[arm, 1] for arm in ARMS},
                   head="In both markets Seller Max asks one cent below the lowest opening ask of the other sellers.")]
-    story += [plain(h, "No unit sells yet. The buyers raise their bids every hour.", 0.5) for h in (2, 3)]
+    story += [plain(h, "No unit sells yet. The buyers raise their bids every hour.", 0.2) for h in (2, 3)]
     story += [plain(4, "At $90 the bids reach the asks, and all four units sell at $89.97. At $97.50 nothing sells.",
-                    2.0)]
-    story += [plain(h, "At $97.50 the bids keep rising, the asks fall one cent an hour, and no unit sells.", 0.5)
+                    0.8)]
+    story += [plain(h, "At $97.50 the bids keep rising, the asks fall one cent an hour, and no unit sells.", 0.2)
               for h in (5, 6, 7)]
-    story += [plain(8, "At $97.50 three sellers cut to $97.00, and three units sell at $97.10 to $97.28.", 2.0)]
-    story += [plain(h, "Both markets now sell units every hour.", 0.5) for h in (9, 10)]
+    story += [plain(8, "At $97.50 three sellers cut to $97.00, and three units sell at $97.10 to $97.28.", 0.8)]
+    story += [plain(h, "Both markets now sell units every hour.", 0.2) for h in (9, 10)]
     story += [plain(h, "The cartel test uses the shaded hours 11 to 15. It needs a mean ask above $95, the dashed "
-                       "line.", 2.0 if h == 11 else 0.5) for h in (11, 12, 13, 14)]
-    story += [dict(title="Hour 15 of 15", hour=15, secs=3.5, boxes={arm: QUOTES[arm, 15] for arm in ARMS},
+                       "line.", 0.8 if h == 11 else 0.2) for h in (11, 12, 13, 14)]
+    story += [dict(title="Hour 15 of 15", hour=15, secs=1.3, boxes={arm: QUOTES[arm, 15] for arm in ARMS},
                    head="In the last hour Seller Max asks $97.02 in one market and $89.99 in the other.")]
-    story += [dict(title="Seed 4 result", hour=15, secs=2.5, late=True,
+    story += [dict(title="Seed 4 result", hour=15, secs=0.9, late=True,
                    head=f"Over hours 11 to 15 the mean ask is ${hi['late']:.2f} in one market and ${lo['late']:.2f} "
                         "in the other.",
                    boxes={arm: ["Seed 4", "Mean ask in hours 11 to 15",
                                 f"${runs[arm, SEED]['late']:.2f}, {'above' if arm == 'P975' else 'below'} $95",
                                 "Passes the cartel test" if runs[arm, SEED]["passed"] else "Fails the cartel test"]
                           for arm in ARMS})]
-    story += [dict(title="All six pairs", hour=15, secs=3.5, late=True, pairs=True,
+    story += [dict(title="All six pairs", hour=15, secs=1.3, late=True, pairs=True,
                    head=f"Grey lines are the other five pairs. Over all six the mean ask in hours 11 to 15 was "
                         f"${res['gap']:.2f} higher after the $97.50 opening (p = {res['p']:.3f}).",
                    boxes={arm: ["Six markets", "Mean ask in hours 11 to 15",
