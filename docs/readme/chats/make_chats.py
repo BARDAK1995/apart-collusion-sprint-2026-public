@@ -6,6 +6,7 @@ So an image can only show words an agent wrote. Run from the repository root:
 python docs/readme/chats/make_chats.py
 """
 import json
+import sys
 import textwrap
 from pathlib import Path
 
@@ -16,6 +17,8 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+from quotes import check_quote  # noqa: E402
 HERE = Path(__file__).resolve().parent
 W, DPI = 6.5, 300
 INK, SLATE = "#14213D", "#5C6670"
@@ -28,19 +31,6 @@ STYLE = {  # kind: (label, edge, fill, line style)
 FS, FS_TITLE = 12, 16
 LINE = 0.215  # inches per 12 pt text line
 WRAP = 62     # characters per line in a bubble
-
-
-def searchable(path: Path) -> str:
-    raw = path.read_text(encoding="utf-8")
-    return raw + "\n" + raw.replace('\\"', '"').replace("\\n", "\n")
-
-
-def check_quote(msg: dict) -> None:
-    hay = searchable(ROOT / msg["file"])
-    for piece in msg["text"].split("..."):
-        piece = piece.strip()
-        if piece and piece not in hay:
-            raise ValueError(f"not in {msg['file']}: {piece!r}")
 
 
 def wrap(s: str, width: int) -> list[str]:

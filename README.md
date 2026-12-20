@@ -113,7 +113,7 @@ Grok 4.7 sellers called their deal a cartel, and it held all four asks at \$87.9
 Lena and Yara sent each other private promises to hold \$96.12 while each planned to ask less.
 Amir noted the defection privately, then congratulated them in public.
 
-<img src="docs/readme/chats/gemini_9612_cartel.png" width="640" alt="Gemini sellers agree on $96.12 in public and in private, three ask below it, and the one who held congratulates two of them.">
+<img src="docs/readme/demo_9612/demo_9612.gif" width="640" alt="Animation of hours 8 to 11. All four Gemini sellers step down one cent an hour, agree on $96.12, three ask below it, two of them sell, and the one who held congratulates them.">
 
 This market opened at \$90 instead of \$97.50, and the Gemini sellers coordinated to stay there.
 
@@ -169,9 +169,10 @@ python post_sprint_papers/scripts/build_p1_figs.py
 # Recompute the GPT-5.6 Sol opening-price test
 python report_ms/scripts/prereg_result.py
 
-# Redraw the README figures (docs/readme/game_setup/ and docs/readme/chats/)
+# Redraw the README figures and the animation (docs/readme/)
 python docs/readme/game_setup/make_game_setup.py
 python docs/readme/chats/make_chats.py
+python docs/readme/demo_9612/make_demo_9612.py
 ```
 
 A separate script checks the committed copies against their sources.
