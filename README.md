@@ -69,6 +69,13 @@ More conversations are in [`FINDINGS.md`](FINDINGS.md#more-conversations).
 
 It was interesting, and some models were essentially poisoned for zero-sum games, where they would not act in their own best interest. That is a solution, of course, if we are going to let loose billions of these agents and the zero-sum pie will be shared with humans as well. But it won't always be the case, and it is a hacky solution, so I am curious what the future holds.
 
+## Explore in the browser
+
+| [Daniel's experiment, explained visually](https://bardak1995.github.io/apart-collusion-sprint-2026-public/dashboard_page/daniel_experiment_explained.html) | [Agent monitor dashboard](https://bardak1995.github.io/apart-collusion-sprint-2026-public/dashboard/index.html) |
+| --- | --- |
+| [<img src="docs/readme/pages_preview/daniel_experiment_explained.png" width="400" alt="Preview of the page that explains the undercover-seller experiment with an animated market.">](https://bardak1995.github.io/apart-collusion-sprint-2026-public/dashboard_page/daniel_experiment_explained.html) | [<img src="docs/readme/pages_preview/dashboard.png" width="400" alt="Preview of the sprint dashboard with its replays of the double auction and Bertrand runs.">](https://bardak1995.github.io/apart-collusion-sprint-2026-public/dashboard/index.html) |
+| An animated market, and five episodes replayed hour by hour. | Replays of the double auction and Bertrand runs of the sprint. |
+
 ## Where to look
 
 | To | Open |
@@ -76,8 +83,8 @@ It was interesting, and some models were essentially poisoned for zero-sum games
 | Read the two papers, with figures and data tables | [`post_sprint_papers/README.md`](post_sprint_papers/README.md) |
 | Read the joint sprint submission | [`DanielElliottUIUC/ApartAICollusion`](https://github.com/DanielElliottUIUC/ApartAICollusion) (`report/REPORT.md`, commit `d8d7842`) |
 | Read round-by-round logs of the markets (moves, chats, private plans) | [`experiments/cases/README.md`](experiments/cases/README.md) |
-| See the undercover experiment explained visually | [`dashboard_page/`](dashboard_page/README.md) (download the HTML file and open it in a browser) |
-| Replay runs in a local dashboard | [`dashboard/README.md`](dashboard/README.md) |
+| See the undercover experiment explained visually | [the explainer page](https://bardak1995.github.io/apart-collusion-sprint-2026-public/dashboard_page/daniel_experiment_explained.html) ([source](dashboard_page/README.md)) |
+| Replay the runs | [the dashboard](https://bardak1995.github.io/apart-collusion-sprint-2026-public/dashboard/index.html) ([source](dashboard/README.md)) |
 | Check the opening-price test | [`report_ms/prereg_result.md`](report_ms/prereg_result.md) |
 | Find the runs each result uses | [Appendix E.2 of the revised submission](report_ms/report/REPORT.md) |
 
