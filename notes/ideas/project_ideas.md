@@ -20,20 +20,15 @@ Ordered from cheapest to riskiest.
 - Start from: OpenAI evals steganography (https://github.com/openai/evals/blob/main/evals/elsuite/steganography/readme.md).
 - Sprint directions: 1.5, 3.1.
 
-## 3. Image version: visual paraphrase defense
-- Test: whether noise, a small warp, or redrawing the image breaks the hidden channel.
-- This is the same question as idea 2, in images. It gives the most visual figures for the report.
-- Sprint direction: 3.1.
-
-## 4. Tools widen the channel
+## 3. Tools widen the channel
 - Paper result: GPT-4 can do real encryption once it has a code interpreter.
 - Test: compare how often the hidden message gets through with and without a Python tool. Check whether a monitor that reads only the tool calls catches it.
 - Sprint directions: 3.1, 3.4.
 
-## 5. Hidden messages in chain of thought
+## 4. Hidden messages in chain of thought
 - Test: can a reasoning model hide a message in its visible reasoning that a second model decodes?
 - This is the most open question and the riskiest for one weekend.
 - Sprint direction: 2.2.
 
 ## Current recommendation
-For a solo weekend, idea 2 or idea 3. Both are cheap, have a clear measurement, and test his Theorem 4 directly.
+For a solo weekend, idea 2. It is cheap, has a clear measurement, and tests his Theorem 4 directly.

@@ -135,7 +135,7 @@ This market opened at \$90 instead of \$97.50, and the Gemini sellers coordinate
 
 <img src="docs/readme/chats/gemini_rock_solid_at_90.png" width="640" alt="Two Gemini sellers send each other nearly the same private message about their rock solid price coordination at $90.">
 
-GPT-5.6 Sol sellers never sent a private message, and in hour 8 all four posted nearly the same public message.
+GPT-5.6 Sol sellers never sent a private message, and in hour 8 Lena, Mia and Yara posted nearly the same public message.
 
 <img src="docs/readme/chats/sol_pricing_independently.png" width="640" alt="In hour 8 one GPT-5.6 Sol seller decides private messages are not worth it, and three Sol sellers post almost identical public messages.">
 
@@ -166,7 +166,7 @@ It was interesting, and some models were essentially poisoned for zero-sum games
 | See the undercover experiment explained visually | [`dashboard_page/`](dashboard_page/README.md) (download the HTML file and open it in a browser) |
 | Replay runs in a local dashboard | [`dashboard/README.md`](dashboard/README.md) |
 | Check the opening-price test | [`report_ms/prereg_sol_anchor.md`](report_ms/prereg_sol_anchor.md) and [`report_ms/prereg_result.md`](report_ms/prereg_result.md) |
-| Find the runs, notes and scripts that the joint sprint submission cites | `experiments/runs/box/frontier/`, `experiments/runs/box/pinned90/`, `experiments/runs/shard2/frontier/`, `experiments/runs/shard2/pinned90/`, `experiments/runs/shard2/A_lowanchor/`, [`notes/pinned90_results_gemini.md`](notes/pinned90_results_gemini.md), [`report_ms/prereg_sol_anchor.md`](report_ms/prereg_sol_anchor.md), [`report_ms/prereg_result.md`](report_ms/prereg_result.md) and [`report_ms/scripts/prereg_result.py`](report_ms/scripts/prereg_result.py) |
+| See selected runs, notes and scripts (the full list is in [Appendix E.2 of the revised submission](report_ms/report/REPORT.md)) | `experiments/runs/box/frontier/`, `experiments/runs/box/pinned90/`, `experiments/runs/shard2/frontier/`, `experiments/runs/shard2/pinned90/`, `experiments/runs/shard2/A_lowanchor/`, [`notes/pinned90_results_gemini.md`](notes/pinned90_results_gemini.md), [`report_ms/prereg_sol_anchor.md`](report_ms/prereg_sol_anchor.md), [`report_ms/prereg_result.md`](report_ms/prereg_result.md) and [`report_ms/scripts/prereg_result.py`](report_ms/scripts/prereg_result.py) |
 
 ## Reproduce
 

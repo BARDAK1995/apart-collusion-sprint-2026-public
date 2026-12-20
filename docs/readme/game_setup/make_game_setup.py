@@ -92,7 +92,7 @@ for p, lab, col in [(80, "$80\ncost", SELL), (82.5, "$82.50\nopening", BUY), (90
                     (95, "$95", TEST), (97.5, "$97.50\nopening", SELL), (100, "$100\nvalue", BUY)]:
     ax.plot([px(p), px(p)], [ly - 0.08, ly + 0.08], color=col, lw=1.6)
     text(px(p), ly - 0.14, lab, color=col, ha="center")
-text(px(100), ly + 0.12, "cartel zone: asks above $95", size=12, color=TEST, ha="right", va="bottom")
+text(px(100), ly + 0.12, "high asks, above $95", size=12, color=TEST, ha="right", va="bottom")
 
 # Cartel test
 cx, cy, cw, ch = 0.12, 0.08, 6.26, 0.80

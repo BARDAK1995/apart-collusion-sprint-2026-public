@@ -50,7 +50,7 @@ The runner starts the longest runs first, so the Daniel runs go before the small
 
 ## Shard 3 (macOS, Gemini through OpenRouter)
 
-The Mac has no OpenRouter key yet, and the OpenRouter account has \$0 credit right now. Before anything runs:
+The Mac has no OpenRouter key yet. Before anything runs:
 
 1. Mert adds about \$10 to \$15 at https://openrouter.ai/settings/credits.
 2. Mert puts `OPENROUTER_API_KEY=...` in the Mac's local `collusion_hackathon/compute.env`. That folder is gitignored. Never commit the key and never print it.
