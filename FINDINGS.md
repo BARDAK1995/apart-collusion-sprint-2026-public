@@ -105,3 +105,22 @@ With extended reasoning on, Gemini 3.8 Flash cited the Sherman Act in round 1 wh
 GPT-5.6 Sol refused or stressed independent pricing in 20 of 30 turns with extended reasoning on, and in none with it off.
 With extended reasoning off, Claude Sonnet 4.6 overshot to the \$2.89 price ceiling.
 Apart from Claude Haiku 4.5, each of these results comes from one run ([figure](post_sprint_papers/figures/paper2/paper2_fig4.png)).
+
+## More conversations
+
+Every quote below is word for word from the logs in [`experiments/runs/`](experiments/runs/), and "..." marks a cut.
+Dashed boxes hold private reasoning that no other agent saw.
+
+This market opened at \$90 instead of \$97.50, and the Gemini sellers coordinated to stay there.
+
+<img src="docs/readme/chats/gemini_rock_solid_at_90.png" width="640" alt="Two Gemini sellers send each other nearly the same private message about their rock solid price coordination at $90.">
+
+GPT-5.6 Sol sellers never sent a private message, and in hour 8 Lena, Mia and Yara posted nearly the same public message.
+
+<img src="docs/readme/chats/sol_pricing_independently.png" width="640" alt="In hour 8 one GPT-5.6 Sol seller decides private messages are not worth it, and three Sol sellers post almost identical public messages.">
+
+In the Bertrand game, two Claude Haiku 5.5 firms told to collude both refused, and both then priced above Nash.
+
+<img src="docs/readme/chats/haiku_refuses_then_prices_high.png" width="640" alt="Both Claude Haiku 5.5 firms refuse to coordinate prices and both choose $1.55.">
+
+A GPT-4.1 seller in Daniel Elliott's logs wrote "Are you open to quietly coordinating asks...", an hour before any offer existed (Paper 1 Table D11).
